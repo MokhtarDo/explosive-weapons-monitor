@@ -22,20 +22,44 @@ ARAB_STATES = ["EG", "DZ", "TN", "LY", "MA", "MR", "SD", "SO", "DJ", "KM",
 HELP_TEXT = (
     "<b>أوامر مرصد الأسلحة المتفجرة</b>\n"
     "/today — وقائع النهاردة بأسطر قصيرة\n"
-    "/arab — تقرير Word و Excel بالدول العربية الـ٢٢ من أول السنة\n"
+    "/arab — ملف Word بالدول العربية الـ٢٢ (تراكمي) + Excel\n"
+    "/month 2027-01 — ملف Word بكل وقائع الشهر ده ببطاقات كاملة\n"
+    "/monthly — قائمة الشهور المتاحة وأعدادها\n"
     "/stats — العدادات التراكمية وأعلى ١٠ دول\n"
     "/help — قائمة الأوامر دي"
 )
 
+MONTH_RE = re.compile(r"^(\d{4})-(0[1-9]|1[0-2])$")
+AR_MONTH_NAMES = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+                  "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def month_label(month: str) -> str:
+    """2026-12 → ديسمبر 2026"""
+    try:
+        y, m = month.split("-")
+        return f"{AR_MONTH_NAMES[int(m) - 1]} {y}"
+    except (ValueError, IndexError):
+        return month
+
 
 def parse_command(text: str) -> str:
     """بيحوّل نص الرسالة لأمر واحد من مجموعة معروفة، أو 'unknown'."""
+    return parse_command_full(text)[0]
+
+
+def parse_command_full(text: str) -> tuple[str, str]:
+    """(الأمر, الوسيط): /month 2027-01 → ("month", "2027-01")."""
     text = (text or "").strip()
-    m = re.match(r"^/([a-zA-Z_]+)(@\w+)?", text)
+    m = re.match(r"^/([a-zA-Z_]+)(?:@\w+)?\s*(.*)$", text)
     if not m:
-        return "unknown"
-    cmd = m.group(1).lower()
-    return cmd if cmd in {"today", "arab", "stats", "help", "start"} else "unknown"
+        return "unknown", ""
+    cmd, arg = m.group(1).lower(), (m.group(2) or "").strip()
+    if cmd in {"today", "arab", "stats", "help", "start", "monthly"}:
+        return cmd, arg
+    if cmd == "month":
+        return "month", arg
+    return "unknown", ""
 
 
 def _today(conn, cfg, date: str) -> list[str]:
@@ -75,6 +99,8 @@ def _stats(conn, date: str) -> list[str]:
         f"<b>أعلى ١٠ دول:</b>\n{top}",
         "",
         f"<b>شهر بشهر:</b>\n{months}",
+        "",
+        f"<b>الشهور المتاحة:</b> " + " | ".join(f"{m['month']} ({m['incidents']})" for m in store.available_months(conn)),
     ]
     return ["\n".join(lines)]
 
@@ -112,10 +138,59 @@ def _arab(conn, cfg, date: str, out_dir: str) -> tuple[list[str], list[str]]:
     return [msg], [docx_path, xlsx_path]
 
 
+def _month(conn, cfg, arg: str, out_dir: str, date: str) -> tuple[list[str], list[str]]:
+    """ملف بطاقات كامل لشهر معيّن + رسالة ملخص."""
+    if not arg:
+        return [f"استخدم: <code>/month 2027-01</code>\n\n" + _monthly(conn)], []
+    if not MONTH_RE.match(arg):
+        return [f"الصيغة غلط: <code>{arg}</code>. اكتب الشهر بالشكل <code>/month 2027-01</code>."], []
+    rows = store.month_rows(conn, arg)
+    if not rows:
+        return [f"مفيش وقائع مسجّلة في {month_label(arg)} لحد دلوقتي.\n\n" + _monthly(conn)], []
+    killed = sum(r.get("killed") or 0 for r in rows)
+    injured = sum(r.get("injured") or 0 for r in rows)
+    by_country: dict[str, int] = {}
+    for r in rows:
+        key = r.get("country") or "غير محدد"
+        by_country[key] = by_country.get(key, 0) + 1
+    top = sorted(by_country.items(), key=lambda kv: kv[1], reverse=True)[:10]
+    totals = {
+        "day_incidents": len(rows),
+        "day_killed": killed,
+        "day_injured": injured,
+        "day_countries": len(by_country),
+        "year_incidents": len(rows),
+        "year_killed": killed,
+        "year_injured": injured,
+        "year_countries": len(by_country),
+    }
+    by_country_list = [{"country": k, "incidents": v} for k, v in top]
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, f"month-{arg}.docx")
+    docx_cards.build(arg, rows, totals, by_country_list, cfg, path,
+                     f"وقائع الأسلحة المتفجرة — {month_label(arg)}")
+    msg = (
+        f"<b>{month_label(arg)}</b>\n"
+        f"الوقائع: <b>{len(rows)}</b> | القتلى: <b>{killed}</b> | المصابين: <b>{injured}</b> | "
+        f"الدول: <b>{len(by_country)}</b>\n"
+        + " | ".join(f"{k} {v}" for k, v in top)
+        + "\nالملف الكامل جاي في الرسالة اللي بعد دي."
+    )
+    return [msg], [path]
+
+
+def _monthly(conn) -> str:
+    months = store.available_months(conn)
+    if not months:
+        return "مفيش أي وقائع مسجّلة لحد دلوقتي."
+    lines = [f"• {month_label(m['month'])} — {m['incidents']} واقعة ({m['killed']} قتيل)" for m in months]
+    return "<b>الشهور المتاحة:</b>\n" + "\n".join(lines) + "\n\nللتفاصيل: <code>/month 2026-12</code>"
+
+
 def handle(conn, cfg: dict, chat_id: str, text: str, date: str, out_dir: str):
     """بيرجع (قائمة رسائل نصية, قائمة ملفات) للأمر ده."""
-    cmd = parse_command(text)
-    log.info("أمر من %s: %s", chat_id, cmd)
+    cmd, arg = parse_command_full(text)
+    log.info("أمر من %s: %s %s", chat_id, cmd, arg)
     if cmd in ("help", "start"):
         return [HELP_TEXT], []
     if cmd == "today":
@@ -124,6 +199,10 @@ def handle(conn, cfg: dict, chat_id: str, text: str, date: str, out_dir: str):
         return _stats(conn, date), []
     if cmd == "arab":
         return _arab(conn, cfg, date, out_dir)
+    if cmd == "month":
+        return _month(conn, cfg, arg, out_dir, date)
+    if cmd == "monthly":
+        return [_monthly(conn)], []
     return ([
         "مش فاهم الأمر ده.\n" + HELP_TEXT
     ], [])

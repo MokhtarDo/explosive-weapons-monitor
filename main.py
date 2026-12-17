@@ -309,6 +309,36 @@ def main() -> int:
                    "xlsx": f"../reports/report-{d['date']}.xlsx"},
         )
 
+    # صفحات الشهور
+    months_dir = os.path.join(site_dir, "months")
+    os.makedirs(months_dir, exist_ok=True)
+    from bot.commands import month_label
+    month_list = []
+    for m in store.available_months(conn):
+        rows_for_month = store.month_rows(conn, m["month"])
+        counts: dict[str, int] = {}
+        for r in rows_for_month:
+            key = r.get("country") or "غير محدد"
+            counts[key] = counts.get(key, 0) + 1
+        month_by_country = [{"country": k, "incidents": v}
+                            for k, v in sorted(counts.items(), key=lambda kv: kv[1], reverse=True)]
+        month_totals = {
+            "day_incidents": len(rows_for_month),
+            "day_killed": sum(r.get("killed") or 0 for r in rows_for_month),
+            "day_injured": sum(r.get("injured") or 0 for r in rows_for_month),
+            "day_countries": len(counts),
+            "year_incidents": totals.get("year_incidents", 0),
+            "year_killed": totals.get("year_killed", 0),
+            "year_countries": totals.get("year_countries", 0),
+        }
+        html_report.build(
+            m["month"], rows_for_month, [], month_totals, month_by_country, [], cfg,
+            os.path.join(months_dir, f"{m['month']}.html"),
+            period_label=f"شهر {month_label(m['month'])}",
+        )
+        month_list.append({"month": m["month"], "label": month_label(m["month"]),
+                           "incidents": m["incidents"], "href": f"months/{m['month']}.html"})
+
     base = args.pages_url.rstrip("/")
     links = {
         "page": f"{base}/" if base else "",
@@ -318,7 +348,7 @@ def main() -> int:
     }
     html_report.build(
         report_date, day_rows, year_rows, totals, by_country_year, day_list[-30:], cfg,
-        os.path.join(site_dir, "index.html"), by_month=by_month_year,
+        os.path.join(site_dir, "index.html"), by_month=by_month_year, month_pages=month_list,
         files={"docx": f"reports/report-{report_date}.docx",
                "xlsx": f"reports/report-{report_date}.xlsx",
                "csv": f"data/{report_date[:4]}.json"},

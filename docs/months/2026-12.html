@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مرصد الأسلحة المتفجرة — رصد يومي عالمي — 2026-12</title>
+<style>
+  :root { --ink:#16233a; --muted:#5b6b82; --line:#dfe6ef; --bg:#f5f7fa; --accent:#8a1c1c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--ink); color:#fff; padding:18px 16px; }
+  header h1 { margin:0 0 6px; font-size:20px; }
+  header p { margin:0; font-size:13px; opacity:.85; }
+  .wrap { max-width:1180px; margin:0 auto; padding:16px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin:16px 0; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; text-align:center; }
+  .card b { display:block; font-size:22px; color:var(--accent); }
+  .card span { font-size:12px; color:var(--muted); }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:12px 0; }
+  select, input[type=search] { padding:9px 10px; border:1px solid var(--line); border-radius:8px; font-size:14px; background:#fff; min-width:150px; }
+  .count { font-size:13px; color:var(--muted); }
+  h2.sec { font-size:15px; margin:22px 0 8px; }
+  table { width:100%; border-collapse:collapse; background:#fff; font-size:13px; }
+  th[data-k] { cursor:pointer; user-select:none; }
+  th, td { border:1px solid var(--line); padding:7px 8px; text-align:right; vertical-align:top; }
+  th { background:#e8eef7; position:sticky; top:0; font-size:12px; }
+  tr:nth-child(even) td { background:#fbfcfe; }
+  a { color:#0b57a4; }
+  .badge { display:inline-block; background:#f1e7e7; color:var(--accent); border-radius:6px; padding:1px 6px; font-size:11px; }
+  details { margin:18px 0; background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 14px; }
+  summary { cursor:pointer; font-weight:600; padding:4px 0; }
+  .days { display:flex; flex-wrap:wrap; gap:6px; }
+  .days a { background:#fff; border:1px solid var(--line); border-radius:6px; padding:4px 8px; font-size:12px; text-decoration:none; }
+  footer { color:var(--muted); font-size:12px; padding:18px 0 40px; line-height:1.7; }
+  @media (max-width:720px) {
+    header h1 { font-size:17px; }
+    table { font-size:12px; }
+    th, td { padding:5px 6px; }
+    .hide-sm { display:none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>مرصد الأسلحة المتفجرة — رصد يومي عالمي</h1>
+  <p>وقائع استخدام الأسلحة المتفجرة وأثرها على المدنيين، من مصادر مفتوحة — شهر ديسمبر 2026 · آخر تحديث: 2026-12-17 18:55</p>
+</header>
+<div class="wrap">
+
+  <div class="cards">
+    <div class="card"><b id="c-count">124</b><span>وقائع اليوم</span></div>
+    <div class="card"><b>792</b><span>قتلى اليوم (المسجّل)</span></div>
+    <div class="card"><b>122</b><span>مصابين اليوم (المسجّل)</span></div>
+    <div class="card"><b>124</b><span>عداد السنة 2026: وقائع</span></div>
+    <div class="card"><b>792</b><span>قتلى السنة</span></div>
+    <div class="card"><b>17</b><span>دول السنة</span></div>
+  </div>
+
+  <h2 class="sec">العداد التراكمي لكل دولة — من 1 يناير 2026 لحد النهاردة (124 واقعة)</h2>
+  <table class="sortable" id="ct">
+    <thead><tr>
+      <th data-k="0">الدولة</th><th data-k="1">عدد الوقائع</th><th data-k="2">القتلى</th><th data-k="3">المصابين</th>
+    </tr></thead>
+    <tbody>
+      
+      <tr><td>اليمن</td><td>25</td><td></td><td></td></tr>
+      
+      <tr><td>إسرائيل</td><td>16</td><td></td><td></td></tr>
+      
+      <tr><td>السودان</td><td>12</td><td></td><td></td></tr>
+      
+      <tr><td>سوريا</td><td>12</td><td></td><td></td></tr>
+      
+      <tr><td>أوكرانيا</td><td>12</td><td></td><td></td></tr>
+      
+      <tr><td>فلسطين</td><td>9</td><td></td><td></td></tr>
+      
+      <tr><td>غير محدد</td><td>9</td><td></td><td></td></tr>
+      
+      <tr><td>لبنان</td><td>7</td><td></td><td></td></tr>
+      
+      <tr><td>السعودية</td><td>4</td><td></td><td></td></tr>
+      
+      <tr><td>روسيا</td><td>4</td><td></td><td></td></tr>
+      
+      <tr><td>ميانمار</td><td>3</td><td></td><td></td></tr>
+      
+      <tr><td>العراق</td><td>3</td><td></td><td></td></tr>
+      
+      <tr><td>إثيوبيا</td><td>2</td><td></td><td></td></tr>
+      
+      <tr><td>إيران</td><td>2</td><td></td><td></td></tr>
+      
+      <tr><td>تونس</td><td>2</td><td></td><td></td></tr>
+      
+      <tr><td>نيجيريا</td><td>1</td><td></td><td></td></tr>
+      
+      <tr><td>الكويت</td><td>1</td><td></td><td></td></tr>
+      
+    </tbody>
+  </table>
+
+  
+
+  <h2 class="sec">شهر ديسمبر 2026 (124)</h2>
+  <div class="bar">
+    <select id="country"><option value="">كل الدول</option>
+      <option value="اليمن">اليمن (25)</option><option value="إسرائيل">إسرائيل (16)</option><option value="السودان">السودان (12)</option><option value="سوريا">سوريا (12)</option><option value="أوكرانيا">أوكرانيا (12)</option><option value="فلسطين">فلسطين (9)</option><option value="غير محدد">غير محدد (9)</option><option value="لبنان">لبنان (7)</option><option value="السعودية">السعودية (4)</option><option value="روسيا">روسيا (4)</option><option value="ميانمار">ميانمار (3)</option><option value="العراق">العراق (3)</option><option value="إثيوبيا">إثيوبيا (2)</option><option value="إيران">إيران (2)</option><option value="تونس">تونس (2)</option><option value="نيجيريا">نيجيريا (1)</option><option value="الكويت">الكويت (1)</option>
+    </select>
+    <input type="search" id="q" placeholder="دوّر في العناوين أو الأماكن">
+    <span class="count" id="shown">المعروض: 124</span>
+    
+  </div>
+
+  <table id="tbl">
+    <thead>
+      <tr>
+        <th>الدولة</th><th>التاريخ</th><th class="hide-sm">المكان</th><th class="hide-sm">الطرف</th>
+        <th class="hide-sm">نوع الذخيرة</th><th class="hide-sm">طريقة الإطلاق</th>
+        <th>قتلى</th><th>مصابين</th><th class="hide-sm">اللي اتضرر</th><th>المصدر</th>
+      </tr>
+    </thead>
+    <tbody>
+      
+      <tr id="i1" data-country="نيجيريا">
+        <td>نيجيريا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>200</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiSkFVX3lxTE8xVGlpTk9rUDJSNTBOejlHWENQdTZJMEFibGh2YUF6ZjVuZXpMaXRHNTBhaDBuekd6bjFBdlJZODFveGg0Mm1vdEln?oc=5" target="_blank" rel="noopener">جريدة القدس</a></td>
+      </tr>
+      
+      <tr id="i2" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">حجة</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>100</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMilwNBVV95cUxOWlBpX2VXZUhvZ1B4LTJ1bE9TZGgyT3MtQnFrMDlrd2xuRWFHRWNMS2hEWUJ6azZrWVJab3Z4MDZPU1ktSm1qeTZTRm4yTXJreEhraThkVHFxTXN2ZDVWR1hmY1pydDZLX1RveGx3NGtRQV95ZElXY0N5eTNVdG1GdGxWZWJTVnpVelVUMmc4ZV9uYkR1OVp4Q2JNQ3MwWUJMMmp0d1o5MTdkV2tpRS1NaVR5MThrbk9UTnpEc0RyVG5VY3d0VHh0aVo1amFRUk5IbEdqOWppbVJ5WEVyUW9vRGtrbEQyM19ob1I4R1IzUzllWFM3MFpaX2xVR3ktUHNwNjVjY2pRWXBSRV82ZHlzQU9uQ1BxUE95cHpodElYdDRNYVNCcmU4aVFVRmhBRGtpSVBENFc4M2FRWGYtUGRoU2xtQnRGS3JHb3RfTTNLUmRhMVdEdUZ4bzR0b3pUb2lMVC12YW42SlZxREFEVEdBWFlZeUJxU2VEbERpOHJMdXBPZW5nZm9KSnU1dlRJSUtlVWRIRFNBMA?oc=5" target="_blank" rel="noopener">France 24</a></td>
+      </tr>
+      
+      <tr id="i3" data-country="ميانمار">
+        <td>ميانمار</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>60</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi_ANBVV95cUxOXy1XZnJzdTU4X1Fod29SQ1pRbDVZbThXcVB5Ul9kV2ZZSVQtNnRURXVhX0NHYUNRcXAtQ1pSWXp6VmhmRnNNNVNmaUtGaEdvektNSE5hclZXSFBqRWRoSGxuMi1fXzRWYTRLaG1BdkZ3dWVxY01uODdOeVo0bjk0aWV1UzhEWmoxVV9qc2NBVFAtd0d6T2RPMm5uYVVsTlU4akYwa2ZfdjJFblc4QjVrR2VFWnBETl94YzZVNTZ5LVdsZWxKeGVTOFpzUUNMWG4zZ0hVc3dweTltUXdrdS0yVXRHaU9QdVpKQXd5X1VfMC1CRmwzQm0wOXNvWDBYUTR3TThVMktkVUV5akQ5LWJQYmJ5Wlh5RVpzcU5OSDlkZ2lacWJCemFqYk9jaE1aVHdYelJoMl81aWp0cFEtY3huTW5rc0ZFX2ZIeHZTU2MyaHFuN3pQRFZBU3gtWkY3WnhvRlV6OEV1aFUtdnk1Y0hqYkdDb3BBSGtBQ1JqZTdPLUVsV0tSMnJtN20zeDgxdm9lbG0tWlBqeGpscld5N1VhS3R5U0xXSThQUGdyTVZCOWVxcGtMVFVwQzhJVVdrLUlGUTV2eWQ3dDV3WWQ2RWl5azhEMDRadlZWTkxlV3QteUJzNVgzUjNVby13dkhkUC1GUnp0ejhSWmQ1YldH?oc=5" target="_blank" rel="noopener">فلسطين أون لاين</a></td>
+      </tr>
+      
+      <tr id="i4" data-country="فلسطين">
+        <td>فلسطين</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غزة</td>
+        <td class="hide-sm">إسرائيل (الطيران/الجيش الإسرائيلي)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>43</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi8gFBVV95cUxQeFZRX1o2aTVCZ1Y1dTE4WkZpdDBuVTR4VnBvVVZuZEw2Zk1Ncl9CQXFBYWxoN3RDLUZ0cWNHeEFYWkxYTGlSdDA3LVBTb09uWEp0WnpfcDFHcloxZlkwQzhoUnRsNUplNzRuZmRXSFBRNFg4YTlwVXBKRTZIenZzTHlxY0QwLUV1MElIOE43UDZ6UHh2bERIb3dIUVhTYVJxTFRmZ0tmSkRCZ1ZPeW1uN0xHbWNIRmFxX0JaMmdXN2ZyTkdnbjVRTU5rVUk2WFVYRjdIdjYzUDJsdFNwZm50S1BqZWhQNzM1dUNtQVNmVDQ4Zw?oc=5" target="_blank" rel="noopener">Amnesty International</a></td>
+      </tr>
+      
+      <tr id="i5" data-country="السودان">
+        <td>السودان</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">الخرطوم</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">اشتباكات بالأسلحة الثقيلة</td>
+        <td>43</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiuANBVV95cUxPVjF4UThTSmMtcXE0OTdQTURvNF8zZlhuTVVETWdXZldQaldxVlN1LWctTlJQU0FzM1M0QjlkSWpsLUhZYS1LTF9nR0dPdzlmbGI2OVdQYUV5dWMweGtQZzRwLWJTb3h5bFJqQ0d2VHU5UGlXTURMMXVTSTJzY2dMNmZpcFJtZzVCN0tpMVhYVXVFcFVBZTh5X1o2cm5BS25HbG1menJ2UVFsNVRfYnNlN3JQT0ZNdjZQVU1RSUxjdmw4QVlwSXFNZHpFOFdENVpnVlJvQVE2NXhDalE5MHdUMTU5YWN0VG5uSko0MjZ4MENtNW8tLXNlOUpGZVlBWGV3VkpTOUktd29OMU1OV3Q1ZzltbjBra01yNEhtMlpNZUpmVzVvb0xoUUE1ZjRhLVhheXFUNlBYUlZDTkxOOWU2RWRkRU1scnJCb0dSNkluU2JhTmxFNWtDdzNtbTBEb0p1UEtLWThTa0RuelZOb2JCT2ZWRklvSXBhQk43SzJaazdzSExIM002Um9CUVBiZzk2S2NLVXBmNHBsYTdoMWVwYlgzTms4Z081TFdJNU8wUmNYQ3V4ZWVfZNIBvgNBVV95cUxNZEtJbXlkUmZHem93aEI4a1JCcHZSVFZEWkFBSWUzZ1pHVUFpcV9PQUc2aUtDc1JYQS1XZkVlN2tJRFMxN3dDbllSQ2xqZFI2clFmX2FQc3VQa3VWRXNrLXRrS0R3eTVHN3ZhUjMzMHU3WWphMTdDU1FFUW5Yb2FkYzJOdjlHcVF5UHMzQklzQUQ1S3kxUlRJMjNaRVZrN284c0ZOVEtJX3dSSVJOTGwyZU9mRl9NN0pJUnF6RkVxb2xXUjRJZWZaOGNBY3pMYTctRnZtbDBXY1pOVDNZZTdIUUViZnVFQTJoMVF2WFpmTFpSMWZCWHNZaDZPMmR3WEpzR3JHZ3Q3eWU0dlBaNjhYVU9nb25QUHo2LUg5NVlTaXBfLWpzUm41NTR1UUNsLUtrbmFQdWw4US1peWZScHI0Vzlfc3JqYThjbHdUYnEwRHVCeW93QmY5RFl4Sm1EZmhlWG5HYU1OMXI4N2lDY1h6NHRxR01zS0w2MVgzTzN6WkhSSFlGbVhSek9UZlZXNGVNU3VZZ0JlZEMyNTRDSUVMZllZclpQemxUOGNmR0RUWElrMWNaTDQ2NXlRU0tCQQ?oc=5" target="_blank" rel="noopener">تلفزيون سوريا</a></td>
+      </tr>
+      
+      <tr id="i6" data-country="سوريا">
+        <td>سوريا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">معرة النعمان</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>43</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiU0FVX3lxTE0yVXFUdEFoTGo0Zy1WbG1ZUFVMV1pZRERNaVFMTURlMjY5QnViaHlxb3o0SkFicWJJeU5ETG1EcFZ2OGxQY3ZNRjFDOTROVDVlakNN0gFTQVVfeXFMTTJVcVR0QWhMajRnLVZsbVlQVUxXWllERE1pUUxNRGUyNjlCdWJoeXFvejRKQWJxYkl5TkRMbURwVnY4bFBjdk1GMUM5NE5UNWVqQ00?oc=5" target="_blank" rel="noopener">جريدة عمان</a></td>
+      </tr>
+      
+      <tr id="i7" data-country="السودان">
+        <td>السودان</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>34</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi3gNBVV95cUxNb0VqQmFNaGNlMW10LUk0NG54al9uTld3NUQwWW1XWnZ5a2RVTE9rclAyeUhtRE82MElvYVBMUWY2RGJzU1hjSldQZVhhTlkyVGpRQVhBSXU2eVZGaHpDbFdEM1VlS2daZ2w1RXJxVGJ2cGRpVTFDRUhRUGYxeWlrMTJRbDJqSU8yOWFSdU5vQXhKU280bFg5a3RjdVlCdWtiQ05Cc29iTUVMSEFpQ0w2RmVrTGx0TzY5TVZ5dUN0cm5nMnMyZ3pFZWtWVHlKb2h6bHhTeW9Ra2FXVHluVFdsUG11Vng2cUNZOVVSNHA1ekFtVGdlU2ZFczNTZEpDSTVDai1Xd2dEZjdhTkxxNlNOMTcwakxIU1hsaE1LQ3o4SS11Y0poa25JSG5rbWtIbFZwTlFWbEx6bnN4OW9xRXBDRWRvRnB6dU5RbjZINjFNWnh6V29CWGZGQmNLcnBYRmZ3N1h6OGZXZS1pVUpJSDR3THhDZG5CYUx0RFNhV3JLZmtGLTNycVhVWk5kNDFWb1lqeWR6UGNDUjRSMlVVNkxwWFRTRWo2S2h2aHJyUjFUOHUtVVJRUXRWNWk2Mjd5bzdIZ0ltQTA1REduN2YtTlQxbUY5SjJCYTFvaWpueFhR?oc=5" target="_blank" rel="noopener">middle-east-online.com</a></td>
+      </tr>
+      
+      <tr id="i8" data-country="أوكرانيا">
+        <td>أوكرانيا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">روسيا</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>30</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxNSmZGQ2RUbkh3S0pBbGVNV0w0OEZWYWNSV2hsMXFib21ZQnRDQlg2RXBLSzlxbFk3UkEtamVZem9wc0pWT3lsR0xhbkQxOVlBMlJxNGJUR2ltZnlld19LQlRIYXhld0FjUXBoc1BnSGFSZVRKWkZBSkZNNjlZWkE3TzBDS1A5Z0p1VWNzS0QzWkhROUpGYzd6cy1ZUkp1U1JR?oc=5" target="_blank" rel="noopener">The Kyiv Independent</a></td>
+      </tr>
+      
+      <tr id="i9" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">حجة</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>30</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxQZ3pqOTZiUXZJRnF0eTBRMlk3UFdKU2pWU1llS1FpeWNNaC1yZHBkcGs3NXo1ZlRrZUkxeTRoSC1Wa2R1WXdJMXpIaHM5M3RFRTd1ejVGUEhQb2E2V2lSVzFIbm56T2FQUTlkamFSQmNVWm5LNjFFcUF2WGJhd29hOEViUQ?oc=5" target="_blank" rel="noopener">BBC</a></td>
+      </tr>
+      
+      <tr id="i10" data-country="غير محدد">
+        <td>غير محدد</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>30</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiREFVX3lxTE03MndEMm9TbE8tYlJiUW9lN1JsSVZ2S0tKcHhiLWdSN2pLbjBQbVRreUtFdk1BWEdKM0IzaU1fUnFWRXhy?oc=5" target="_blank" rel="noopener">المشاهد نت</a></td>
+      </tr>
+      
+      <tr id="i11" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">تعز</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>30</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMixAJBVV95cUxPQjJ5R1VpdjZvMmxxNEZkZ24xR1o3RUJSalRpWEx1X09URXVTb0FRQVI0YS1fX1lRUUtpSlV5UjBmVF91YnVSbWhEYnZJRE12cGdERnplR0FIOTRCeWJkS2hETjBjZ2RFd2lucHpIZWhlZXdjU2Q0ZURnUkEtaFNmMTVLeHE5ZE9OSENJWThKMlhiM1FORUJ4ZnNyaDVNTU5aTVpNUDZ5WGMxclI3VVNVbXhjckUwRzRVWjdmWnRKZWlMWWdCR0UxSEk3SmU5TWVBNWYtRWFaOTVPOEUwTXBjQUdsZkNwRGt2Ym5KT2JnQXlMTlU2ZjVJckV3ZTUxVk1SQjhSNzJVRTNVckI1ZDRLUEZXY3I2a1U1Y0ZOeFRhWHdkcWlBUUJmcnFtelBXMmpJMWwxbXoybV82OGMyaUM4WS1wN24?oc=5" target="_blank" rel="noopener">القدس العربي</a></td>
+      </tr>
+      
+      <tr id="i12" data-country="أوكرانيا">
+        <td>أوكرانيا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">كييف</td>
+        <td class="hide-sm">روسيا</td>
+        <td class="hide-sm">صاروخ (غير محدد النوع)</td>
+        <td class="hide-sm">قصف صاروخي</td>
+        <td>20</td>
+        <td>-</td>
+        <td class="hide-sm">غير ذلك</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiywFBVV95cUxNYzA2NHE5aWN3U0VDazlJU3NaYWxxaGJyVGNMVVBHQXdRZld6ZXZZVFdHTG9PMWlpSEFERGY1dEVpOGN5clhZNWhsaUxsbTdZMDdUUlM1RVNGZGxUS0tpSFVubkRad21HMkU3UTg5aWtSLUdVVHFlTlRhdkhYa3dyOTlBNGdSbkZaSXRFN0lTV0ZBNjJCd1VTdWV2emlobnNqSVRLMVBKQVRkN0xqaGRsUC1QcThDU0FuN3hxUzRtWkJrck4xbEpGMVA3NNIB0AFBVV95cUxPS2t3dHF2dXUzc2xMbGM3QjYxbG1EQXdxN3NaRW5pYUppSHhYU0I4RjY1eGtZM3lQRGJTaDQ1MkVlQ1ZIRE1TajJOVi1qRmtSdld5VmZOcjNsNGxuOEtUSWU2RUtibzVfYVVpeUJmQi1XQ21HeXBXVWprN1JiLVNfeWdPTHZUNU1NQTV4OHRxYXB2SHh1UTQyVjRUUnZmSVg4Nmo5OUdOSDdtdnBQOEZnNUVLTlRhY3VEQWRQRENnM1BNMnNrak1MXzRhdG91OE1N?oc=5" target="_blank" rel="noopener">ABC7 Bay Area</a></td>
+      </tr>
+      
+      <tr id="i13" data-country="سوريا">
+        <td>سوريا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">حلب</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>20</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMijARBVV95cUxNUnp3RjlYZnlPalV5aUl6R0d4ZU9rSkRtaUpCTlZVZDVHcVZnNlByd2ctbG05M1p5MExLaDBPZEdGWm9MQ1IzUVdnUXNROEE3OFVXenVyZjRvYmppRDFWWEhPWFhXYlM1RXdyS3NITFc4RkRCc2diMDU5OUxRZTF3WG1HeGFNMHZwMGpOQmJnMDhWenFBbmdSRk94Um93N01rMlpJRkVHTGpBZVBfbTJrNzExRnJjd3QxNlBsRUZJLUJ5aVFpWjV5QlBYVWJDdG84eFBMdXdPblBraU9hcnl3RUNQUFlEd2dvb3BUek9idU5zU2h3a0E0NEtFVENOcFFINUEyMkd5Z0FtVFZEYXhRSnpDNUQ0d2N5Y1FVOGlYc3dLU3R2ZWxzWmlTY2wwd1N6eHN1Rmp5LVdWVkFPcHNrWUlZdWgtRTRDZ28yNzdzRVR1dW5WUkt4RzZLejZncVJsZ2toRUhxRUlxVTFKQTRPMmh4NXNNYkFlUVZrQ0duMEV6MmR1SWhrVW40X1VaeVNCeV8yZ1BwYm5iejBWVHNVZ0EwMWFnT1FLWXl1RW5RdGJhY2dsdzVzLW0wTnpvT1lqNWRQWnlYZnkzMmtnNExWTFJFRC1Dbi0tZmtzYjN0TmU1d3lZTlEtY2FfMWowZ3ZCTkZXbWY2eUM0RmZtQVBDdTdWRzI1YzgybFJGb9IBkgRBVV95cUxPR1ZuNkNOSG55TGhRUENnQnp4LTNwT29uMVE5ZlVzY0paMXJyWU92Z3AtYzZha1JQenFsb1d4T2RxQTFTUWwwaERsbnlQMGltdGpQYm0xLWVtdGhieXlQd2NqMnFZZzdKelRNX1V2Zko4TVBhOV9XTEJwUXh4Z1Rka1hrSnlheFpXdHhoVU96U09zcTl1VEZLbzBGOFJxUzcxaHFVSHowSFRrcy1Wb3NmY3NWTGpDamVVWnBnckV5TFZmaE1aYTdQUUtzX21KbmIyQVdFMnBHcXNmcm9ETXJ0cEtSa2x3ckQ5bzN2MFlrNU5nN3U3X3UtOVN5d3hQU1RkanJmdWMyMVQ4clRKcXVIemdWQjVUZ2phU1F2RnhwR25mNWcxYUNFb3cyeGdpZy1CcGlkX0kyTXFKZGp0R1d5RFFZOEJHbWhoM0VqOVBUb1ZJNzBlalpUWTVHeFh0YlJsUlkxMlJ6ZlhhUTFZYTl4eFY5Y2huWmxjMHhPSE5RUWZSWVlsc21kTVAtWUpBb095NXVZYVFTZThfVVA1eFFuemtQTVMwbVhMV3d4SmpOZkZkdnNYLXVsc3BjMWtGYmQwX2k3blkxNGJzNmtMQmN2UUd1UmF0bXJpa1V2dnhiUlBnQ3UwNV9ZMlVtSHFfQ1cwelAyYlBNZjE3ZnlkTHNjdG85M2hfZkt0RVFEVF8wRGg4UQ?oc=5" target="_blank" rel="noopener">تلفزيون سوريا</a></td>
+      </tr>
+      
+      <tr id="i14" data-country="السودان">
+        <td>السودان</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">الخرطوم</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>20</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi1wJBVV95cUxNMUQyMTZHdzhMMk1wd1IwY0ZuQ2VBeHJ3T21DNE9ndTRtQlBWRE1XNVJaeHR3RHNpT200N1pvd0ZlVFhwQ0lIZlEzV1dpZkRLZHFzSFdUQWl5Z080N1Vuc3lpaHZ4UUlKQTdsRnpTY3ppbkFvNGhKRGZxTjJYdFdRNnl4M2prRHNQMTFKd1g0c1ZGZTg2QTMxSGJxTjZZRlJTdU8wV3NpT3JmcmptdzB2Q1ZwMkszbHNYbGwycHM3OXliRjZIcUdYRG9MdzhMcEpwXy1tNHRKMWdkcDA4LUc4LVJmblVHWWFNdXVKbFRVUDdoejBnd2hkZ1dPanBRN3hnUFhjekdCb2dtVHpRWXhIRENLejZSY2oxMWNiY1d0SnNRdGpLZG9OYjUyT0VKQ24zR083OXRDdHVVQlh5UkVCekdZNldPVXJIV1o2a205Yk94eWlJamFv?oc=5" target="_blank" rel="noopener">الجزيرة نت</a></td>
+      </tr>
+      
+      <tr id="i15" data-country="سوريا">
+        <td>سوريا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">روسيا</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>15</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMikwRBVV95cUxPUktOWno4YjIyUkxzbWJHNi1UT0xCUUlCTHByMUVlYll3V0o3UDdaWW1kdC1xblR6LTA0Wk1EZDEwLUJ5LWpaNFJESExJem9SXzlHd0hhblYtdGNaMW9TRUZoSlI5WGk5SmNxelp3NEI4YVJWWTQ1UklNR1lYR3dVOVpseWo4eXRoRV9iSXdIZmZpdU43c3BfQWxadXZDYkp3eGZuYjR0QWVERTFiUDZvVl9jX1hOYmxfZ0E1UEFyZ044OVF5TmctNElnTklydldoSEY5Mk1RaGx5b1FCVDVBMUFXd2xra013eEpuR1NFUkNRMThobUdhMU5GNmZFSi1SeHRuUGduSlRyQnlablZhZHQzSVhMdTlsZ0hYOEZYQXNTTm5XOG9aV2M2ZE15eHNIampwVHdpVldGMFFDb0NSQzBfclBqaWJsVk1QOU9ESE1uSUc4bHE5Tm1MRkpnMHk3V3llOHJMLWR1US1zeFBqX3RnVW9sNWxGemtxSndDRmZ1ekhIVkw2VlozeHEtZEpReUNxRWM4MEFJdHRBX1J0UF9SNGZRNnNmalZKSk9PckVIRmVaNmVKb0R2OVZua0dYd2V3Wkh3dEhGZHFGVWZpeHZacVE2bVduc0ZWdGFsVnctRmRtMUk5UTgtLUtUeWJ5a0M4UkJTSl8ySDBONVI1N3VrdmkxemRNOW9sQ21aWWhxd3fSAZgEQVVfeXFMUGtEaERiYlNVUTE1OGtwUzI1cTBRckVUbmhUYzFxb3RQbk9rc0VLZmJwc25QZXpNZlBGcmJPTXZCY3BickRiSF9hLVVieUt1ZHFjelBHM1diWXg3UnJwZVpwdURpZUZodm9qa3JZZ05EMW1NSmtLbTlIVDNfbkVrSHNpazAzbjNzSzFvUGswNWRfLWdrSE9DTUY5Nm95c01WVjRHQ085bDY4ZV9LTERYUGVwd0ZsTmhiTzFGZXNCejlKX1pIN1JNMi1XajBiWDVaZy0taUhOUWRteTVMdGl5UjBDUDBpcHRUX2drdmhsU0FpOUZJTjdpRk9iUnVQOUpnaElrRnNXVy1ZMFRETS1PSXdBRkZRZDFPZzhFY3ptaUdVU0Qwc2JQVG9ISzBuOG1VSmxZVXdzZ1BmLVZJcGRRZzNTSkZ6SGJkcFJLU1hqWW96WlBzdFI1UHFmRWlfNk54U19qR29TOXVjZmdGNy1keHVxb1IybW94R21Ybm45WmNLRmZmc1VhQUZGSHZpS3ZUV1ZiX0FOUU5FbTB3LVBoT0hnLWlxV2h1WHlhemg4T05EZjZrT0JBUGt3VFlLNzVmWTBYZVNwbW96b3RkNlR5bUM5bFZWTWQ5N3BlZThFUXpnS1lhR0hpX0ltMWN5d3p1RXRsQmxiblVNQ1BxQlEyQmRQUDlUeVJZVGFVdzEtME5iazg0cVd6Y3U?oc=5" target="_blank" rel="noopener">تلفزيون سوريا</a></td>
+      </tr>
+      
+      <tr id="i16" data-country="إثيوبيا">
+        <td>إثيوبيا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">تيغراي</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">طائرة مسيّرة</td>
+        <td class="hide-sm">هجوم بطائرة مسيّرة</td>
+        <td>14</td>
+        <td>-</td>
+        <td class="hide-sm">صحة</td>
+        <td><a href="https://www.hrw.org/news/2026/12/17/ethiopia-drone-strike-in-tigray-kills-civilians" target="_blank" rel="noopener">هيومان رايتس ووتش</a></td>
+      </tr>
+      
+      <tr id="i17" data-country="فلسطين">
+        <td>فلسطين</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">أريحا</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>11</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMicEFVX3lxTE9taHZ0Rl8wRWUzYmF0OVNNdXZjRmJWY1Bobjlla3pvREpaQ1RXeWZSVDh4QUdNQmdSRGdqRGJGMXJTM19ZeDdjUjEyRi1BTkVKU3lxa1p3TlFuc09FWW0yRXJzZXhhT2pHMnE2LVhEOUY?oc=5" target="_blank" rel="noopener">دنيا الوطن</a></td>
+      </tr>
+      
+      <tr id="i18" data-country="لبنان">
+        <td>لبنان</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">صور</td>
+        <td class="hide-sm">الحوثيون (أنصار الله)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>10</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiyANBVV95cUxQV3dZU0FETmcyQ3ZDQWNpeERsR1B3cEJ4U004YmdkVTVUYjBEenVjQWZHODRtWXhXMlZ4QVVKRzNrWDhoZEJMRjFmaDJDMnJ2UnZpNDFpUTU4ZVJQRnpZcDE2bWZ5MXlrR0tjQU5jdHhDVmhwY250NTlJdld5WUpWZDhpd0pjZzBtczBhdUM4ZmU0X2d0Mm5xUFR6eE8zTHl2cUZtRzdkS3hWYmhybThDX0VhWXpSRWk2dkJHenF5WnRuMlR2ZmpRZXRMVmxXaThGOE5pcXpENjFrZ2gxaHN4TndXLVBuZXFMUUtaTjBhb3R0dDlQTE9XRTBhSVdveTVSempzdDJ2Sko4Um5iLXF4S0g4WEhZZ2dZLXMtRXJPR1Q0Yzl3SUc1VEJ0TFBNNUtNbklfZUFwMkpQRHhkNWNqbFBBV2lFSmZLMlI4YnRkSXRpUUV5ajh0RmNDX0pCcDZWZ3pSUVRvV3BaMTRwaFVFbWhRV2ktdFhMYzBDUndtT1MtR19zWkh4dWd2eHFQRkJYcFpVSGhRd1I4WTNFMnp2RzhvbEx0eFdqcGdKUXlrdVdFNXpuM0RldEc1RDkyS3FUd2lVYXNqUE8?oc=5" target="_blank" rel="noopener">الاتحاد للأخبار</a></td>
+      </tr>
+      
+      <tr id="i19" data-country="فلسطين">
+        <td>فلسطين</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">أريحا</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>10</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi7gJBVV95cUxOd2podDNoT1JTMnh1Q0VmUjdud0dCUEpTbDJBQmM5aER5SFRxbjZySnI2UWNKdUl2YWY0NTdwVEswODBjc0p1OExydGlpYnFFYVZIbmpjTHRiV19scGVoaVhVSHlQbzNCRlBDc24tMWJ3UkJoNGRnVmg3Q3N2bm1fMW5QdE82OGN5MWlJMkx4X3pUeFV2b3FsUnJxN242QUFSc3ZXQTJCWHdSeF9IcEFzZnBHNlpTRzc1TWNwTGREM3g4dGJmblI5S2Z2aWp1eWJsZC1GWGw1OG5FMzA3TnhJMGg1cUFEODNjb2duUk5UV0M3Tk9iMVJvVm5uOVVTVnlCSVJBS2VaZXVBYW40R3JKLXJCTjREb3lfcU80ckVTUWh2ME1KdlU4dFhuSUV3MEVuVDZyWHYzNmZpM1V0Qy1aSG4tN1FrNnc4bC0zWExqbzcwM1RqWC1sdmhfNGtQbm1PY2REVGFmSnpOT203WXfSAfMCQVVfeXFMTVFlRlZOaDVzb09lcWtvbWJQd0QtMmMzVmFhN1lNV2RLaXhuZGVaNlFGc3Z2anpyWlZ4X1JTWDhEUzE2Rjl3dVBRcE4yM0lId2l5ZnpETmNYajhfc3pZOFN4SHBqdS1YWTA5UWRZQnRuTlk5b1JfT2RYYUNsMWYwOUVSZzFIeWI5Ykh5dGZJR2JyYndZeUtsQUU5cWc3cTBkVmU4NkpvYmI4bkVkMkZPT0M0UlNYdmw2bDVhVE8yWmIyOGUxOG96YlY3MmFfbklqN0NVV180c3Y2WlVybzNyNXprR3BYSFRRWjE4V1J5aC1Jb0R0Q0VOUTdUVm5SM3JINXE5UG42SDZDWk9LWnByc1M3R2VVTGNLSVg3LWlTWXVZTXlWbTNDOHlrb0Rqd24wRzJiYnRSRkJjaUE1Z2JBU2llbE51QnJaenpmdzcydWxjWmNqVkF5N0ZXNlFmRUZnMWR2R0dncm04eVNfbDBpWnpPaWs?oc=5" target="_blank" rel="noopener">تلفزيون سوريا</a></td>
+      </tr>
+      
+      <tr id="i20" data-country="غير محدد">
+        <td>غير محدد</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">طائرة مسيّرة</td>
+        <td class="hide-sm">هجوم بطائرة مسيّرة</td>
+        <td>9</td>
+        <td>5</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://www.radiotamazuj.org/en/news/article/9-civilians-killed-5-injured-in-drone-strike-in-west-kordofans-ghubeish" target="_blank" rel="noopener">راديو تمازج</a></td>
+      </tr>
+      
+      <tr id="i21" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">تعز</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>6</td>
+        <td>8</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiuANBVV95cUxOV2JYVE5yY291RThTZ3REZGFJcDVUUV9GVkxnUjJoSHFSdEtBNFNtSWxhYzFNdHUybmJ4TnhHZzhyZ0pwQUtSSlhtZEFkcVpPWXJrUGo0N3Zha2hGd1V2bGprMGZFMFNQRGVGdUNnRmF3eGllMHlUSjFSeEpMVVdlQjZURE5haENWeldwcnJVWHJBYjRKUUY0OUdoT051V3h3dmVIUWtJVk90M0lxdll0VDNCMkdQRDk2TjZnUU9UYXNsU1puT01MZXRDc0h0QXhKekhsU2JWakJ0d1o4M3VWY0VYRkgtZ2lDdURWaDJ1eXBBTmNIWHpuZzV1VmxiM0FONng0Ykc4RnozNXVjN1o4UmlfakowZncwUDJSc1ktZHA5WkJOVFJjV29pQkZhcFJMcWdheGJKTVJpaU9Gbk9NTlF0OEZQT1BKWWFrbzlWeWhOM2F3TjRiZ0NWYXBHVHRTTnRDSFFhMF9kYmhqcHV3Z3VkSFpnUUZQRjYwN25OWUJmcjhKRHFYcUhGZzlGS3VCQVcxenYxS0I2cmc0dnFmS0lGTEd4NGs2dk9qaS1WMlhrdzVLRTBnNg?oc=5" target="_blank" rel="noopener">العربي الجديد</a></td>
+      </tr>
+      
+      <tr id="i22" data-country="إسرائيل">
+        <td>إسرائيل</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">دمشق</td>
+        <td class="hide-sm">إسرائيل (الطيران/الجيش الإسرائيلي)</td>
+        <td class="hide-sm">قذيفة مدفعية</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>4</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://www.bbc.com/arabic/articles/c83vgqqpp92eo?at_medium=RSS&at_campaign=rss" target="_blank" rel="noopener">بي بي سي عربي</a></td>
+      </tr>
+      
+      <tr id="i23" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">عدن</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قنبلة (غير محدد النوع)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>3</td>
+        <td>25</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiSEFVX3lxTE1sOFQxNUs3aVZUUUhOdmJPcDA2YzAtSEhVNktfTnk5QWY1NzNIUk5wTjktcXE0TTNuclRheEF2UVpsN0NVSk5ZXw?oc=5" target="_blank" rel="noopener">يمن فيوتشر</a></td>
+      </tr>
+      
+      <tr id="i24" data-country="السودان">
+        <td>السودان</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">الخرطوم</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi1wNBVV95cUxQSVZfbHpiNG9nZVFyWGhSd1hjd3JZaFJqYXhJWnhKVEVxVk9VVDVIZ2FGN0JNWW9GS0tyNUZ5dzZtdGFWOExOLXE4VzFpMkpKcmZ6Y1IzOG9oNEYyWGZ6NzUzckxoNEhZR0pyeUFEVXZaNzJlVTZSUTNKQS1qT0FyS1BuYkFHMVNtblR2aDNqcERvNlRwZlZWellodkQyVERJbHlMc1c0a2NxVEM1WTJWYzNmY2tsOUpVb1gzOUpiejRxME5YZkIyM3hfcXdmbU5mZnVvUlZhZ212YzFuWktyWDRwb0lLYVJvLWh3eS1wVlNUaTUzNW1fdGtscGFsbDZfYlFyOWItb1lWcXhncDltQ2VjaUZyZE53OTdBVzRGUHFtTGtTeWI2VHZ2UXhxMWNVWkNlZ2t3THNhM1ZuR1FhNEVtV0M1V1pmX2h3M2c5OHYzQldkQ3lsUUhTSlpIbE83VHo0RDlYVkhqVW9EZ3hFckl6b0NlRGlxanJIS21MM3R2bGZKWFA5aEE0aHRXYVNpRTk2c1MyaGR1N2ZjSzVqZ0VTZzlRT2I0ajFRVjNUc0ZkLU9ZY2k2dlBYNDBNV1pScW5CMDdfLTdCRzNQMDRGZ0F1a0plOEXSAdIDQVVfeXFMUE5NRld3MUpRUnk4SWtVdU5Fek9pbHhCdktPRmRUbFlOSXUwYk1Tek1RVk9pVXpNTzZacjJrdmdZWXRqTmxISDNQYUdvWFFXUzFoVzlvdzRKaUljTmczT3U1SXpuaHNsREpBWlJDdjBnTlYxRm40SWZFamREWFNsTWRyNlRyQkpJMWI3QUVDbnpTQUoySFZUMFdVOWtfQl9ielhMZmY5WjMxbnFGdGw0Q1RrcWNSbUJ2U051WXpKaFFrRU9DU1R6SHpzODVFTm02MTIzT0NBVkY0M19qUG1rS28tQnhjVFVLZVNVYTVUZUdnZ01FeG90dWliSE1lWGlCU0ZwUnpDRWZ4Umh0NXFldXZyaVZhUC1SVUI4U0xkNzV4VzRoSF9Sdmo3S3B4ZXdYUkx4RlZPQmJxM1JydFhkRFpSa3BPNlpMOXg3eWJNUmVJVTZ2bHhQRnZ5TS1nal9aMnEwMmZjLVFnbEtkQk5iRkZvNGxVMEczUVVaSjVJRXFsV241U24tODdDSnpXMEhELWxtUXE2elY4MDBLYnRiR0YxU25TaVY3LXd4dFlMem1xUXpsSDNzZU5VU0MzcGxwOUZsNFhLcWl5UzdVM2NvM2FvZw?oc=5" target="_blank" rel="noopener">اليوم السابع</a></td>
+      </tr>
+      
+      <tr id="i25" data-country="السعودية">
+        <td>السعودية</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">صاروخ (غير محدد النوع)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiSEFVX3lxTE9ERGt0SWE5em5uNFJzX1ptel82UVBoZzFFVUVEOEVSOWFsMGpPTFRpN0RZMS1ObHljbkI2dWt6dXltQTRONkRYSQ?oc=5" target="_blank" rel="noopener">المسيرة نت</a></td>
+      </tr>
+      
+      <tr id="i26" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">تعز</td>
+        <td class="hide-sm">الحوثيون (أنصار الله)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش، ذخائر غير منفجرة</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTE9LQlJkWFJiQ3dXNWc3Tmw5cmNSQVcweEJ2ekJHNExfNnFFdFh5SnMxalBrcXBOUld5ZEVMUWUyRlVyT3B3M1NKQkExZkFSQWs?oc=5" target="_blank" rel="noopener">المشهد اليمني</a></td>
+      </tr>
+      
+      <tr id="i27" data-country="إسرائيل">
+        <td>إسرائيل</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">إسرائيل (الطيران/الجيش الإسرائيلي)</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiTEFVX3lxTE9TaDExQjllcW9HTEdRbWtpdVlBRkREUS1mZDhOSzlWR05ZYmxuQXdBMmZaRTlSS2w5VHJmRUd4aXBFR3hCMFZSdmNWeFU?oc=5" target="_blank" rel="noopener">البوابة نيوز</a></td>
+      </tr>
+      
+      <tr id="i28" data-country="إسرائيل">
+        <td>إسرائيل</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">إسرائيل (الطيران/الجيش الإسرائيلي)</td>
+        <td class="hide-sm">قذيفة مدفعية (مستنتجة)</td>
+        <td class="hide-sm">قصف مدفعي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi3wNBVV95cUxNazdpSmRScU9Va2s3Z3NfSFdrLUhOdHJaNUcyVzhuYlVOcDBLYW9oS1lUczNkZktZUEtJVTlhakpVYlpFWFJZVi1WRWR1cTlySnk5cktCU1NibWpZVDNaZnVibDJKY21nTlFRN1VCbktNMXkwLTVPX1UtbmRUT0JPU3N2NW1tTmcwM2lRNFhIWUp2Q3VuclFUU3lyaVBtaWQ5YlUxbXRMNTFYXzI3UGNoc3A5cVBMSVJSVTFXX0JxSGR5V3dWLUdOZzN3R0RHUk41dDRGelV6SEMzVUp4Z3VTT25OY0VsZW85TDdNUmNnQVdRQmpGM0N0WlUtS2Vna0ItRld2MkYxS2g4WG5wb25RUUxnZkNxam1vUVk2Y043dkhpMXpBSXJUZzZtSkZLb0pFOWlJUUtYcmJSSWtqWEMyQ0dYcEVLOHU0anFsd3Rnbk1CUy1BYjU0N1NvSHUyRTRqOG51QjVVaFFxV0FpRm1kT1BPUWxXVldoa2xJWGhZVk5RT1Q1WHZ1eWJvX2FUZ1lraXVwTS1yVXFtSXNmNFZMRGN4Vzg5MlJpM01peThsalhJMGtFWDNva0ZGX2ZUVWllZzFfcHhZUlg1YXB4aTgwazY1U1k3SkxUdU9WamNIb9IB2gNBVV95cUxONzNhaTVwQmc3dWt6MWtFY211cHN3UzlSWWRlNTVORmlrVno2WE95d1E2V2h1ZmpONVJwdEUtMHFEM0M3dGI3QVBiUi1MNmRXaHdRc0hMUE9YQWZiek1Ga2Jab1lOaTJtX2U5T1J3UUdzYTFIR0VVLWZ0ZDV4TTYxQmpRS1VhcUcwdmpfdnRRVVpJZHh4a051MlUya2JrS25MNWQwTlJlSGlabFhVVWZ2QVo3WmtCQ0hIdjdjNFdrQmhHeEFKcUIwS0VRVE5TLWN4ZEZmQmhIbnVBbTBlXzFyell6VXJreTFQb08tMnc0OXQwOGJycTlVLVg4LUtwZDJRRFNpSnZEVGk1bU5zUzVUZS1YdG16ZGNvVlBrSEJOLUJMZjgyT05GMnQ1cS0xTENQNFh5VEJlMUtsb2JqamFCWXl6bnlFc191T3lmUkl2OG9EeG9uV0RJUzhLeTdGNlpYUW80dGxiSkMxQW5Kd05wX1owbjYyWk1FRDgxbkJTSmV0Mlo4MGo3UXlncG5lMXQ3eUdvazBKVXJRaktoMmhHRFRQcl8xcEtwVDh1aVZlSE5rU2gwWEdIemNXMFpuRlI1RENqM2V0alE5dTJLWHFQWDNxS0Rsd1pwQ3c?oc=5" target="_blank" rel="noopener">اليوم السابع</a></td>
+      </tr>
+      
+      <tr id="i29" data-country="فلسطين">
+        <td>فلسطين</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غزة</td>
+        <td class="hide-sm">إسرائيل (الطيران/الجيش الإسرائيلي)</td>
+        <td class="hide-sm">قذيفة مدفعية (مستنتجة)</td>
+        <td class="hide-sm">قصف مدفعي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">مساكن</td>
+        <td><a href="https://www.hrw.org/news/2026/12/17/gaza-israeli-forces-kill-wound-children" target="_blank" rel="noopener">هيومان رايتس ووتش</a></td>
+      </tr>
+      
+      <tr id="i30" data-country="أوكرانيا">
+        <td>أوكرانيا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">روسيا</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMirgFBVV95cUxQLVlvdlVJYU44dW5SNmc5TEpuZTg1VXBKMGtZRUg0R25kN0xCSW9OMlpIZHRFYkpEcE1RcTEzbGVHVGJweDBtOG1JZmphUWd1VXRVZVZBOU5ZZ0hDRnJqOE1zMnhQNDdaSTJjanhKNGRmVnZlVHRVQnF0ZVpESEl6QmlOekxZZVlTVzZIVzZOSUVqR1VRYU0tZmxwMktQMDRzVXlzeEVEelhOaUZaQ0E?oc=5" target="_blank" rel="noopener">UNITED24 Media</a></td>
+      </tr>
+      
+      <tr id="i31" data-country="فلسطين">
+        <td>فلسطين</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غزة</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMidkFVX3lxTE1GZjI0RmxzRzloemRPVE5kMUhvVmtNUnRDemo4Q203WW41M3dNcjVBRmVqMS1pZVRDaF9MNkZoN1FUSG1UNXFjLUJBalpaUVJpSm5RbWwyWHhLS2plUFBjdmpwcFdZX1QtbFd4SV9XandicTROSlE?oc=5" target="_blank" rel="noopener">AOAV</a></td>
+      </tr>
+      
+      <tr id="i32" data-country="سوريا">
+        <td>سوريا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMitwFBVV95cUxQQ1o2aE84dE8ydU9TcmhfeVZ3QVMyUFZaQXRreXdwN0hWV2VEQ0ZDVFZQb0NSbDNvc1pVbDhNZzB1bWVLMWhGR3kzajQxWEdsTjlwMjZwZ0ZuRVd0enNzblM2dlhyUzF4N3V2RmhaWTdYdURQZS0xc2ZlVk4tZXd0WUxaNnBxU3RIaWpZOU9EYklMVEpfb2twcVJUZzJrWUNldTRGNExWc09PcTlNRnNyM01FZGVZLTg?oc=5" target="_blank" rel="noopener">PBS</a></td>
+      </tr>
+      
+      <tr id="i33" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قذيفة مدفعية (مستنتجة)</td>
+        <td class="hide-sm">قصف مدفعي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMihwFBVV95cUxQS0pFOUE0Zjg3YTVjWUNleWMyZnJsMXcxcFk3ZE5PNUgxbmctb2c2ZXpuZWtpLUdTa0ZyVnFtclFCQUxsUWxJanB2Nm8wc2lDd0RWZlRnMmtMMEJrT3dLa1B3bllKTndhOU8tMjhJY1dldVc0aHlMMms3YnNRYzhaTzB0N0lLd3M?oc=5" target="_blank" rel="noopener">Human Rights Watch</a></td>
+      </tr>
+      
+      <tr id="i34" data-country="فلسطين">
+        <td>فلسطين</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غزة</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxPanMyczVzX3ZEeHZoNzNpdENJcEYwaWozcWUwQ2VDd0kxb2hqeVczaGc0WDFjemIxcjVlelpaQUczcjMtci1rNEE0VFdoZUo2UDRsd2lmX1ItaXdqVTlzYjg0R251WjFqYXRXUk9NQTFvVU03V0lvcE5DMlY2NjRmSk5NRWxtaEU2NU5FOHk0M3hHdzlITVhCNk5Xc29La053?oc=5" target="_blank" rel="noopener">The Conflict and Environment Observatory</a></td>
+      </tr>
+      
+      <tr id="i35" data-country="غير محدد">
+        <td>غير محدد</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiwgFBVV95cUxQblBJUzJGSDBITk81dmhxdE9qb0hvc18xeWF3THNKVkZvemZKZmk4eE5HbnNMbllDcnFkTGZ0Vnl6Zlk2TnJqajhVcXFEUjZWeDllRTIyRVg1QWtqaHpFcDBqMHZ6YW9KXzRmbllEdzVZWDgxbi1Edmg4OXdlU1V2QWFfaXBpaEcxa2NwaG1EWFc2NldqWVNqdjRmZzVaZm8yMXBnay1WRnJya2JzZm5TMGtmOVZrX1pYSUlTQTRIUlBNQQ?oc=5" target="_blank" rel="noopener">Save the Children</a></td>
+      </tr>
+      
+      <tr id="i36" data-country="سوريا">
+        <td>سوريا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">إدلب</td>
+        <td class="hide-sm">روسيا</td>
+        <td class="hide-sm">قذيفة مدفعية (مستنتجة)</td>
+        <td class="hide-sm">قصف مدفعي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMilAFBVV95cUxQSFRpRnJySG4wVWh3WWhlQWFQQnhSdWI2NE9Hdmlhdi14Ty1kckp4Yll5RWVqNWFBakRwZExtNldSY1dNLTN0UkRsVm9RSGpsTEl6OUtqdEVDYllnWDhvb2V1Q1k1c0pPeFVKaUY1ZXpDMmtiZU85ZHJPNHhzSVhPZm0tT3k5ZlJzVXdBSV9zalNWMDNE?oc=5" target="_blank" rel="noopener">Human Rights Watch</a></td>
+      </tr>
+      
+      <tr id="i37" data-country="غير محدد">
+        <td>غير محدد</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMikAFBVV95cUxObmJzdmZpcmk5V3dVYi1NZWUta240ZVBkU2VwWURVdHFmN1Zfc0FZZjdoRU5GNGxkT1Fzb05tUDJWUXhNSGpzVnZLSUR1aXJ2eng0ZGtiRzV2aGhLNDZtYm5wWndHUmVnYUdsVUFPSmw2TnZWeF9Uc0sxTlp4Y3dkNmZXTFhsanc4NTd4TWducHM?oc=5" target="_blank" rel="noopener">AOAV</a></td>
+      </tr>
+      
+      <tr id="i38" data-country="أوكرانيا">
+        <td>أوكرانيا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">ذخيرة عنقودية</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">صحة</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxPZjVveXpBQkl0cWhvZHBla2daYjN4X1F3VmdkZDN6Y05ETmlxQ0ZBMVpVQzVvSmFfak4wTkMtLUlvS2xEZnptWjBNeWVtaXgtaXFYam04Y3VsNnJ5YXJzdjZEOFdUQWNmTndpdVpmOFdlUXlnSG9VSVBqWjZlLTl1QXRseHZPQ2pmTkYtdFdWdXdpalhvSUlhQTZsUzh1Qm9KUFZR?oc=5" target="_blank" rel="noopener">Human Rights Watch</a></td>
+      </tr>
+      
+      <tr id="i39" data-country="سوريا">
+        <td>سوريا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">ذخيرة عنقودية</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">تعليم</td>
+        <td><a href="https://news.google.com/rss/articles/CBMifEFVX3lxTE81R2FiVDhCSHhwYUZmUzhmUmlGYlRNaUFVNnRQY3BaTFJabVk0SnVnV1JTQnQtNmVxd0dFN29iMUNVVkpkb3lCcTVxVDgwaGdESnJMNHRwOGNwU0FmalN4X1l1UXMxNHk1NVVwYVBWcnFhSVhGVWFLVTFPdWM?oc=5" target="_blank" rel="noopener">Human Rights Watch</a></td>
+      </tr>
+      
+      <tr id="i40" data-country="السودان">
+        <td>السودان</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMigwFBVV95cUxPX0EwSDJlcVExVXZ2blNvb25vRGJ1Z1hFTjNzUWR4bXA1djVvd2RsM05lY2lUbTJ0Q2IyVng2QjI4bTRCMGxjZWJLMXdXVlpFMXY4QkVKWXU2VjZfbmYzM0Zxc1pzMENqOXBZQ3hVc2Z4UFRING1RMUw1R3JvMWl4Zjg1bw?oc=5" target="_blank" rel="noopener">Human Rights Watch</a></td>
+      </tr>
+      
+      <tr id="i41" data-country="إيران">
+        <td>إيران</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">إيران</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">بنية تحتية</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiogJBVV95cUxPeFN5VXc5ZEFGeE91a2N1MWhkVmVlaFFkMXVpczBKN1owUXJuR0tybHpOQmR3RW50TW9ELXFvOGpuX05sSzJWbHk2ZEdFSXQ1QlB3RXRwcEFZRWdnRTQyQm1NMy1qYnhGZHc5VjdoTFJUVjBGVWlnQUpXZDBlOV9wUjkxZWlsclhmcFd6VnBqNHdoVWNDTGx4X3d5S1hwNU4taFVMM2RCa0I5S1dEMEwweFVVb2NEdlZkUnA3c0VfQ1ZCdUdCbThXU1Vnbl8yOE5sRE9iN0NnTXdZQlVjb05XR0Joa01BMnBSTkUwWlhGOEgtaFNTV3c3bjBZLVJIdENCMjAyX3hVcWpXTmFVQldOQUJ0MlVLdWQ1WlAzTlBwbVBYQQ?oc=5" target="_blank" rel="noopener">ReliefWeb</a></td>
+      </tr>
+      
+      <tr id="i42" data-country="السودان">
+        <td>السودان</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxNRnFValFvU3I3dnE5eU1NZVhFV3o0UlZuOVAwZGU4MWx1eFEtaE5xdWJDVzVYdGk0Y2lGdU1vVWxBOG00YWl1OU5xdWVQSTYya1ZvaUNFSmNXN2tSNWhwcXZGQmxiU2RYcFBObW5CdjRpTVhMM2VqSDBzZUlZZDdVQzQtdzExa3ZBYWFEQnJIMlZCWkRVRVhVTUFLS1FBSi14cVlrZw?oc=5" target="_blank" rel="noopener">AOAV</a></td>
+      </tr>
+      
+      <tr id="i43" data-country="غير محدد">
+        <td>غير محدد</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMigAFBVV95cUxQdXV6QVhQNUdkN3hIUGFja1ZIUjJ5MUJwTnctOGRFc21pWU1XbGtscGxwNFRaX21Xa0NaSlBJLVM2WF8wSFpkVEJqV0phZjNxUFFLUTY5QnhHa1hKZ3NldWJLUkJ5VXVsZnFDUllpRmFoWTZKLXRVak5RcERVRFdkQw?oc=5" target="_blank" rel="noopener">Human Rights Watch</a></td>
+      </tr>
+      
+      <tr id="i44" data-country="غير محدد">
+        <td>غير محدد</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMihAFBVV95cUxNVXo5NldnN3J6aU9fUk45MVRubms3V1NqcmNlNW5XeGYxSjdlUmtONlkzeDFHYmNBSzFHRHpxYUt2Wng4UUN2Zjk1Zk1NYVFqV21VY3pITFduS3FxRlRtUHlxT2YtS0xUOXB0MEFweFNtSGllUmcxOGlIajgtNzdyQk1vZjk?oc=5" target="_blank" rel="noopener">ICRC</a></td>
+      </tr>
+      
+      <tr id="i45" data-country="أوكرانيا">
+        <td>أوكرانيا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">أوديسا</td>
+        <td class="hide-sm">روسيا</td>
+        <td class="hide-sm">ذخيرة عنقودية</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPLW15aHV5ejJ3NGlDQmRDZmVzbkxSZ2VTSmVZQ1V6NGVVT2w4V3pKY2YwQU9NR2J1dGRXMjJpVWlVajFXQ1hXUkxBbzRQX3dsNHBIclRpWWVRYUR5T1ZlVmRadG9KNDN3WG8tM0JibWhzUjFLMC1STnRZN2NXZVY1NUx1T0FtMnZmVjhOYmxyLVhoS09hN1BpODFFcThSUQ?oc=5" target="_blank" rel="noopener">Human Rights Watch</a></td>
+      </tr>
+      
+      <tr id="i46" data-country="غير محدد">
+        <td>غير محدد</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxQUlNoREFRTmxvclBMQ2RWa3lrS3VRY2JVMHpDNXozbjIwbS0xWUZCdUxVS29XVDJXUWhUMDNwSlFfMWtkcjhCOEhiYV9UVG15Qmp4dEo3Nmc3elFNVV9WUGlwS1c2M21EdmpLY19aQ0lta29RQ3l0RF90cjE4bGVDT0FyV1phVlFnbElobDRCcTlYU1lYUzNKZnBfSWhTcUxuRzM5YnlWcWNicURUaDA3OXZ1VmlxNlJSdGc?oc=5" target="_blank" rel="noopener">Amnesty International</a></td>
+      </tr>
+      
+      <tr id="i47" data-country="أوكرانيا">
+        <td>أوكرانيا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">أوكرانيا</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi8gFBVV95cUxObU5EYzdMZmRndVMzeWR5eUNmUnYxS3BmN1MyMFM0Q3BORVNQNXNjU0pXUE5QTDd4S0taeHo2S2xzd1NRTTRhY1FsYXh4Wk1sOEQ3NVRTcEZOZDg5X2N5ZnZBMGpvZkN4RUZTUVFSaTUxUXpjZDJfdDlDVFBrbFlQUGhIbFFLQk9GekVTZEFVM1VnR1JMYjU4Rkg1dVgwLTYwOEQzUy1KcmFHYVFKZndUQVg4M0c0bXU2cEtkX3JkakJ1T0N6eWdIWWZFOGVHakgzR01LS1ZHc0xJZEhmckpseEhiQlhaUXNBMDROUEw5aDFkUQ?oc=5" target="_blank" rel="noopener">ReliefWeb</a></td>
+      </tr>
+      
+      <tr id="i48" data-country="فلسطين">
+        <td>فلسطين</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غزة</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMifEFVX3lxTE9faFk4aUhWZlQ1dWRjVWo1QjZlTjJ3d1JDbUZEMVh1R1lhYmVSMXVhckdHRTd3bnJxQTdiS0NWc1RLd0dsZjVibzl0VzlKUFpYbzBlcHdFLTVaM3B1QkExYWd6a2FPaUNvbk5leEFPWXhhZ1JhTHpYRjJ5cVE?oc=5" target="_blank" rel="noopener">AOAV</a></td>
+      </tr>
+      
+      <tr id="i49" data-country="إثيوبيا">
+        <td>إثيوبيا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">تيغراي</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قذيفة مدفعية (مستنتجة)</td>
+        <td class="hide-sm">قصف مدفعي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi-wFBVV95cUxPVHlHdGtkcFlkcG1DUExQVFoxVU5ydk1jbzUtTGtjeERhTHdoakktdWZNZ1phTXJFdVR5NS1zZEh4X202UnpYQ1Btc1Q2dkNadVhwY1UtOTFLTEJvRVBuOFd3X3hZc2Q1LUppRElaSUhNM0xwX3Q2TTFZdE1EU3ZjdGZyT2lRX3FuZkYweTA4SzhvbExrODNCVXA5UWxFcVY1TzRsWVc3Z1FUckduTzJIM2xzRW1JbERmNW9DczZzcU82ZFFLb0lsYlNYdEQweTFiMmUwZjFzMkR0N3Z2NHFsNzBkWkItVE1ac21ha2o4VVAwbjlvbW1EYTRuSQ?oc=5" target="_blank" rel="noopener">Amnesty International</a></td>
+      </tr>
+      
+      <tr id="i50" data-country="إيران">
+        <td>إيران</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">صاروخ (غير محدد النوع)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi4wFBVV95cUxOelZlQVFmZHp6aUlVYVRLYks3d1RXTzBtNlFRX1JZUHgzbXJZenZrSlEwa3FObm9TT2tObVVlWWs2T1hsWEN6TTJPdWFWM1p2ckVPbHk2UmJ6TFE1bWxaN1hNOEdlRmdXZFZHUmNGckxTNHUtNTZhSk5ERWptZjRMdnpPM3FrdUEtSG10aEp3VHFiSVlDNkZlMFVhenhRamNXN3pUVTdXTm1lblh3S084bTJSSlV5LTFyM1VyTi1BQ3cxaWxpUTVBQlJmZDQzbXlNRUxkTE9GUkdnMmh1VzN3VGtfMA?oc=5" target="_blank" rel="noopener">Los Angeles Times</a></td>
+      </tr>
+      
+      <tr id="i51" data-country="روسيا">
+        <td>روسيا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">صاروخ (غير محدد النوع)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiW0FVX3lxTFBYdmo0MEpFTVV1M01RemJlVnhuRlJQblVuYXUtSlVLaWRORlBlRHRUMzNXZ1YtMUFVUU9XV0tTR1A0ZXBKSGdtUmxua3o1QmxPc3BGblZONWtqNXc?oc=5" target="_blank" rel="noopener">BBC</a></td>
+      </tr>
+      
+      <tr id="i52" data-country="أوكرانيا">
+        <td>أوكرانيا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">كييف</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">صاروخ (غير محدد النوع)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">مياه</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTFBEREtCU1g2bjJJN25jM3hfdjM3cWZ2NDlKVGpWRnFucy1Cak00cjNEZWJMNzNnQk5FSjFnUE9CaWYydHM5S2F5WEV1UQ?oc=5" target="_blank" rel="noopener">Kyiv Post</a></td>
+      </tr>
+      
+      <tr id="i53" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">الحوثيون (أنصار الله)</td>
+        <td class="hide-sm">صاروخ (غير محدد النوع)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">صحة</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxQelp1S056WFREd1VWRWQ5OTdfRXh2SVY4UUZhSXJiT1EzU2FzQUVJemFMTzlwRk1BekJxRXpwYnM5REJWVWZyZHJKeVVlQ0VPRk9ORnV5R2dLZjVwUFJ3eVVPN0lBYVl2d0Zsd1N3dGFGV2lnMEVwR0ZaZm1PQW5EVTFpTmVtRmxaMHNqRTdGYzJWY1ZDaTJRTXEwQ0o3ZHFmbS1IXzhJX1VkZm16empSTGYtODFtbl9EV0tlcWxEdWZ2azRNdmp3cg?oc=5" target="_blank" rel="noopener">Anadolu Ajansı</a></td>
+      </tr>
+      
+      <tr id="i54" data-country="إسرائيل">
+        <td>إسرائيل</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">إيران</td>
+        <td class="hide-sm">صاروخ (غير محدد النوع)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMingFBVV95cUxPb2ZrbG5QUlJveGxteDVmaVVqOXg1NXpSdHp6WHAweWotWHl3alp6UjY0OFlaUjF1ODNUeTJfQk5ncENxeHdXRkx2YWU0MWMtUFZxN09Ed2V0ZFloWm50cEpBcFloOV85MEZaRTJMTG5mM1RQOUE2UzBSVENWcDhGaVdIc2FYLUpMcnNqdnZYTFBfWlZSbV9HNlpwNUlRZw?oc=5" target="_blank" rel="noopener">The Jewish Chronicle</a></td>
+      </tr>
+      
+      <tr id="i55" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">تعز</td>
+        <td class="hide-sm">الحوثيون (أنصار الله)</td>
+        <td class="hide-sm">صاروخ (غير محدد النوع)</td>
+        <td class="hide-sm">قصف صاروخي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMipAFBVV95cUxPYTI4N3VmemdBb1ZqR2ZxVk9VUDltcU9zM09UdVhxeVJqMkljbHZLS0UtZVhBclhwOHdDeGt0WjBXRHFPTU05aXhBcTMxRzBQS1pxUkFBSzFsR05aUndGSVNIY0pWWnh4YnpBRS1LRzF0cmM2Q3ZDejJpZnlzLWwtODlRVm9UcE9mNmk3RW15LWlfaG83end1WVZxSldLRTM0ZmZOQ9IBqgFBVV95cUxNeE40elppeDZvS3pSdUdmNGNldXJqU3B5RzRpVHB2eDlkUHNDR2dnQVVISE1kam0tR3hlbnZ3eXk0SEJpMUZIVXJUVGEwNncyMllKc2JPSHJKd3lyaDdMdWJ3U3JlTnU2RFo0YURUTUxwMHhxQkw3SjhaRlJlVFRROUJGcHoyZlJRbHJHSTdiNzBFOXVuTmNDYTlxNllvSWVBczkzbjJxZlZqdw?oc=5" target="_blank" rel="noopener">Al Jazeera</a></td>
+      </tr>
+      
+      <tr id="i56" data-country="غير محدد">
+        <td>غير محدد</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">صاروخ (غير محدد النوع)</td>
+        <td class="hide-sm">قصف صاروخي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">تعليم</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiiAFBVV95cUxOTHBnUUVDTGl3cU5pUzI1VTRXTkNROUZKak9oQ1BzZ2xHemZnRkhTcDROWnlwYnBQRGF2WHFVNkVheHYtQWFZR19HcEhaaEc5M0lObjk0RkEzSGdsMDZTZmwxWjNDVlE3ZVZDYUFzTVZXVEZia3N1SlRMc1hYUENYaEZLd0FibThM?oc=5" target="_blank" rel="noopener">Just Security</a></td>
+      </tr>
+      
+      <tr id="i57" data-country="روسيا">
+        <td>روسيا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">موسكو</td>
+        <td class="hide-sm">أوكرانيا</td>
+        <td class="hide-sm">صاروخ (غير محدد النوع)</td>
+        <td class="hide-sm">قصف صاروخي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiggFBVV95cUxNVW9YYzlnTjI4emVmQnlZcVc0X1U3SG9Hc3FWZHJwdDFnZWh3OFhJYTZkS2wtWE1HUmZMNXByT1MzRk1HSHVqTmJkREI3dFk2azdCZ0tPS1EzN0FnSnVGalFGTkZoLUl2VUdqUWlKYnpzLWtsUTM3TGo3ZFVrZnAySEJB?oc=5" target="_blank" rel="noopener">CBS News</a></td>
+      </tr>
+      
+      <tr id="i58" data-country="أوكرانيا">
+        <td>أوكرانيا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">خاركيف</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">صاروخ (غير محدد النوع)</td>
+        <td class="hide-sm">قصف صاروخي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير ذلك</td>
+        <td><a href="https://news.google.com/rss/articles/CBMimAFBVV95cUxNZFRvVy02ZkhnQzVna0xIdG5fWWFERTU4NkU4UTlxZG9YdmhqdTNFU0ZMMlR3OWd3ODc4S3RuOHZQSFRhS2VIZ3h5Q3Utc2J0SFBDcGdqZUFWQkM1ZU5sUG5vcmFYbnpTRDJVbzFoQk42Sm1CaG9ac0x0S1ZiaGxuWGZyc3NsbmM5RnJYaUt2WmR5YU9pSTMyNw?oc=5" target="_blank" rel="noopener">The Kyiv Independent</a></td>
+      </tr>
+      
+      <tr id="i59" data-country="السعودية">
+        <td>السعودية</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">الرياض</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">صاروخ (غير محدد النوع)</td>
+        <td class="hide-sm">قصف صاروخي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">بنية تحتية</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiowFBVV95cUxNUXlTd3JSNmUxU2dINkNGZzRJWGM0cXp3ZTBuZm5yQVZ6ZVg2a05OcGx0Z3R5TE9MOVlfOTh4UmUtVUZsTHJOTXBpeUJJbWRPYWVfVndBWmJHeXpSSHdmOUtib01wVV9WMWdkbE96VmNYQXo1RS1WTUxaSkxkdDFGcS12RWlpWEdTRHg2N2xzeTUzRkFZNUhZM000NV8xSTVfSmRr?oc=5" target="_blank" rel="noopener">PBS</a></td>
+      </tr>
+      
+      <tr id="i60" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">الحوثيون (أنصار الله)</td>
+        <td class="hide-sm">صاروخ (غير محدد النوع)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMinwFBVV95cUxPZHV1OWxBT1dUSDU4Yi1abHdNeVJnazI5a1RvczRRNjMzTjJqT3VNMHhEUVd3eFh0NkhOMjYtTXQyWG5mOVJISnlNNWhfNVg5OW9hZEgzUU9lUkhNbHRRdndGZkRfLTJ0RWpTb2N2b2Mxa0tIYlNxbXhwcV9rV2tsYS1MSEpZaDhLN1pNT0paWWwyV2dnc3ZmM3dKSkUtZGs?oc=5" target="_blank" rel="noopener">شفق نيوز</a></td>
+      </tr>
+      
+      <tr id="i61" data-country="أوكرانيا">
+        <td>أوكرانيا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">زابوريجيا</td>
+        <td class="hide-sm">أوكرانيا</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMimAJBVV95cUxQOTJNaU1fUDFITW9NcTUyMHJPZHAzQnl1S3Y4VUZZZzc4MVRGb3htUXJza1ZVUktHNGxlRm05aTRCVzF0aWJWeVJ1cm1ZczhZMGdZcG12NnJfMFlwcF84bXlPX3ZkdHA3dFBhWFZCbF9OdE1Xd3lRdEdScVFPY2NBWEEwenpHcVBDZGc4OGZTWkUyQTRyaEp3TXNLcWRJUnczTlVkbUZZZG5RUWE2bnlmX1hna2FPMVQxTGd2ci1uSnh0SVVLa2NiOElubkU5N2JLSEZ3N2hvdWhHQTV0WFoxVUdQSjRIVmo2OHZfZ3E4VGw3V25nWEZBUjJfeHJpYkV5LVFKcWxpRjE0Mms2ZkRXRDVTUUJ1VzIy0gGeAkFVX3lxTFB0dzh6RjlRS0hHdnp3WWVHYUpQb0VvZzZEbGV0UXdxMDVRcHBMaHg2ZThHYnFDZ1pnNWhMeGZjdEp3Ym5fMl83WXl2WXZjTEtNS2NsSVg5WGFVU0o3TUE5bV9RRTZQcFBXNnFwR2lpWmdITk4tcG9WZGZNZGUyMzg5T1dPLTR5QkdFSVF1T29NQTQ2eTAyQkNiVG0zbFVsLUVTZWdfTXFvek1Qb3lrdmxaVXVqNWpFWWZkTGdQeVZDZHlJLS04bGJlODJLeFUyVnFKdGJPNlNJdURXNXVFWmxHSjB6TTdfTF9SX0o5bXdSTW1ETi1fWVBVbVhXU0l1ckhVbVNpekdRMXAtelVHRlZBTEFoX0JlS3JNdlhpUVE?oc=5" target="_blank" rel="noopener">Meduza</a></td>
+      </tr>
+      
+      <tr id="i62" data-country="ميانمار">
+        <td>ميانمار</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiqAFBVV95cUxOa2djNTYtMXRmUUthbEw3cVBudF9ldTVzVDAwOVE0MDZpRHpfMkRQNWtjTGpVNkg1S0NLZTkybmp4Wk5HY1RsempKSnJMRFhyN2FzQzU3bi1WR2gxX3dFdXMxWk45a19FaHczRVJGUzRlaVItRFRhUnBaTUlVUm14MmlBclM2U3ZjdTJhUWdieDBCaTN3dGYyXzdaTWZRUzJYVk1GeTNsYzTSAa4BQVVfeXFMT0VSZFhtQm0zYmdkQmJJdFBuc0cyQTNwRHJYaGt4VFlvM2FYbXp4WUl2RE1qUHRCZ1VfRllMbFQzZDNmaGlrRnY2ZWxyWU44ZndtTFhSb0tncVoxOVFOUnhuYzBOUGlMM210enZEazNDOFEtQ3BsaTl6eWdoM1ZYcEhTcTY5RXlYY0FHQnZ1RUZiN0w0NGJ2THg0blVraWVXenVYaldHcU1wTTB6MDd3?oc=5" target="_blank" rel="noopener">Al Jazeera</a></td>
+      </tr>
+      
+      <tr id="i63" data-country="أوكرانيا">
+        <td>أوكرانيا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">روسيا</td>
+        <td class="hide-sm">صاروخ (غير محدد النوع)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">بنية تحتية</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiugFBVV95cUxQNFl6aWhvdFlpaU9sUTFxOVhqc19KQk1ENFdWSXVZdHpzVmMzbXJ0S3dST1NYd01MZ0JXNXpYdlZzTll6dU9FSnZMTkZ3WklGcVliUkNLY3ZjQnUwbzJtYmhYb3J6dy0tT0FnaXZIQ0ZkejlZeG5nYXNuY2xualV5ZHZ1NVpYOENhbkhrMEtDWDZPUzNpeWN4eFotMWNhZ2FLUmZWTm53Vi1aUHlNeXlDZmY5MjBfT3BuSWfSAboBQVVfeXFMTVByZ0kxenlRNV9uMUVHZnJoU2dQSmNwbVNKcWJVcVhEQ1Y1ZlFsbExTaWFyczI4OHMtM3VBWmVKR2Y2b2FrbnpneEZMN3NLOFZOSTAySTdaRUhOVGpXZnowaHFwQVN6MmZWcjVmVlpXcmtYeTFtUUtoNUE2YjNMTk1aQzJqUXdLcHJ1MGd1S1FPWEVfeWNWaGNOR1l5UkdNQ2liaHhVU3hvX1hOTC0wRzNCeUtjZkEyZVFR?oc=5" target="_blank" rel="noopener">DW.com</a></td>
+      </tr>
+      
+      <tr id="i64" data-country="أوكرانيا">
+        <td>أوكرانيا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">أوكرانيا</td>
+        <td class="hide-sm">طائرة مسيّرة</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiTkFVX3lxTE9lUlVBN1lBRlVlNmVhN0JJay1SdVU0dG45UmV3VWpsTGRiRkRIdWc0QU5HRTVFeHpjRzRxLWpuc1gyUHhZdmZjMmFZZi1Sdw?oc=5" target="_blank" rel="noopener">UN Human Rights Monitoring Mission in Ukraine</a></td>
+      </tr>
+      
+      <tr id="i65" data-country="أوكرانيا">
+        <td>أوكرانيا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">كييف</td>
+        <td class="hide-sm">روسيا</td>
+        <td class="hide-sm">صاروخ (غير محدد النوع)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>10</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi4gFBVV95cUxNT0w3SHNwWWVuaEtoX0ZaNHVoVFh4TDR6WXJ2R1VPM1N2RWtKQWt5SXl3MlVtdXhncFRNclBLMHBob3MyT0YyWUdkbjRoSUtud0R1dVYybVJtUm5XbUFkYTdwZ085aHNmWE5aRjJIYXhtbnRpNHpSMzFwRjFOSTFLVUYtSTNPbU02NEd2VG5GbjNDWnN3VlNIdUk0cVBnQzJsQ1F2c25LUWgxMUdpU04xaXB5ai1fRm5sQ0RYbFM5UDZwdUU3QmN3RGwzclJKbDQzREdYb1FDZWZIMDAyMExYOE9R?oc=5" target="_blank" rel="noopener">Facebook</a></td>
+      </tr>
+      
+      <tr id="i66" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">تعز</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قذيفة مدفعية (مستنتجة)</td>
+        <td class="hide-sm">قصف مدفعي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">مساكن، سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTFBjbm42eUQ5dVFnR2FQRW5qZkJaZzQ0RXJJcm9Hc3RxOER5R0hKa19jOEJYNDM5eHlycGJDTjhCYkhfVmlMSWVOT1M1cGg3WmZWUFE?oc=5" target="_blank" rel="noopener">المصدر أونلاين</a></td>
+      </tr>
+      
+      <tr id="i67" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">مأرب</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiUkFVX3lxTE4xYVlXZmNJenpQdzkwSENjZmQzZThseHVDMVo3SDhmZkx2b0ZtYWR2ZnR3d1VCaHFQRmIzRFp3MzBQb2tjUjRtVnkzcWRSZDhIX1E?oc=5" target="_blank" rel="noopener">المصدر أونلاين</a></td>
+      </tr>
+      
+      <tr id="i68" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">تعز</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE5kek5zMHZUMUNtN0VaemNkWkRlS0UxbGhIRkhIQVcxbDNyTEJaWktvdXdDaWRab2RSYU9EbEpJVGdEVkJCV2h2YWVYTVdMYXhaVEF3bA?oc=5" target="_blank" rel="noopener">المصدر أونلاين</a></td>
+      </tr>
+      
+      <tr id="i69" data-country="السودان">
+        <td>السودان</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قوات الدعم السريع (السودان)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">صحة</td>
+        <td><a href="https://news.google.com/rss/articles/CBMitAJBVV95cUxNbkRmVEtRMnJSRE9wU0RxREZCeDkzQjZHcGdzN09OTmM5ZWY3ZUx2b0NkY0NvTS1TNVNySFUzeFJ4Z2pLcndkQV9CcnZTQ2tGYUlJRXp3cEhQdGxkU2Z5aTJSYkUtUHQ2NV9nNkYybzJTWTB6YUVMMEJNeTY2NHd3OVhXV3phcHByRnRtVlVxUnVfRHRpNFhtRVd4NG1TZDB6cmFFWmJDTDM4SGZaZlFPRXo3cDhJcXhqTE1SYm80NDdTR2dUSVFLOXcxTHpZU3hOOENzSWJxZE9XVHhxT0xtZVd4UE0tWHRaMC0wQVlOVjBhYzZzckhmR3UwUDc0SVVnVUI0RjJ5Y3FobDhHWkZPRXFMMjU0WWt6RWNOQ1o5YVBFYjJnMloxeVpraE1fd0VWX1V1SQ?oc=5" target="_blank" rel="noopener">عين ليبيا</a></td>
+      </tr>
+      
+      <tr id="i70" data-country="سوريا">
+        <td>سوريا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">دمشق</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>19</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiU0FVX3lxTE1vb19ySjBPVEx4Q3lqaVYzTjB5dzZoanBSeHE4a09rQXBHWEphZnE0aDd3b1JlRHJOdUJodjR0Zm90ckN3b21QRXBtMkdxMzJZYTVj?oc=5" target="_blank" rel="noopener">SYRIA.NEWS أخبار</a></td>
+      </tr>
+      
+      <tr id="i71" data-country="سوريا">
+        <td>سوريا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">معرة النعمان</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف جوي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi0wJBVV95cUxNWkZIV294Vl83MHdfY0gtOU1kdnVmUEtwNXBUNWRWWl9JdzdHajNXbjh1dUZleFBrc3NVZlhLV2JqUlRzQ3VWcW8tSnZHdlRSUlV6dVhwTGtzc2ZOb0JEZ1VrUlp6emtLbmRIalpSNk5OSDZWVUlTTlEyY0tTaGdOOC1yZzhFRVBjY3J0aDExTlh2clpaS0tXMW1XYnFaRldxN3hnMElfOEx1cllPMGdUTnNjZXM0UGxid3l1ZlhjdTBWcWp0ZE5TdDZFY3FfVXgtYjZqU01KekpKOXJiWjk5clozRXkwUkp4WUVULTJrbEtFRXdhUUpucG9pUXBBSC1yZXdsTF8tX0tIX0pRR2JZZFNKVFR4N1VyWFZVOGNJLVN5NkN4LVM4MWVOQ1FjVUE5VWVzVmczWno2eUJiTl9mT2U2TkRPcFR0NGwwNnJOM1RnVWfSAdsCQVVfeXFMTUlWamhKVEFYRmw3T3JkTUk4Mm5vQUNiaEJfbWd4THFzTXdzRmktUndvTjAzR2hBRktFdS00YXBmdTdOTnVhaUZxWmVLZExRRHlxcDg5enhkaWhPcGFCSEtxa1pMcjFjVE9oQXJsWHQyUkhBbU5waHY5SnZ3RE5Vc0FFcWIzNkFmV0dSaTBnRnZCUVNlWFdRQ0VxYnNsTFlaNW9UbG5lamUwSG5DZk5UclBhYnNHUXJLWTlKWnhCenFOalhyWDJzRWxQSDVQdGxRNWVpcGJVRm1tM21JS0hzZVE2Qy1uTC1MLWZvOTBVeXB0eUxhTmM5RkZVc0tHXzdORXdQVFVoU0ZOTXFsYkM0bTBXSG1yT2hsVkxPRDVtSUg0TlI1MXhVc0lrWjhvalg2dFp6SkpEa3h1OEJTMldJb0pEVjVkMi1jalVNdUNuVzQ2bFB4V1psSDRhdW8?oc=5" target="_blank" rel="noopener">عنب بلدي</a></td>
+      </tr>
+      
+      <tr id="i72" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">مأرب</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">صاروخ (غير محدد النوع)</td>
+        <td class="hide-sm">قصف صاروخي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi_gJBVV95cUxPQ0hWTGFqc1gwZUZ1TFJ3d3NnXzdGUFdpQ0d6eDhXR1JQb1VWOEFVS2hkVVhhZ192UlFXTUZ1NXdYR0xTQWtMQU9lVUd6dm1sTV9qbERRX25lc29wTFRZSG16MEpHY05wWXI3NW9vdG9OeWtVbWNPbWNJcDE2Y3JWcGRwOXBCbW9oVml2dm5TMEtGakdyc0gzM1NOTkdvam1VeTNuQXJXNjZZa2NSWGszUDZ3YW1FQjdzWDNWWWlIY1Z2d0xvVV9jLXFLZmJyRnJOc0ZoNm5FUEVPcUxHUEJvQVk5dkxGc2tBcWFHa0NvcGl6bnZqNXdfUkQ5eXgyTVA5TG9CdzhrOElOOV9STE9yaGNhQmNLWlQ4anVkX2V5QTlWd2QtWnpOMG11b255aDJQMVVOOFRSeWVKd0NKZ05LYmIzV1RELUFrZW5ua3NfLXlfUmNUbVpJNVNheFNZMUtxU2FzcmdsczBlZm5wTHZ4Q1c1VVNKcWtxS0ZnYzF3?oc=5" target="_blank" rel="noopener">France 24</a></td>
+      </tr>
+      
+      <tr id="i73" data-country="سوريا">
+        <td>سوريا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">إدلب</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف جوي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMijANBVV95cUxQNTRUdHB1WTlVbk9EUXBxQ3V2NGJBeVUyZWo3b1VYUkhzdXFPZ0tFWkp1MThDbEVqUl9tQVYxaU8yeFNPMmtDWTdpbXpuUG4tb3hZS0lNczJwLVN0NllPZkhxRHc1TVgtRFh6blpuTk4yc01tc2d5NmhtVVh3WEJDMllDaDhhWUc5UHFXQmtqSDRTZHdQdWxsSXh5QW9RR2pxM1FlS1BGZ1NSSk1aQUxfbXgxZ2daMzI0Q3FtOU1NLTVVOE9NWFAtbnB3dzdWTDdPY1J5VzJscDQ5SWFFSDdPcE5mUExHRjF0djR1a1I2amxlZHdjeFEyV0JSeEZXUno1a2pfYUpJSUZSdEZrMm82YU5RdVlSb1UyTVJnajlGWWoyWnVBbEFjYXdiQXJraVdNUHFfRmNqX21SRlVhSDVfRUNvTkJhYnBWSTJwREp1MTM1TzM4clU1c2tIUWozeG5xandTREVrSXRydVc5OXlOeEJvNUxtRlAxenRaZ0w1UmU5MnpCY1lfU05yWDPSAYwDQVVfeXFMUGsxVHVaczdPaEpMY2J0aDVCTF9USjd2T1NmX244aEd1MWt0MkRlZUc1VU5KNEVOUzhzMUNBaWw1a012WG9wM0dqNW5TajFQOWpPOVdDOWNtUVRxNVpkaThGdGhXaHk3R1h0d1lVTmJEUXR6dHlJd1loMmJ1QVhGbTNYRndkS2xQQllJLTV5QUN1TGxlTDFNX3FRNVpqa2VkcVRjRXJVd0dmWGctUTUwV3BhdXNLZEtqcWhkcEVJbEJJX3JPUDVyV2VjQnFhTklmY01hdmZsMkVjNGRTdzc2Y0xzMlRMNGQ1X1Z3TEh3ek9QbFNGTlZ4ZFFzM20tajAzMFUwY3J2OFlQQ2tSSmhnbmFYbFBiaG1qSkRXWVp1SDk5d1g3RERZYTlfdGtubWpmSHhUb3NPQk5nSDAyb1FGYmFkS1ZrTWxCeTA3WDRvNWRGOWM2QktOeXlmdmlpWWdCMElEaHJ5aHJJbjkzNU5VZFJRNDVaeVJEYUtFZ0tSZTV1aTEyRmJQSnI2Z2o4?oc=5" target="_blank" rel="noopener">DW.com</a></td>
+      </tr>
+      
+      <tr id="i74" data-country="السودان">
+        <td>السودان</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">الأبيض</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi1wJBVV95cUxOcDFfOUlCdmwxZmQ4Q3lqdUhyU3lFM2UxdVk1Q0hyN2VJYUN0b1BZS0d0Y1hlZjVYekI5VUVGYTV4dHl3VFhrMFlzcmhyYWNKVi1fZ0prMWhUeVo1T25GeGJHWkJ1ckJuaXFfTTNVM2ZjOTNoT21rR29NMlJ0SGxqR19Ob2R6N3pWTExLdFF2RkRNTWxwZ3lyOW90ejF3OHBMdEk4ZkU2bDdVaFlYUEkzYmt3Y3JDQnJ3a3Bab2tJeVlkc2xJLWhrcVptckpPRmFKTjBSajltWXFWTExGQVNXTVprQzVxSk05MVFXaWRZUEdaX2FsZFlOZXJYcVBMT0lVNnZjZVlzMUNvWjlfRW5nZjF5TWtNcjI0OGc0S255dXVNdkxCOHRLTG9PMlNHS3pUMjRnSmFURFpPMl84eUxlb3lKc1BUYUNrVEQzZFN2aUwtVk04U3ZV?oc=5" target="_blank" rel="noopener">صحيفة التغيير السودانية</a></td>
+      </tr>
+      
+      <tr id="i75" data-country="العراق">
+        <td>العراق</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">بغداد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTFB5YWV1SjNzQW1wcFJvUjZRYjU5VUFJY1V5dmIwTWRiOUh6SmtJbUFtMGZxU2sxaFdMM3gzdk5Vb2YzY205NGR0bnEwXzEyalZuZWlRbQ?oc=5" target="_blank" rel="noopener">المركز الفلسطيني للإعلام</a></td>
+      </tr>
+      
+      <tr id="i76" data-country="سوريا">
+        <td>سوريا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">مساكن، سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi4ARBVV95cUxOZzdUTEwtcUh1SldhZ2xFeDljNXVHZEVaa1VNT21lQUVfNHd4d1lCX2g1MHg5S3FSZVJieVhuYUZqY2k3WHVsWk55TVNOcGhkTlpvNDllQ2kwRE1xWVBuUG8xNWRGWll6MVFFbTd5WjZnMjdVc2Vtbmhia2ZfeDlzMFQ4cUxMLTV3RndiRzFtLVRIdnR6Q2tOTUQxbmpzT1U3dHREaWdkWk5BZVp0eWtJTEFPLWdVNmI2VWptWGJDeUg4ZVFCdDd0ckw3QWw2QlgyWlc4MnVROUh4LWFNV3dwOUQ3UHBLMDgwM0gtcDdtN1lxcTZsM2ZvZjNWRlh6UWdaZnBiUFFHZHJWbUVlS0sxNEpJckJDcjB1YmJLaTFQMi1zT2ZGekFNdkEwSzNFOG9QSFVLaXl4WkNQR0RBMHVfbnpWanIwbWc3Tll4aFduU1ZkU0R0LXZ3MmVTLWNXX3NBWTdPdzlqVmlrZkoxNlBLZjktOHBsVVBsQy1ENXNXRzdxRm1CQ1I1VzlaQnZ5LW9qaXhvaXNYUkdsZWR0LU9FUmxBcEZSNlI1NWpYcWgyaWdwZVdiVHhDZ3hOTnN5TzZjV1ItbHJjQk9QOXUtcW52VTh5Vzhsc3BjUGFjMU5vRzN1WDdGai1MUGdGRHdheGdGcHl6ZEhaSUNDX0xOcmpZaW1zaUY1M25MT05HeERQcHFLLVh3bXkxeG5MUV9YaDBDdTBMTnd4LTl6ZUhoNzlpbmNMb0w4UTIzdXF3QlBBQzB0czBFbTdXclRDUWlPa2dwNjdKUlAzelZ1S1BkMks0eNIB5gRBVV95cUxQNmFDSVNPa2Z3LUVGNmNaSUxFMVkzQmZ2QVhRSkJqOTNfYzZzbmJDLVRKUGYwbmt5WC1KM3VMLVhZenhETTdVVGJNaTlnQWYzYmFzcTRldUZuNzNCNUpobXlSNmNFcXFBQnl1WEhmX042dzBKaUtDbHN5dUVRYUVlakktQkZLQV9JN0h6Z3VzS29ER0JITHp1czBLbk9FTUhkcnhyU25razdHc0NBNFhSMzBEQnhyTS0tNVl6TGN1eXFZRmQwa2ozVjh6S0I5czB5R0dlUHp3aXZxVUxlRFVoSDRFWGdGbWFBcjlBaHJNZ2ZuMnloN2JwbWgyMkVKbTlrSERqVDRBVTRWLVFjRXc1SmdfTjJNNE4yRFJ0Y2hqVHQ1dmZIc1VPMjhubGFkb2ctbDRuZDRDUnZZYUpYMlc0b0NqVjlrOVRXRlVWUmVsZG52d0pRelRWVjlPY0hUTndJQ3ljYjRxUTV0UmFONHoyUUZnaUk3clU3ZC0wd3IxeDRmYjFkZjFNcmNDWjFRdzMxMzFta2hsSWZSdEtZZ1ItYW1URTlJSnU1Q1FZRWNxU0dUd2lRNDRhNnM2V3VIOWlSWWsxbXZIZHU5QUp6RmFhUUFldGRybEVweFlmMlF2T3FldnN4a0MwNWpFRElWMzQwejJqOFl1ejhnTXNmNmlCSm5xdUtBVEtULWFROUxpbjBuY0pMR01Jb1lFcWdneDctZHdEbWVDd2pKNmNDWjNWcDgyNWttaW8tYlllTDBtZTdveUItSG0wR2Y5bmV6dkFuekIybi1DTjR2TFpaRGJFWk1CaE4ydw?oc=5" target="_blank" rel="noopener">تلفزيون سوريا</a></td>
+      </tr>
+      
+      <tr id="i77" data-country="العراق">
+        <td>العراق</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">الموصل</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">صاروخ (غير محدد النوع)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTE0zTm1STjRVVU1GdXlOMHdfdGlZYzFxd2RKelk3LW43SThVVUNRNFVnX01FaHlTclpvR1o0UGp1UFhDYzhwMnctLWNRd0tibFNzOFdWMNIBVEFVX3lxTE0zTm1STjRVVU1GdXlOMHdfdGlZYzFxd2RKelk3LW43SThVVUNRNFVnX01FaHlTclpvR1o0UGp1UFhDYzhwMnctLWNRd0tibFNzOFdWMA?oc=5" target="_blank" rel="noopener">جريدة عمان</a></td>
+      </tr>
+      
+      <tr id="i78" data-country="سوريا">
+        <td>سوريا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">الباب</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi9wNBVV95cUxPWXZIYmVUa0xtWk9xaGhZSzdoUU5KT2IzemxiS21ZVGlJOVY2YWI4NnZVNFBKU0JteERVOER3d2VCeVBXWF9rOFl2dW1CNS1JbzlRUHJzQ2c5bUFhRFVBaU5tLXJxSnM5QXJfQkdDdGxWT3hZOE01azFFcHFuYVJHcTY3M0VIMl82bWdUVFV0a29jV1daaThWRGNyVDhwMk9aQlo4empOZlk1c2ZtUDdVTnVMTmFMN3BicC1yZUN5bEF3NTR2OElacVBkRnFfVDY3ODl2N3dzMVM0cVNoQWE3QXhzVEphNGtGeXpXOG1oYi1xcUJ4RksxdkJlVDVwZnRrYUo1X2psMmF5SkNBalAzeXhTbWVmY2hxUkhoSTVpVmFmWWUzMFU4bWliSWZXWFZZTzZDemNpVC1tSW9KTWdLRHRlajR1aTJoc3VQOURWNE1ILXNRdUhIVF9Kc09DdEsxOFJMVkYtSmVjc3hFVDF4UEZRdGdYcTF2c3RNMG9sd0tuVzJ3Y2VqMFI2MUZuZkd1eGpMa0d1SDhXSzRGY2N1VWYyaU03SEVkejUta3RjMGNBZk9Ya0VSWDZmWUJDVENFYzdNQVMwcTNnMGR1eVpFekMwX1VNY2pNaGxMQm1qWkJBbFlGVnVkS1gwVE9aOHVEck5QMVdkSdIB9wNBVV95cUxPYnFVVTFsUUhfS3pOSU90YXdOMEdSWFIwR3BRc2IzTGloOGJSbDhJS0xHUTdKODVXYUEzTFo2eFJDUWxXYXdQR1JyQUcxOS1iYVdQOVJEUjVDbWJmNjlrb0hYLTN5d18xVG1KNG00aVphYkwyeW1tdkdVYkVTeXVpWEFxOEw1TDV4bzc1cVktM3VKdmFocEVydUZLS1RMaVQ1Y19PeDFVNXU4T0hhV3EwZzB0aFRfSUlUQW9oZkk3N2hTTUFpNk9MZG04Z055ZUc0YjdkUVdydzY5QlNHdW1BOWxsZWdocnpyNU5HYXVfU3VYYW5oMG8wTnRROUpHbjY3SzRXUzJWcU9mZFluUm1rY0U5YjJ3OFpGaXJrb2hyWHpnMS0xbEYxRkcwVGVJYVlXS1NnTzdLWF81ZUl0d3pHbFcwek9xbG1ITjlsdGVUZHZZT0FNcms4dXNYdVFPbGJzR0g4MnlFSVRobXp1NC1kLXhNMUV4QklDRTVnUklwVGFzbzhJb09SdzRvMXIyb05tQjVFbDJvSllnSTFTYk5YZUNPLWpGQkZGMk5Gc3g0eEtUc0YyM1p0RzFVQjhXUEZGbjJXQjBCcVloTzY0aXBHUnoyZ1puVUdjbHNFQnl2SUpkSnJKZktob28tQlJJNjlVUFA3a2hqYw?oc=5" target="_blank" rel="noopener">DW.com</a></td>
+      </tr>
+      
+      <tr id="i79" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">الحديدة</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMimgRBVV95cUxONWRrcmR0aVhIdTNIb2psYjA4QjM2T1lYWURRZUh6M1dEOVdpTHhhZlVyX2lZMzR4Qk1RQllBVHJ0MUw3ellla001QmlpUjdvNjlpRDJ4UWhpVUxCMzRYQjZXS2tBSk5iNXZSTklsTDk3Q3Q0aGFwdFY5ZHQ5RnJDXy1MVkF2UE4wMUJXYjJlZUVReUJSLTN6QVN0UGVuVUx3dlVmZ01oYW52UV80NF9yM2ZrRzRObGpDR1FablFpRE0xVXRUUE5JdU5nQ1pCNTJnZUVPSk13LXBod2M5YWs3Y1I3Mkg3MEd1a3VZdExCcDJnR0R2dk1zZ2JoU19rcms1dk03LW80WllxcWdwdmpmdEJSUHE3RW9DalM4Wm1pMUlaZkRhWjVFcHktQlloT1R2QmN6THE3enBvVmlBeDFUME13ekF2UkhTVHZyMXFicENOR09sTTNBS2FsdDhQUDF3R05QUUpGSFJtcVZ3ZzREampkbXVOTkhkTkVadzlmNnlQRmxHSHlPeENoTXNudzdRa2N3T0NaQmlGMUJyWjg4NDJ1b3lsOGlWckZ2UHl0b1BxcDBWdWdPbWY0MzFEcTJaajlNMUd2ZGJsaHN4VnZsbkltLXlONzZaSG1nbTRPWVRWeGVNQkdaWjZqeTl6RE5tQ01EdS1iMTcyaVVVcDRkVDF0dHk4eFlVN2VoZXNWOUd5U3ZfSHpPbTdB?oc=5" target="_blank" rel="noopener">i24NEWS</a></td>
+      </tr>
+      
+      <tr id="i80" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">مأرب</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">صاروخ باليستي</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiUEFVX3lxTE5pVXdEWkRYcUZLaGk1eXE3MmRRd1dreEJpT3pZZE4tY0w2YXJEcmxRLVczeWtBM29PZU5HSElta1BxTm1lNHZ4dXVfZk5tMzVj?oc=5" target="_blank" rel="noopener">الموقع بوست</a></td>
+      </tr>
+      
+      <tr id="i81" data-country="العراق">
+        <td>العراق</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">تلعفر</td>
+        <td class="hide-sm">الحشد الشعبي</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiqgJBVV95cUxQdXhqMk1IUlVfcW1YbmlzalNtWGgtNkJFcDFHbFlwY3RtMm5rb2QyLXRvamJPMnA5VkpraC1ZMzhSMWJqNVItd3lmdHJYeVJON2ZMV204elB0V1UxVl9ZazhsUkN5eW9yc19yUWNvdWJ1dkhEMXR3YUVjbFNaQ1h0T1h3dHFZR2ZVTlZSX0ROYVFVWDI3cDZwTXBYdURwYlJCSzYxRUVDOG1fQkNibV9CMnVPQWNjUDdFOTlpTEVZX3BhM2I3ZnF3V2JfWXdibW5LSUR1X0Z1eEhLZXNzZFpOV0s1UEs2djBDX25wbHRpWFNpQnpKYTFjUGFhc0NhS2tjMU5OT1ZaUlVJTkNGOWcwMDZjTmFMRnVxNEctYXpSdksxWm9hOGhZVjR3?oc=5" target="_blank" rel="noopener">الجزيرة نت</a></td>
+      </tr>
+      
+      <tr id="i82" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">تعز</td>
+        <td class="hide-sm">الحوثيون (أنصار الله)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi0AJBVV95cUxOdjFoTjhlcFJ4ME9HazNjbDVNbUVXMFBVUU9vODhicFlZY2Y4aDFGdWI2LVlrY2ZmOVgxWUVNWW5ieUJ2YlVQR1RfZDVuc1dHVldPRkFJa0N4bVBMbEJONWhzbzdvTkI4RUFMSWJ2dGlkNHlBejQ5bE9iRG1fc042eWttNXdyWHozNy12a0tWa3lDN3NEcVJ4MUpZQWRJa0JqNTJFek9oaFhYa2FCOVUycXJJTDIybXZuWkpTLTZkNjVhbVJub1lpQUFOZ19ZdEYzRktkYi1OMlMxb3VIY0s0ZHdaa0tra29Hd29xa1lqMkxRTkJ2SHVaZVNVT19McllCY1ZEODg4V0RVTVlIeTVuT0o2QVk1Nm5nRzVmNm1Oa21NYmUxLXlkc3VnejVGTllQRUhpMmlsY1dzeXF5Umt6dnBITzJheEZJbGI1enFiTEc?oc=5" target="_blank" rel="noopener">الجزيرة نت</a></td>
+      </tr>
+      
+      <tr id="i83" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">تعز</td>
+        <td class="hide-sm">الحوثيون (أنصار الله)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMikwNBVV95cUxOUG82ZERLemRQZVNIZ2dNTmVEUjR4cS1VSFBDZU9ldF9ERVJ2ZlF6WGtXenE3VzFLUXRFbTlRMzV5OVZsemZvTHlVWElDVkZSeVZpaklJYjRtVGhIUVFRS1VMdUR1cGloN2czUWtZTHJCcmdpTWdyYmlGbGlTTFdpNnU4M3dWeUdSc3hxV1RVMUNOU2s0aG5odnFNbVVKbEhJZjBoeWhpTW1qeEMtTzVBdEVKekNZNmw1WGRxa2RmcVRGN2dCNXhOQkZMaVl5eXlrUXItSUppS1l3Q0kyakZtM25SM0o0MjVzeEE5SjFnRVZkLWF3V1ZMT1FScm45NllPbUFzUno3c2NCbXBwSHJyY3BKTFF4YlprelBOLVVwTzVXbDMwQ2NtMnp4Smh1WUhxY2dHb0hOOENHRFc2emZaX1RVRDJkeHFtZXhsNFN6MXJOZHV3bDFpand3YmZCR1BEQ3N0dHpzZ1BoeVVIVFI1NjgwY29wcDlueVBOR090enhzMmRsbERyeFVYaUJHWmxIYVpB?oc=5" target="_blank" rel="noopener">i24NEWS</a></td>
+      </tr>
+      
+      <tr id="i84" data-country="السودان">
+        <td>السودان</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">أم درمان</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi1gNBVV95cUxQaHAydGNPMk9nZmJqTGNNZ3J4SDFPeWJBUldOa1N0VDZYRUxXbzdweGM0UkNvMk00NWV4c3AzOG9TOUM1a1hncERmY05jVTdrakhOdHdHWXgza0NTeHQzcU9jMmpSVFRDNV9ubVRuMmd2aVpGb05LSXRhaVBmQ1dxd0VBTGNveDh5OVRyVURNZHpsb0RzdnBOUVJnX0hKQURodDZad25MS2xyUGVoT25RVWhZTUFGSnQxekloUnZaQ0s2X2hQdi1ocGItNnk1RFlhemtRTHluTmUxblhSRV92c3NOc21JclE1SWFfRDkzeldFZElyZG8tWm4zaThoWS05UVZ6dlFTcGFRYVY0a3hKSmRTZks2YnJ2Q3N2SGROMWVZOEE4M3ZHMGcteWdFTTlXemxtcVFMV0FTWWZBXzJKMXh0NnBuTzlia2s0YVp3X1Zkb1N4c21JTEkxNHAxYkVTZ0VPbWlsbDIxSWJscTRYMXMtNWROUFRhLUFaRE5iSkJQWXNyVjVWWWNhWENFTENUaE84S3M3NG5fYndFYzdacXpxZ1hVVDVkR1QtbjlDRXFsU0V1MVc3WDVXN1JOR2R3blNxUlNnSEd4Nm52UG96cHVHbUN1QQ?oc=5" target="_blank" rel="noopener">France 24</a></td>
+      </tr>
+      
+      <tr id="i85" data-country="سوريا">
+        <td>سوريا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">إدلب</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiugJBVV95cUxOREkxazMwUmxpdVhhMnVzODhwNFdkNHpadGlMdENEVmk5bWZBYVI5WGstS05jbHI3cmdSNjdJdHY0VzlUUlNJcjFaOWw5c2tTdVk5OVNNbTFZRXlteUMteTRMTVQzWWR4QktXVTN3Z05OVTNtb2VMbFRIemNjcHNCRUxfcGo1WlJWMmZ1d1VBZzR6TWVCQjBzYzhGMzlxRnNHUmxmSUItaVZaaWJudVRtekxTbVdqYVFUUHdnRURrcjFYamliUml6NjJrVkJ2N3JtamladlZ5ZVJMTVZvbHFXTFdzOHFaMUtxdWdiMFV5a3A1WEwtWVU4ZzUxTUYtTE9SZExHYm1XVGtjNUFPc005b1lubktTV1dpZE1BR1JJbUVrbTltckhZWkl4Y2FVa0N5QTJnY04tM3RYUQ?oc=5" target="_blank" rel="noopener">الجزيرة نت</a></td>
+      </tr>
+      
+      <tr id="i86" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">صعدة</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiwAJBVV95cUxQRFYtMC1yOFE1N2tfWW9zdS0wRVBWNERjanlTMHZPMVItRkxDSmlZUUI0aFdqenZOb3BhZTlvWGFDRGlOSHJQeURsbDhJekZFY0JPM29lZWgySm5HQm5YdE1WQnQ2N3ZHVm5tT24xYmtJNWNPRFFPRVpIeVdtT0tqN1dSZ1VhdHVlRkdjZmJUMG1NQ3cyUV9aQi04eXgyTW1lQ3FaN1RocEYzOWltTVVWM2hUZHFCd2I4VVpxT3pjWEc3bzBtRFE1aXlUMk5WY1pRYVc3ZFY5NGFXZzN3M3lRVHo5bDB4YWVVVVQta3kzT2hBOFgwNzNEU3ZRdEtTS0h0eTF1bHhsaURzekNnYWpJVnd0Z1RnVGd5bG9LTVFoZHRPOHZ6bHY4dVRSdUt0cUV4WFZSYlF0dGZyck41ZEx2UA?oc=5" target="_blank" rel="noopener">الجزيرة نت</a></td>
+      </tr>
+      
+      <tr id="i87" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiuwJBVV95cUxPSTF1NG11Mjc4bS1ZX0RJRkR1cXgwLU5HY1V4T2ktTWZUS1B2d01ubWF5bXFna1gyWEdVeVNtb25IcFZ3Y3BYLWFQZUczVnEyMkpkMTNaN1drLTVrcV81TWpSMHI1a0ZSa0JIdVVkbUMzTGFscVdGblpGM09Dc2RtRmpLN051cFdxV0lhY0NNdWtJS2lqLWNIOWRtdFlVRkQwZWlrQV9aMzl4S3p5Qmw3d3FQbjlWdHFzOU1PaEZHN1BCdzRUXzFKY2tQRWNIME9wUWN3eXRZaWpJZjBsQkJMU3o1SjYxYmpLZ1d4aWNRcEJQYTZtLXlZR2l2Zl9JbjBDZ1ZEM1M1V0hsWWNqNEVFOTd2Ynp5UWtWS3ZDSUI0NDZReUZVaGZta082UnR0d0twWkVLRXdQeEpvLVU?oc=5" target="_blank" rel="noopener">الجزيرة نت</a></td>
+      </tr>
+      
+      <tr id="i88" data-country="غير محدد">
+        <td>غير محدد</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">صاروخ (غير محدد النوع)</td>
+        <td class="hide-sm">قصف صاروخي</td>
+        <td>-</td>
+        <td>5</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiT0FVX3lxTFBlRGg2MWpJOUN6R2VUUU5ia3k2T0FObk5sVlFtaEg3SmZMeURER0RfZlU3dV8xZzA1YlFiRVRHa2trQVBrT1VFVmZZdXJWMkE?oc=5" target="_blank" rel="noopener">المشهد اليمني</a></td>
+      </tr>
+      
+      <tr id="i89" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">تعز</td>
+        <td class="hide-sm">الحوثيون (أنصار الله)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>-</td>
+        <td>38</td>
+        <td class="hide-sm">ذخائر غير منفجرة</td>
+        <td><a href="https://news.google.com/rss/articles/CBMickFVX3lxTE9iT2NDbEFUcUNncWFEVVo1X1YtbE95ZkFtM1M3RVMtR2U0Sm50MDJENVdhTDNWQUpzdDBUQnYyTUpNTFF4YzlqTUZfNW4tYVluVTQ0ZHdyb25MQTVSLUdXUzQtSEhrSGlzUEEtcWl0WVdEdw?oc=5" target="_blank" rel="noopener">يمن مونيتور</a></td>
+      </tr>
+      
+      <tr id="i90" data-country="ميانمار">
+        <td>ميانمار</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxOUVVXbmhYM1poRTgzWTlmZ0NBMDZCb2YyQXh4OGNhUzJZTHpndU5SNTFiVDIwU2NZdUt0NXkzRmd5TW13dzZ6YVNpUFlTVVZBcmJ2X3IzUG12V2oxZGp1dkJzU29HdHJiaXZBSDBVY3ZaYjJMOEc5TkJiRG1qZWNOcjJOa1YtbTQ2ZHJBdA?oc=5" target="_blank" rel="noopener">جريدة القدس</a></td>
+      </tr>
+      
+      <tr id="i91" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">تعز</td>
+        <td class="hide-sm">الحوثيون (أنصار الله)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiswJBVV95cUxQWEhsY3ZfelNYc3JfUHNPZ3VsTjBLSk9YTER2d3AwdFUtdURQNGhxVGlWSmpKdVZHWXVFdENxSEpyRHIzemFuemRKcS13X3RTWDJIcFRvdVdZT2NCN0pnZ2RlUkJ5UnJaSjhBQWtjdkhNeUsxZmVmaUxMRlRRVDFRNkphTDRETndlREFxeVhCUGczRGxnQ3ZybjA2Wm5nc0FqY2xlMjlJODgwaGxLSDBmMWQwbHlkTmlwSVh3SVp4Z2FEUFcyaGlZcXZURnYxSEx5Zm9DRWotUndxZEdQbnJ4YlRSM0Zvc0RpcWxhM1BhMkVGbko3WUxuX2ctLUNHRzV2X1VmNEZWWWV3TXI5N0s0NTZzWkdCeDRFWWU3RlV6MHdzREJqQmdjQmpHbTNFSzRzd3VZ?oc=5" target="_blank" rel="noopener">الجزيرة نت</a></td>
+      </tr>
+      
+      <tr id="i92" data-country="لبنان">
+        <td>لبنان</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">بنت جبيل</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قذيفة مدفعية (مستنتجة)</td>
+        <td class="hide-sm">قصف مدفعي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiS0FVX3lxTFBXZWVZTUg0SzBNSzdvWUJqUktVbUFJVWppak5PQjZ5UDF6ZGpucDJaaHQzdW9fY0xXWkRzSF8yVmNrempET0VUZU1xYw?oc=5" target="_blank" rel="noopener">MTV Lebanon</a></td>
+      </tr>
+      
+      <tr id="i93" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">صنعاء</td>
+        <td class="hide-sm">الحوثيون (أنصار الله)</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi6ANBVV95cUxPZC1uOHBRZWl2c0ZEd3MtZEpUb0dHclJvYWNjOVhyQi00dTlSTm9iRzNQMWQ0Zk1VS2xVXzBwYmZtRUc4Z0ZlbV9lYjlMMnpweFBtcWo0Y25JM3lzbjQ1LW5LS3RGVldVb2tQaWNLUTNfWTRnQzRCbFpWQmV2S094bTk5Rk9Zbnc0X0dHNjZ0a1l1WWdQLUVLczdBdVl1cTZ3YmJnWVJnLURXb2E3b1ZMSlFfOExhRHlZYmpGWndkTGhTZXZHckxKQjd5NWgxYWtTTEw4VlltWVN4WUxsNVNaUHc2Tkx4LVNxOXJNamNsUWROdTFsVW1YUjB4cnFURnc3QzQ2eHdoQmJ2UmpyNlQ1eFF0NzNhME0xRlNkWV9pVDBDOWZ1d0lHRDRfSFYwTF9EZGptR0FtTWFNLTJ2MG5rZjdFQnc5azJQUzRTVDVtSXcwcjFOSU1JWVZlT2RSZTdRSkNmemp6bzV5TEtqbnllbW9sbDc1cFNjLW1jYVFMclpCTWxwWmd3V1hid1NyRFVxWnYySkZ4VFJUWkhjMEZfTHBrS0M0Zlo1ejZLRGltS0E4dl90X0J2bXY3T1ZxWHo1a21uaU5FN2VpZWZ2NzF4WmN0dHRvSC1aSW9iT0l1MlNTMFo5TW5TRNIB7gNBVV95cUxPbC1hcVk0b0s0d3lBNWJGTDJ5YnlTdFFiTEFQYVdPVWpaakVtZUVlbUFveFdzdklXRFZlaG5mZ3NhS25ZR0Q0a3NnN2ZlQTNROWVaVkFUNFJHWmpQYkZacHBhY0dJd3ZtUGZqVWVtejhQX21zbEdkVG5Wd2pEb2VwRDR6VmxDa0lBWnMxcEhEU2hNVVM3S0YwNWhxMDRfZFdWLWZ5RXZNcWdGS2N4T2hGdkNFWVBBbjRaVVZLRkk2TkxRZVJPZ3RLMzdWTXQtWkRRQllpNDk1TUxXanQ4RGVOMHl2eWRjMjJUaTlmMi04NjdnRFhac2p5NUVKbFJuQWl3Wk5jWklNUEI1d2p0ZnpmVHN2aGZGa0hDRHdBbFhKalU0R2FJS3N1WjU2TUlaSTBIOFYwX3FvV2wzNTh6ejhxd2lzTnZZNjIwTHZGSmY0WVVtX0FiSU9icUUzMHRDME5rVDVSYm9LYVBlVWlYQWQwdGtmT0ZUNmY2bjFiUFlZalNKdDJHa3NOejF4dkxWS09LcEZ1dXJ5dWVDcF84OVNBY1hhVW5TaU00QnpBVHVGWkw4Sjk0VUZ2SlBWTFhndDdCZ09xX0xGWW1TQ0ZBbnh0RXlPYzNxUDFWVlRodVhnb2RwUjItR2RKLXVGQ01NZw?oc=5" target="_blank" rel="noopener">التلفزيون العربي</a></td>
+      </tr>
+      
+      <tr id="i94" data-country="إسرائيل">
+        <td>إسرائيل</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">إسرائيل (الطيران/الجيش الإسرائيلي)</td>
+        <td class="hide-sm">قذيفة مدفعية (مستنتجة)</td>
+        <td class="hide-sm">قصف مدفعي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMigwRBVV95cUxOTk1xaGc4UFk1amNESGZZa1lrcWNoT3ZwMVlsNndiZGltT0NJQTc1ZlFSN1dodEdWQ3BXRUJiSVdoV1JXREstM2xlNmJoVUFUVTBxTVBSWnA1d3JxdUo3VDV1SUVLWDZVV3dQblU4cVdMaDlQODBwNlhwMTMtOGE1QmEzN1czS1VEUGRfRVVCNDZkeGFuT1BEMjFaa1lUM2cyUGVWbTEwdTFzR2IzYlJkaGhxc192Sk9GdWdFUDdSSUxKQjh3VzVQUzREeE9tVmpTaW9iS1pUQWkxcHNKVUZPUFpjR3VhMVlKUks2WUJ5Qlk1TkZCWWpRNnR6aV84MjMxR2RpZDQwOUhOQkJEdkExOHZaZTRCanRrSUtBUm1DQjVobTlvdE5Qcjd2QU1uQnkxYVUtQUFCYzUtdy1YOWNGWFFWbHFoczN0UVNiSDBYS1hpUlpXanJHNHlSdmhiMl9Ka3lMbVJ2VDdVaGwxZ2lCeDE1X3Y3LVFCN01JRHJHTHhZQ3VlMjhObU8xQ0JHTVozSWJoLTB4NlJqbGNGMk4ybHNRa3JLdFRnbGdtdDZ1WDFnT19fSDR4ZXJzZ082TkNCaEtmdlpLdWh1MmdYVlVLdkhjTHFCdEc5aFZIS1VLNGtGWE82OVlFT0ZqWVhScFhmVnY1N2hHVGhJdTdjMGVVVHVjbw?oc=5" target="_blank" rel="noopener">قناة المملكة</a></td>
+      </tr>
+      
+      <tr id="i95" data-country="فلسطين">
+        <td>فلسطين</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غزة</td>
+        <td class="hide-sm">إسرائيل (الطيران/الجيش الإسرائيلي)</td>
+        <td class="hide-sm">قذيفة مدفعية (مستنتجة)</td>
+        <td class="hide-sm">قصف مدفعي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">مساكن</td>
+        <td><a href="https://news.google.com/rss/articles/CBMisgNBVV95cUxNVWdEUkNMc2dNRjVSbFZPMUVWcy1uMV9HRWlESUl3OURLQlQ3TkhTWUVjaE90TXRLWENtUlppa3daa0w5LVZ4RnRLem56RVlxWlRwaGxFZ1pXRDdnekJIenAwZUtrelV6TzFfR2RPZ25tY2VQenRNYzdSRVNYMlBmTnRfWmQ3MHJCVW82TlFzWkRFZmxpUC1YSnJsckRJWXNXeWJFSnlSQkNLUkRmWFJFd0FYa3c0Q3ZwYVN0b2tpX0M0T0VsNFgzQ1gtTGJGWHZwbzE1bDBYQWJKUkt2VEJ2TnZPQlc0c2xTU0dZSUF0cTBJY290bEZ4S3U2QzZhcEV5ZDczczAyX3pHeGNtZmZVam80d0dMajZKX3pGMXUxTnBtWjV0VjFUT180TzVxRE1RT2tqNFhuVEpCUFVhbXhpWGdLdkpqaVZSQ2QxUTJPSFhWaTh3TUM0ZjY3emJ1LWx0UHY4ZlVfcW40WHZCaXM5Z0JBNUtNY2Rzc3pLMkJDSnhMTGJxTW5kU0FLNERwWmpCYkM4Smd4ejNiM2JsLURQc2VuNFAxeGV1ZmZXZ1RuMkU0QQ?oc=5" target="_blank" rel="noopener">alghad.tv</a></td>
+      </tr>
+      
+      <tr id="i96" data-country="لبنان">
+        <td>لبنان</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">بيروت</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMivgJBVV95cUxOSm1fSDd5OUpjc0NBcFZ6QTlISms3M0UzUGMzZXpvaDFFb2VjLUVjMW9XTXM2YlR1b1lzeTNoV3FuMmFSelRPNlFHLVBOODBnbUNOTFhKZE9lRW12SDhQVnl5LUZjVFBSQ0MwbWo4ei1nTnM0c2RwWDUyY1lzY3BLMUQtWW1wODRPUG5VOFUtZ0J3REx3ck9wR3FDXzFCUmVBTGVyXy1DNzBLZjBITXB4R0FSRThwYjhUSWJYMHRfZG00WmRxa1ZmUzNjZlBfY1o4RkRoVThMeFlISXhYMHpRcmV3YWQtUEtpRFhRTmJJcDN4ZDM5ZHBPSjVjYktzTVVoOUdCZmQwYlpoV3dqSFJVZDAzYWdoeG1BdmVxRzlUUV9oaTdMM1Z6a2huOG03djRKUXpmSUpzSnRWR2k0V3c?oc=5" target="_blank" rel="noopener">قناة النيل للأخبار</a></td>
+      </tr>
+      
+      <tr id="i97" data-country="لبنان">
+        <td>لبنان</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMimwRBVV95cUxOeThTbUdnSUFWVVZLRVRVZEZ5NENrdHplTFJ0NG83WWE4Z0xUNHBJRXc0UkQ3RVZsRWIxWHplcXdoMGxPdGxLT0M0aFRfUzNOWllSd3hiVm9ibkJ3QWVoQjV5OFBZa2txX194T2dfLXJhWTZKMGVUOE9HVURxWWp6dUk3dnlKZENpSDA4SEIxQ1BDNHZHUTJvYzVCUDN0SHE1bTNQUzZMRnFfeFJ1WWxJamx2QldrUXNEbXY3bDFWX085WHY2SHZnNmtnUVVoRWhfMjc2aW1HdHZMa1R6VUFtSUFkdWZFWVpXb1luLTZ0azRWUVZHQm9fdUFlaWFSbUppd1VHZlZuZ3A4S1ZYU0dqMy1PbUFlWVMtZ0ZxOTYxN3ZaQ2p4U1FkRk8tRV9jblllall1Ry1EeElPYVdEM2tSWVc2MkxqQVpvcHloWi1aNTNMVHNBU0k0LWVTLW11cDZsWFFzZF9mU2htcWpQWnVjSExlTjY1WnpoV0pYNkdVeHA5RFVKci1abkxFZHdJNDdYOU4wamdtNHIwdGZlM0d2ZkhSTVR0ejZ5R0RVVk1mVEF6YTN1NVNySVJZR1pUOE53alFvbkZ1VUpEdHo5RGxwOEYtZ1pwOXlpYVFVR2g3OHBXQ2ZxMTR5MDQ3UF9kVTZ2RU9QUkdDbDdnQkZ6TWRSX2ZvTUt6SWNudjh2bElVUDhmeFRIel9xSnNJRQ?oc=5" target="_blank" rel="noopener">بوابة الهدف الإخبارية</a></td>
+      </tr>
+      
+      <tr id="i98" data-country="إسرائيل">
+        <td>إسرائيل</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">طائرة مسيّرة</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">مساكن</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi_wNBVV95cUxPdTRZUFcyM0dMdnU1dlZ1OVN4NGQ1VGhwcHBRSTNBM2xmWmZhak56aWwxSkxoR29yTU5GS1NyTUxsblg2MGtHSG5CdnhGTS1UaTZTb0RiTzR2NEg3YU5meHpJMjQ0d0RDQjhOTGlfQ1dnbW1pYTAzdVVHVGNKM1JLQ0lxdDNVc1dDbzg4Z2l4R01ROThtU09jTm1pRGZKWEEtalN6WnpTY0lKUzFJNEtJNDF4ZzJUOVF0cW5wVnhTWlhVaTBIWXgwSl91b1JFeTZLT25aZzRaRThFYTczUVBXRlg2SFpiTXFwaDhUZ2l2eW1NRi1pWHhHMGJqMVNiSGhUeTJOTmNQX3hDcENnMEExZHJRSmMweXZXTUg5TXAyWF85VFdRRTVHNlFwUmY4MmlYMDlSYkFqNENIbXNKQzY2Yl95WFJpeHZibDFZLW1qa2RtWGFRNDVOekluZ3lORHdSWHZIU3lMOEpEMFZOdk1HaXRWZzdDYU5fZ2tqRkZYakc5cThzbzVSY1VmaDE0cDZvb3gzWUVXMDhpVS1hcmJKUTZXNUZUUE5Va1JoZTlzZWNaNjNGdHA1Y3lUS0xFWnpXS3BRX3Z5djNhRndmeXpqRG16TXlSZ0RNY0kwNlBwa1c3bDBpd0pENzRMN0psVndTeUo3Nkc1LW5nYTItdWtj0gH6A0FVX3lxTE8wNjQ0UEVLZ28zemxDX0RxaGgwUUMtclBHa255S200U2lqbWVNUjJMalJRZGNOQjJoR19WVm1RSWwzWWRpTlQ4WmU4NWZhay1JTzJ0MXRWZERKWEJFallzN3ZIelRXYUVRSFU1aVdMa1Zjc1BFOERCa3d6Y2xmc1hDNmR0M011TGNXVW5iOXBiVU95ODZDc1B1YXN3c2tsd2E5a1ZsSl9pVlFiUldtTG9lTzRzbFNGVWk2ZzBVOS1JZ3NNamZ6ZjZWenZVY3lXZmFzRmZfZXp4RzhsNEZLV2ppY2NfVDZLNWpLVnRjRTVNM0tEcGVoRjBQU1hMRmZ1YU43Z1I2UU5zaHEyNVFvNmFOUjE4R2M1NzN4NGlmd3lSbFpfbUY1ODFySHo2NnZXdFFGRmw3d2Yyd28xaTNOVHBkMGZnYmtGWnFRbGszZl9hdUoyZlRDbllmNVhuQzZaRjJlLXBWNXBUQ3lMZlFycWZTNmZkb292R0Q1ZGhQejRBRnNBT25yQVN6Z1REdVMtYkhwVC04R1VuRHZnMGlFNHRVNjdSLTRCTHFZU2d2SkFpdUc2NUtBOUlabEtkM2NObUZ1ZzBNVEJGUmJ2NndKZUc5MWQ4MkZ2V0tveEZBTnJOYmRBMmk5cFVsVVpNMFdERzR0aVdxYzBXc1VR?oc=5" target="_blank" rel="noopener">اليوم السابع</a></td>
+      </tr>
+      
+      <tr id="i99" data-country="لبنان">
+        <td>لبنان</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قذيفة مدفعية (مستنتجة)</td>
+        <td class="hide-sm">قصف مدفعي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiVkFVX3lxTE1sOVlOQ21TTFFMWVpJaDB1NWRNRFRKWEVVVkFnRFk2WWxqOUduUy03SnNBNEN6blNvSHIwWDRjT1hiTGRPVVFoc1BNTVhEaGtNWGd3YzBB?oc=5" target="_blank" rel="noopener">بوابة الأهرام</a></td>
+      </tr>
+      
+      <tr id="i100" data-country="لبنان">
+        <td>لبنان</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">بيروت</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قذيفة مدفعية (مستنتجة)</td>
+        <td class="hide-sm">قصف مدفعي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMivgJBVV95cUxQTWYyakh4ajJMWk0yellpZG9RMUZNdTNKamFITjEwWlhaZ0EtMHFkeDlNcjdPb3pVRTBfd2NPVk8tQzg0TFExNl9sQ25vdHhzWmRyWDFxaXkxWVNNMXdERmdaSndGajJpWGdKbGR4QWMyUXBsc29ndS1zN1hma1dmRjYxekM5dkh6X0NzNmhZYXJpRFBrbTFXM2hoR1kweW9ZMjU4dy0zSGJkeEhmM1dtMzRSSWlyZ2xjY1paQ1BDNld4VW1KSGN1Uk9YS285SmhZbzlIOHF3c1RBS2JXaE5XU0pQa19wdFFVSGR0WTNzRzY1LXdUM3I0VXhNYTdaN2tVb1FpUlhJTC1jcDd1bXBBdG4yUjk5dER4bnBXZnBQQjVJZDkxWnlSRUFxU0JzaTdEeVE3WlZBY2ZVYnQtQWc?oc=5" target="_blank" rel="noopener">قناة النيل للأخبار</a></td>
+      </tr>
+      
+      <tr id="i101" data-country="إسرائيل">
+        <td>إسرائيل</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">طائرة مسيّرة</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">مساكن</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiiARBVV95cUxNbG51dGxBNE5sRUFONjhQeGZPWGZsSDRoelJBTHh6OVJjdHVCU2pVU0Nybm1TWUtGOEczVXhZaDBXdGlfckczWTBQNkFOakpSVExlQ3dXeGZPMF9rSzM3eVF6NWVnTkQzWnFiSTNIQ0pGV3I4Y0k2Y29EenI5Wk1TaWlBU1NoSG1MUTYwT2wxbkltbUYxTmZwSVBxd2lOcEpjMXFqYW5LS1VuZ3h2SjhkQU5MSkYyWHJoc1EyUzhteExwRkJoQmRYd1FsT1FrVVZ0OFdWT1NTbHk3OVlhSTktaVZDbkNhMVZGZWZVcGd1MW1LR3RqcTJRNmtGRGdkSzFaWE0zc0w5cF9OMkpWUC0xZnJ6N0daSjNaODdtWlpXVWNYd09UcnJVNGZjcVV2aWZNN1Z2OTlvSjJBNjNzTnZXdTB5OU8xdFBQVUx5bDBhaDRieVhLTWRBVllrbFl4Z0NNUV81NU9tSjJicEhBSE5YWTNTV2pYOGJrRUMzSGJ1OUVzUXRDNXNpMlpqTXFmMFF6UVF1SUg3MXRfbFk1MXNyMHRpZmFrX3gtOFVRTm1Sb1paaXlHNGZIZlJkZkRTdjFlWEhkS1pCQWVtQjZMak1Va1VsaWI3a2FvMXdDR1Qyek1ZS29WQVZGeXA5WnNObTd0ekMzSU9qaU5Jem01NE1US01ZOEstRElI0gGOBEFVX3lxTE9ITTBuMG1VMlI0WW5SS25VUm5FSW83bVY3NHN0amE5cTlrSjhQMEcwaWJKaS1FdUs1dV8wR183MGMyd1k2MC10TlRkMGlwUVBRS0c3YjdrWmVqS0gwZjVVRTA3TGJFM25JdWk4Z1FyV3BOUGhibUdDYWNkXzVpV3lIaXRmcEFlZjJndUdoMmZ5bS1vUmZkV3JmVU1NeUZEUmt1NU83VXZSbjYxTm44SFdCSHg4WllKNkNJamw4MWJ4SFNmRnYxY3BLaUdZZWIzVDlEQU1tS25Zd0NCd1BVeGd3NDhBVWhxd0ZLdENPZnpiNmo4bFNqVG8zbnBmUmR6X2IyZmZjZk9qZTFhREFGbUQwMlNkbVd2N0UzNW9kQTQxb25JWUNMNWw1ZS1WVEJTSmJPMTlndUNpWFYzcURhTTQyNDJWa0JMN2JKeHZ4NzNWLTNhNkRCYVgyeUFUQU5GakdUcC0waHBOQnBrRkJYZXIyMXYyRFhGNWlQc1lsZjB6d1hWQ0YxWkluenRSc3d1eU94bkZodEpvcUpRbDRoRzJDMHFfalJPcGkwRWVWYXEtc2NxNFh3RnJBV3lXaGZ5bWpvZHlCWHVFZjg5VmV2NmRHUmtYaGtiLU1fT0I5bk1iRTIyQ0JXZHp3ano1Qlg0SXhneHdBaEZhdUFlamZyUlF4QnRtZjVPQWtPc0NVd0E?oc=5" target="_blank" rel="noopener">التلفزيون العربي</a></td>
+      </tr>
+      
+      <tr id="i102" data-country="إسرائيل">
+        <td>إسرائيل</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">طائرة مسيّرة</td>
+        <td class="hide-sm">قصف مدفعي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiwAJBVV95cUxNRzhVMVY1bTZ3TXlnbnpzX1B5ZnpWcnlyRm1kTTU3cjhzUTRLVk54eHBFdTZ6NEk5TXFUaFNHeUlkeXNyOWhmWGh3cnRJN3JyYTJDa21nZ3d3RnhmOHROYV9YS3NCNkFLWnV0OVVpZm8wTmJ4WTdHWjdtUjNXQzhfajZfR2lzcU1JbkhCLThYVkJOTl8zWGc3MjI5Mm44RkNaUGN0a0tOQ0RQYlpid0dwRTZFcG04UkRBUjZiTW1oQmdQbW51eXZJcFR5VklNN1gzRFNER2lMZWhEZl9qbnI0N0ZYcUFhMXZPNS1wb0RKSTFLS0pJQm5EOWNBRWc4M2hpWjl1NEJhU0JXZjRGcGZwTzQ4SkxoS2xIRUh4MkRrTmFhUUtINl9LdUlhSEVSSDBZYU9CbU9kMV9aR2RKb2Q3dg?oc=5" target="_blank" rel="noopener">الجزيرة نت</a></td>
+      </tr>
+      
+      <tr id="i103" data-country="إسرائيل">
+        <td>إسرائيل</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMipwNBVV95cUxQdWE3V25fUWlxa3dFblI1SGVlYkVVMUR5ZWs3cWpNc01ESVRBMlpScURERE5ScjZGRUp5cEM1TDBybS1ySU1ZNHVPWkFaVUFDQXJGc2w5cW12NldONVFMV0pRN2hkU2pCNUdRX0lsMHNvYW9pSGtRNmJuc2IwVXFuZlhLTHIwNlo2Vnlhb0R2cDAteXl2bWNtTWxJUGNMd3h3ZXR3cGJfa0NuLWhMVEpGVkhwQ25fQU01d0VxeTR6aEJiLVprbVRvRk9hX0tIWUhZb1RhTHdXTkNDWFdzazFud0pEZHVYNXdRZ0ZtMHNSSjltUFJSR0psYTM2cTVMSWJUWWVvbVpHQVc5bVpWTkw4cmxUVmZ3dlF5R1dfbmxWMUc3LS1uSkxiNmJPWDFzZmYwUTBRX3FlUUQ2eUd3VEk3VXJaNUZjc3hNdTcxbjgwMEg0MUNkaDdMZWJrNFFXR0JHeVFmRXBYVUZTZFlocXFoZlBQbGNlYkU5NEgzNUVSVDlZbE01VEN2ZGZzcVU3aU9lSTB3MXlPbng2NEZjb2R3dEd0eld6a2vSAawDQVVfeXFMTkVQYXJ3T0ZBaW0zUGp1M09WWFBnSExQRDVWeDZybG9DdHk4d2NScF9ySFljSXN5NXFpZVVObWExM0tva3ZkQ0pQcy1pVlp6aU5vem5uWWlsX09UNGhMRUIxenVLMEhRNGZSRXhDQUhjWDRPYzlmUGQweEJjR2NvR2FHSDhyY3U4cFlQN2J1a1Z5MXNzN1FrNXNJbXUtRzNOT21PaWdrRnVyWjd5R01JYS01ZFRqUEJpODY4VzRSQXdKbVJoUkpHNXJ3ZFcxWHpsbG16ZlhtMUlsbDJsLWtCd1RmbWZaQ2tYSF9YV29rRnNCdEVTSFNaaXlmM1NLVy1ORHBwOHZVdkFiWVUzU1FnUTFlRkJQcEpFWGwzY1BjR1hnQTY0SlVRMEI1ckRGMWtlOHVzZWl1UHFSWGVXTlhNOVVDdlNTRTAwZWszR1JMb1B6Ry1rOTFXQ203VjRVaktfUlVPZU9tQ0pUMkJmTE4zMDE5Skk3VkJaeWFoTC0zYlhRU2pJS2FVelJtc09UZ3M3NWE3NW5KQlVoQWNMU0lOdFM5LXMxWUhSTjNTNHE?oc=5" target="_blank" rel="noopener">سكاي نيوز عربية</a></td>
+      </tr>
+      
+      <tr id="i104" data-country="إسرائيل">
+        <td>إسرائيل</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قذيفة مدفعية (مستنتجة)</td>
+        <td class="hide-sm">قصف مدفعي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi5wNBVV95cUxQQlAyT1J1MEJQMS04cWN3LVJLdWd1TzJQY0RFQXc0LU85SXdsWExOeWF0dFJDRDctV1Z3UFlOUWk5TlJyZ2pNbmtCLW51MmhJRjJzd3cwT2RNWGtwbEJfOWE1YWNQNzdORGgzelp1QnV2V2dNVGh1eHFNRHczYXZyY0k0aWFpbWpSNmU0SXgzMmxYOWJfWHFiRHQ5REJpR0dSZmdxWUpuQkFvWXZ0QXhkLWwwbWlmN1h1ZmNwWnowVkQ3VlRQOUtjT1NzMkVsS1JfYkEzZGhQT1FBNXVtWkpGaTVoSWgtSGk4SXhWbWQ1QnRFWU8tODd6VE9jNHFXZURSc0VzSHVZZ3M1b2gxOEpOSEJLemRyNFQyLVpWWTRWUTJ2VXVSYk9lTndpX25qTWZoTk1kMjNQLXlmekVidFQ3WTBJc2pkcWhsSEFHT0hiQmFzNzlDTTdDVDV0Z05xUmJrdGdqWGtEREpjS3ltNDZISE9uS1dPako4OVlwMVVHWTM2SHc3THhuU0QyTTJITVBjMVZBNnBabTVwckhmUG42Xzcxcm8zRTVQMEJsR3BsZjQ5OFFXTGg3UjdTNElSNy1sYndSWUFJWHFrQmtxakRZTkpwbTg5R3JLRWt2Q1ZVMU1Xal92bnNJ0gHiA0FVX3lxTE4wc2w3ZFR4VkdqYVI2YVA2N1dVUFBmUTVUU19UNVBQb2xKLUktb1JiWmhMdmg0VjdEdENjb2hjaTFfajk0dFQ0Yk41RkI3UWlxdllYSHZNUS1PbWMtOVVYMV9oRERScTE0Y0xhMmFrYzhXb0g2WUpuZk5OOE5JYTRRekNMN3N0emhxdHRERnVMbUxxOUl0TFBFSWJyYnI1U28xeUZRalZYZWRSbGhJNFd2VXdWYlYwVE5XWVBnbG1rU05JcVlLRlhWV2lGRDdVMWdZM3l0TkxqVUtqN2xlOFN6WkRjU3ZFRUs0OFM1VXpxSWJneklrTm52bG9MajhiRVFaV0FZTllsdUlJQU02SGVQS0tyZ0lWd0R2NU1WWEtra2E4am9iZGY2cGlNS3ZfbEhWS3d6RFR2OVVlaHc3cGZuQnFueDY3MXNPQVdFczJEZnNNbDZzWExSNWoxcFBpUXVETVhUUmJlM0lKby1yRnpCWkcwU3RKQTR5TlpZUlZ0LVUxQy1sMEVDZWp2Q3RJYjIzNGpFY0V3QW5jVFgwd0lPOWxIVDJubkFYbGU3NjJnTmJvTWM3cVhtajM4Q0lDcVk3QldaXy1sVkRwdVlUdnNoM0dwQTk3ZDJlQjNBS1g1dzZ3?oc=5" target="_blank" rel="noopener">اليوم السابع</a></td>
+      </tr>
+      
+      <tr id="i105" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">تعز</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">مساكن</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi-ARBVV95cUxPQVlVVHMySTZhb3pidmh2endtenlXdU5lbWd3TzN0Sm1ZbFpFMXo2SkNoMUxLUEotdHBwQnNaZzUyRWZRZ2NRQ2NqWkNMYWRkZzQ2Tk9kbjEwc2cxVzczc1pZekptaHpKN1hybEJtWC01Mkp3SDE3RGhtVGEtU0JMR3hqbktvdXZaeGpqbTAwbVI5VmVuRlJodVdGYlZaOUZxWDA3a2NzMHZzTG94clRPbkRBV3hWdVBKWmlKNXNSSTNwS0VQbW5PR25adG8taVRVd3ViUnVjWllubFRKUm5KZlo0X0E5MG9pZ3l2eFZvQ2tyZXVlSlBIdjlTQ0M5S0w3VDlhbmJlc3BTYU0yeHNhUEhrSzAyeGJZZzROM0FodkFMY1Vzakk2MHVyei1iMEoxc1Rhcnc5Mm9YWWJjMlRQZkNzOUFEX1cwQ3hiN202YXZvalJEQ19CQTFRTzJJZTFkajE2M0JreHV2bE9uNHVEUVVjZ2FZM0xYNmN6R3N1RU5PaE5wTkdmLUtOdmJzOVA2Q1J3NlNuVGZrVHVqZ3ppTlREX3kxang3YXBCd0QwWENrOG4taVd5cTBMOC1zUU55T0JMN3Fobl9oRmhrNWRTbDNTRnJzUzRxYlR1UFZWSFg4cHpqRF9KeEs2SGVqQy0tLXNOangxUFRWT3NmNV9pdUtPVTZBRU0xdktRcHlzVG5Mc2Z3R0d3MWRZbmJDTWJpaWZmSTV1WVg0QVVSR2k3UjNwdTduNUFaTHFRaXVrUXo4TG5PdFVjWHVScW5wQllHMUhRanItMUN5NUhGa0FybUk1UXRCUGJacksyWV9pbHB1RGdTczNiRA?oc=5" target="_blank" rel="noopener">بلقيس نت</a></td>
+      </tr>
+      
+      <tr id="i106" data-country="إسرائيل">
+        <td>إسرائيل</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قذيفة مدفعية (مستنتجة)</td>
+        <td class="hide-sm">قصف مدفعي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMivgJBVV95cUxOTXpld2QyRU54Nl85b0Z4emk2elN2VWtBZnd1Y0c3ZlRoNHZudVdpMHFUM1g2M3ZpTWppN3ROdG8yX09YZTZIa1hJTVl2QzA3Q05oV2xNeWhrWFhaMTNwcVo3Wnp3NjdvZzBVTm9DeXl3ejNFMXB6SUVTWWEzaDVDUWdrdFBBZnlucGo3ZFk4N1gzMUJ1T2xybWJycTM4a2lNNmhlSFFZbUNRTm5QdzFvZUtmRU8wSFlQdGJTQ1BTVFlEX0MxTGJjX2ozVlZ5SkIteEN1dEpGSG9lM0NHMjMxRVh3MlhhYzZmT2pVUnpyd2EwWFFDc09ETW9QMXZMMVV2NjZFUjFnT0VvSXRhdFVPaGhhaEYzUU55MkRuUk95ekxlMVdRTktfVmR5YTdaOWFrWURkRnUxVDVTek13Smc?oc=5" target="_blank" rel="noopener">قناة النيل للأخبار</a></td>
+      </tr>
+      
+      <tr id="i107" data-country="السعودية">
+        <td>السعودية</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">ذخيرة جوية (مستنتجة)</td>
+        <td class="hide-sm">غارة جوية</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMi5gRBVV95cUxNa0JLazAxWTNLam9YM3dxRjNXWXoxN1hORXFDanZfVTNXYW1uWWJNRExaRVJZX1R1U3BOMm9HbjhYSVZIUm9zb21nU0FHQWs4MHhkd0JaV05PeTdBMWd5NkJaMHVXUzhYV2hVNzYxR05pb0J3VHFoVVhiOGtMM0hrc2Y1amNGMWQxOUVha3drUnBENUJHUkJwVFhBQkFyVFY0aFRvTXFoSllVbzVnS2sxLVdMRjlJTTFnVVlhdElab3R0RWROQkx3SzBGdnNWQUNnSjZDLW1LX2txYzVDenVLU2ZGa2xGRm8tUU4yX0JwLW1JX1Vyc2J2VjU4MlU4N0x1R0htODZCQkpjZkRiSEY0RmRvZFZjeXFyclNtWXduaTBPYm5IT3B3RW9sem95SFNPZGFtNmVRLWRKVVRmUnd5TWNpaHBLZkduam50MUFnVTAzMDRBdDRuZmVQSnVkWC1pVmdpakg1SkZ3QjlUSUY0YzlzUnFkSW4tdnJWdWFGYWhSdmZPeGpaRzdiUmtIejlNS2NiNDRNbmxDV2l3TWNMZDBRaFJkRFh6bkZFck9wWDgtS0R0MEt2U3JxY1VkNERRai0tZU5QVlplQVl1aWRBZEZQOEFsaWVsaXh6VVNkSWpmN1JqV1ptQ3NVT0RocWR5em9GYjhjU3JZLVRjTEZaOWlaalFIQWthOGhBZHdnWmY1YnRzbU9fdHhEeWVrM2h2NzdtOGVwakRlNkxqNm10ekFKUDZveVBYenlZeGZuNnhKZkxVTGpONFF2T0R5bTMteXR5SjRMYXZfd01NdlFOSjFmUFFNdw?oc=5" target="_blank" rel="noopener">اسلام تايمز</a></td>
+      </tr>
+      
+      <tr id="i108" data-country="إسرائيل">
+        <td>إسرائيل</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">طائرة مسيّرة</td>
+        <td class="hide-sm">قصف مدفعي</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://news.google.com/rss/articles/CBMiVEFVX3lxTFBzTXdKUXV0QmcxTldEYXprQnEzSHlpbDFLSW80VWM2US05cnBsd2xqN0dGYi1lUmx1UFc2djg0WkJjTHd3dE4zcG5FS3BEZk1qbE50eg?oc=5" target="_blank" rel="noopener">وكالة وطن للأنباء</a></td>
+      </tr>
+      
+      <tr id="i109" data-country="روسيا">
+        <td>روسيا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">روسيا</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://www.ukrinform.net/rubric-ato/4196150-russias-ryazan-attacked-by-drones-railway-traction-substation-reportedly-hit.html" target="_blank" rel="noopener">أوكرينفورم</a></td>
+      </tr>
+      
+      <tr id="i110" data-country="روسيا">
+        <td>روسيا</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">دونيتسك</td>
+        <td class="hide-sm">روسيا</td>
+        <td class="hide-sm">قنبلة (غير محدد النوع)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">تعليم</td>
+        <td><a href="https://www.ukrinform.net/rubric-ato/4196389-russian-forces-drop-fab250-aerial-bomb-on-school-in-sloviansk.html" target="_blank" rel="noopener">أوكرينفورم</a></td>
+      </tr>
+      
+      <tr id="i111" data-country="السودان">
+        <td>السودان</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">الفاشر</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">طائرة مسيّرة</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">مخيمات ونازحين</td>
+        <td><a href="https://www.middleeastmonitor.com/20261217-sudan-displacement-rises-in-gedaref-border-areas-after-drone-attacks-launched-from-ethiopia/" target="_blank" rel="noopener">ميدل إيست مونيتور</a></td>
+      </tr>
+      
+      <tr id="i112" data-country="الكويت">
+        <td>الكويت</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">مدينة الكويت</td>
+        <td class="hide-sm">إيران</td>
+        <td class="hide-sm">طائرة مسيّرة</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">بنية تحتية</td>
+        <td><a href="https://www.middleeastmonitor.com/20261217-us-issues-security-warnings-for-citizens-in-3-gulf-countries-amid-fears-of-escalation/" target="_blank" rel="noopener">ميدل إيست مونيتور</a></td>
+      </tr>
+      
+      <tr id="i113" data-country="إسرائيل">
+        <td>إسرائيل</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غزة</td>
+        <td class="hide-sm">إسرائيل (الطيران/الجيش الإسرائيلي)</td>
+        <td class="hide-sm">قنبلة (غير محدد النوع)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://www.middleeasteye.net/live-blog/live-blog-update/exclusive-israeli-soldiers-using-xbox-and-logitech-gamepads-control" target="_blank" rel="noopener">ميدل إيست آي</a></td>
+      </tr>
+      
+      <tr id="i114" data-country="اليمن">
+        <td>اليمن</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">تعز</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://www.aljazeera.com/news/2026/12/17/yemeni-forces-houthis-clash-in-taiz-missiles-downed-over-saudi-arabia?traffic_source=rss" target="_blank" rel="noopener">الجزيرة English</a></td>
+      </tr>
+      
+      <tr id="i115" data-country="السودان">
+        <td>السودان</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">طائرة مسيّرة</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://aawsat.com/node/5353636" target="_blank" rel="noopener">الشرق الأوسط</a></td>
+      </tr>
+      
+      <tr id="i116" data-country="تونس">
+        <td>تونس</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">طائرة مسيّرة</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://www.aa.com.tr/ar/%D8%AA%D9%88%D9%86%D8%B3/%D8%AA%D9%88%D9%86%D8%B3-%D9%85%D8%B3%D9%8A%D8%B1%D8%A9-%D8%AD%D8%A7%D8%B4%D8%AF%D8%A9-%D9%84%D9%84%D9%85%D8%B7%D8%A7%D9%84%D8%A8%D8%A9-%D8%A8%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D8%B1-%D9%88%D8%AA%D8%AD%D8%B3%D9%8A%D9%86-%D8%A7%D9%84%D8%A3%D9%88%D8%B6%D8%A7%D8%B9-%D8%A7%D9%84%D9%85%D8%B9%D9%8A%D8%B4%D9%8A%D8%A9/4162849" target="_blank" rel="noopener">الأناضول عربي</a></td>
+      </tr>
+      
+      <tr id="i117" data-country="لبنان">
+        <td>لبنان</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">صور</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://www.skynewsarabia.com/world/1911829-%D8%AC%D9%88%D9%84%D8%A9-%D9%84%D9%83%D9%8A%D9%85-%D8%AF%D8%A7%D8%AE%D9%84-%D9%85%D8%B5%D9%86%D8%B9-%D8%B0%D8%AE%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B5%D9%88%D8%B1-%D8%AA%D9%83%D8%B4%D9%81-%D8%AA%D9%81%D8%A7%D8%B5%D9%8A%D9%84-%D9%84%D8%A7%D9%81%D8%AA%D8%A9" target="_blank" rel="noopener">سكاي نيوز عربية</a></td>
+      </tr>
+      
+      <tr id="i118" data-country="تونس">
+        <td>تونس</td>
+        <td>2026-12-17</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">طائرة مسيّرة</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">مساكن</td>
+        <td><a href="https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261217-%D8%A7%D9%84%D8%A2%D9%84%D8%A7%D9%81-%D9%81%D9%8A-%D8%AA%D9%88%D9%86%D8%B3%E2%80%AD-%E2%80%AC%D9%8A%D8%AD%D8%AA%D8%AC%D9%88%D9%86-%D8%B6%D8%AF-%D8%B3%D8%B9%D9%8A%D8%AF-%D9%88%D8%B3%D8%B7-%D8%AA%D9%86%D8%A7%D9%85%D9%8A-%D8%B2%D8%AE%D9%85-%D8%A7%D9%84%D8%B4%D8%A7%D8%B1%D8%B9-%E2%80%AD" target="_blank" rel="noopener">فرانس 24 عربي</a></td>
+      </tr>
+      
+      <tr id="i119" data-country="إسرائيل">
+        <td>إسرائيل</td>
+        <td>2026-12-16</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">إسرائيل (الطيران/الجيش الإسرائيلي)</td>
+        <td class="hide-sm">قذيفة مدفعية</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>4</td>
+        <td>12</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://www.skynewsarabia.com/middle-east/1911795-%D8%A7%D9%84%D8%AC%D9%8A%D8%B4-%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A-%D9%8A%D9%83%D8%B4%D9%81-%D9%85%D9%84%D8%A7%D8%A8%D8%B3%D8%A7%D8%AA-%D8%A7%D9%84%D9%82%D8%B0%D9%8A%D9%81%D8%A9-%D8%A7%D9%84%D8%AE%D8%A7%D8%B7%D8%A6%D8%A9-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7" target="_blank" rel="noopener">سكاي نيوز عربية</a></td>
+      </tr>
+      
+      <tr id="i120" data-country="إسرائيل">
+        <td>إسرائيل</td>
+        <td>2026-12-16</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">إسرائيل (الطيران/الجيش الإسرائيلي)</td>
+        <td class="hide-sm">قذيفة مدفعية</td>
+        <td class="hide-sm">قصف مدفعي</td>
+        <td>3</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://www.middleeastmonitor.com/20261216-syria-condemns-israeli-shelling-of-un-facility-that-killed-3-peacekeepers/" target="_blank" rel="noopener">ميدل إيست مونيتور</a></td>
+      </tr>
+      
+      <tr id="i121" data-country="السعودية">
+        <td>السعودية</td>
+        <td>2026-12-16</td>
+        <td class="hide-sm">الرياض</td>
+        <td class="hide-sm">إسرائيل (الطيران/الجيش الإسرائيلي)</td>
+        <td class="hide-sm">صاروخ (غير محدد النوع)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">بنية تحتية</td>
+        <td><a href="https://www.middleeastmonitor.com/20261216-houthis-claim-attacks-on-power-plant-oil-refinery-and-other-facilities-in-saudi-arabia/" target="_blank" rel="noopener">ميدل إيست مونيتور</a></td>
+      </tr>
+      
+      <tr id="i122" data-country="إسرائيل">
+        <td>إسرائيل</td>
+        <td>2026-12-16</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">إسرائيل (الطيران/الجيش الإسرائيلي)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">سبل عيش</td>
+        <td><a href="https://aawsat.com/node/5353456" target="_blank" rel="noopener">الشرق الأوسط</a></td>
+      </tr>
+      
+      <tr id="i123" data-country="السودان">
+        <td>السودان</td>
+        <td>2026-12-16</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">الجيش السوداني</td>
+        <td class="hide-sm">طائرة مسيّرة</td>
+        <td class="hide-sm">غير محدد</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">غير محدد</td>
+        <td><a href="https://aawsat.com/node/5353473" target="_blank" rel="noopener">الشرق الأوسط</a></td>
+      </tr>
+      
+      <tr id="i124" data-country="فلسطين">
+        <td>فلسطين</td>
+        <td>2026-12-16</td>
+        <td class="hide-sm">غزة</td>
+        <td class="hide-sm">إسرائيل (الطيران/الجيش الإسرائيلي)</td>
+        <td class="hide-sm">غير محدد</td>
+        <td class="hide-sm">قصف (غير محدد النوع)</td>
+        <td>-</td>
+        <td>-</td>
+        <td class="hide-sm">مساكن</td>
+        <td><a href="https://www.skynewsarabia.com/middle-east/1911779-%D9%85%D9%82%D8%AA%D9%84-%D9%86%D8%AC%D9%84-%D9%82%D9%8A%D8%A7%D8%AF%D9%8A-%D8%AD%D9%85%D8%A7%D8%B3-%D8%A8%D9%82%D8%B5%D9%81-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A-%D9%88%D8%B3%D8%B7-%D8%BA%D8%B2%D8%A9" target="_blank" rel="noopener">سكاي نيوز عربية</a></td>
+      </tr>
+      
+    </tbody>
+  </table>
+
+  
+
+  
+
+  
+
+  <footer>
+    <div>كل واقعة ليها لينك مصدر ظاهر. مفيش أرقام مقدّرة: الخانة الفاضية معناها إن المصدر مذكرش الرقم.</div>
+    <div>مصادر مفتوحة مجانية: GDELT، ReliefWeb، RSS وكالات، قنوات تليجرام عامة. تحديث آلي يوميًا.</div>
+    <div>آخر تحديث: 2026-12-17 18:55</div>
+  </footer>
+</div>
+<script>
+  const sel = document.getElementById('country');
+  const q = document.getElementById('q');
+  const rows = Array.from(document.querySelectorAll('#tbl tbody tr'));
+  const shown = document.getElementById('shown');
+  const cCount = document.getElementById('c-count');
+  function apply() {
+    const c = sel.value, term = q.value.trim().toLowerCase();
+    let n = 0;
+    rows.forEach(tr => {
+      const okC = !c || tr.dataset.country === c;
+      const okQ = !term || tr.textContent.toLowerCase().includes(term);
+      const ok = okC && okQ;
+      tr.style.display = ok ? '' : 'none';
+      if (ok) n++;
+    });
+    shown.textContent = 'المعروض: ' + n;
+    cCount.textContent = n;
+  }
+  sel.addEventListener('change', apply);
+  q.addEventListener('input', apply);
+
+  const ct = document.getElementById('ct');
+  if (ct) {
+    ct.querySelectorAll('th[data-k]').forEach((th) => {
+      let asc = false;
+      th.addEventListener('click', () => {
+        asc = !asc;
+        const k = parseInt(th.dataset.k, 10);
+        const rows = Array.from(ct.tBodies[0].rows);
+        rows.sort((a, b) => {
+          const va = a.cells[k].textContent.trim(), vb = b.cells[k].textContent.trim();
+          const na = parseFloat(va), nb = parseFloat(vb);
+          const cmp = (!isNaN(na) && !isNaN(nb)) ? na - nb : va.localeCompare(vb, 'ar');
+          return asc ? cmp : -cmp;
+        });
+        rows.forEach(r => ct.tBodies[0].appendChild(r));
+      });
+    });
+  }
+</script>
+</body>
+</html>

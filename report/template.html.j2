@@ -43,7 +43,7 @@
 <body>
 <header>
   <h1>{{ title }}</h1>
-  <p>{{ subtitle }} — تقرير يوم {{ date }} · آخر تحديث: {{ generated_at }}</p>
+  <p>{{ subtitle }} — {{ period_label or ('تقرير يوم ' ~ date) }} · آخر تحديث: {{ generated_at }}</p>
 </header>
 <div class="wrap">
 
@@ -80,7 +80,7 @@
   </table>
   {% endif %}
 
-  <h2 class="sec">وقائع {{ date }} ({{ day_incidents }})</h2>
+  <h2 class="sec">{{ period_label or ('وقائع ' ~ date) }} ({{ day_incidents }})</h2>
   <div class="bar">
     <select id="country"><option value="">كل الدول</option>
       {% for c in countries %}<option value="{{ c.country }}">{{ c.country }} ({{ c.incidents }})</option>{% endfor %}
@@ -130,6 +130,15 @@
         {% endfor %}
       </tbody>
     </table>
+  </details>
+  {% endif %}
+
+  {% if month_pages %}
+  <details open>
+    <summary>أرشيف الشهور</summary>
+    <div class="days">
+      {% for m in month_pages %}<a href="{{ m.href }}">{{ m.label }} ({{ m.incidents }})</a>{% endfor %}
+    </div>
   </details>
   {% endif %}
 

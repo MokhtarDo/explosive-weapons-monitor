@@ -108,6 +108,20 @@ def year_rows(conn: sqlite3.Connection, year: str) -> list[dict]:
     return _rows(conn, "substr(date,1,4) = ?", (year,))
 
 
+def month_rows(conn: sqlite3.Connection, month: str) -> list[dict]:
+    """وقائع شهر واحد بصيغة YYYY-MM."""
+    return _rows(conn, "substr(date,1,7) = ?", (month,))
+
+
+def available_months(conn: sqlite3.Connection) -> list[dict]:
+    cur = conn.execute(
+        """SELECT substr(date,1,7) AS month, COUNT(*) AS incidents,
+                  COALESCE(SUM(killed),0) AS killed, COALESCE(SUM(injured),0) AS injured
+           FROM incidents GROUP BY month ORDER BY month DESC"""
+    )
+    return [dict(r) for r in cur.fetchall()]
+
+
 def totals(conn: sqlite3.Connection, year: str) -> dict:
     row = conn.execute(
         """SELECT COUNT(*) AS incidents,

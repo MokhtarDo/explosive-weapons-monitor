@@ -161,3 +161,19 @@ class TestBotCommands(unittest.TestCase):
         self.assertEqual(len(ARAB_STATES), 22)
         self.assertIn("PS", ARAB_STATES)
         self.assertNotIn("IL", ARAB_STATES)
+
+
+class TestMonthCommand(unittest.TestCase):
+    def test_parse_month(self):
+        from bot.commands import parse_command_full
+
+        self.assertEqual(parse_command_full("/month 2027-01"), ("month", "2027-01"))
+        self.assertEqual(parse_command_full("/month@Tertrist_bot 2026-12"), ("month", "2026-12"))
+        self.assertEqual(parse_command_full("/monthly"), ("monthly", ""))
+        self.assertEqual(parse_command_full("/month")[0], "month")
+
+    def test_month_label(self):
+        from bot.commands import month_label
+
+        self.assertEqual(month_label("2027-01"), "يناير 2027")
+        self.assertEqual(month_label("2026-12"), "ديسمبر 2026")

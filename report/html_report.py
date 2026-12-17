@@ -20,7 +20,8 @@ def _load_template() -> Template:
 
 def build(date: str, day_rows: list[dict], year_rows: list[dict], totals: dict,
           by_country: list[dict], days: list[dict], cfg: dict, out_path: str,
-          files: dict | None = None, by_month: list[dict] | None = None) -> str:
+          files: dict | None = None, by_month: list[dict] | None = None,
+          period_label: str = "", month_pages: list[dict] | None = None) -> str:
     site = cfg.get("site", {})
     max_rows = site.get("max_rows_today", 300)
     max_year = site.get("max_rows_xlsx", 20000)
@@ -28,6 +29,7 @@ def build(date: str, day_rows: list[dict], year_rows: list[dict], totals: dict,
         title=site.get("title_ar", "مرصد الأسلحة المتفجرة"),
         subtitle=site.get("subtitle_ar", ""),
         date=date,
+        period_label=period_label,
         year=date[:4],
         rows=day_rows[:max_rows],
         year_rows=year_rows[:max_year],
@@ -44,6 +46,7 @@ def build(date: str, day_rows: list[dict], year_rows: list[dict], totals: dict,
             for m in (by_month or [])
         ],
         days=days,
+        month_pages=month_pages or [],
         files=files or {},
         generated_at=datetime.now().strftime("%Y-%m-%d %H:%M"),
     )
