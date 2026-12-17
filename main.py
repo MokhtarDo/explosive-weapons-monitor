@@ -347,15 +347,15 @@ def main() -> int:
 
     if not args.no_notify:
         tg_cfg = cfg.get("telegram", {})
-        page_url = f"{base}/days/{report_date}.html" if base else ""
+        page_url = f"{base}/" if base else ""
         messages = telegram_notify.build_messages(
             report_date, day_rows, totals, links, by_country_year,
             mode=tg_cfg.get("mode", "compact"), page_url=page_url,
             max_messages=int(tg_cfg.get("max_messages", 0) or 0),
         )
         run_summary["telegram_messages"] = len(messages)
-        run_summary["telegram_sent"] = telegram_notify.send(messages)
-        if tg_cfg.get("send_documents", True) and run_summary["telegram_sent"]:
+        # الملفات الأول عشان تبقى فوق الرسائل (مع أول رسالة)
+        if tg_cfg.get("send_documents", True):
             sent_docs = 0
             if os.path.exists(docx_path):
                 sent_docs += 1 if telegram_notify.send_document(
@@ -364,6 +364,7 @@ def main() -> int:
                 sent_docs += 1 if telegram_notify.send_document(
                     xlsx_path, f"بيانات {report_date} — Excel") else 0
             run_summary["telegram_documents"] = sent_docs
+        run_summary["telegram_sent"] = telegram_notify.send(messages)
 
     print(json.dumps(run_summary, ensure_ascii=False, indent=1))
     conn.close()

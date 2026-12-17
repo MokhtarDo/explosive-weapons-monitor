@@ -56,7 +56,8 @@ def _incident_line(index: int, row: dict, report_date: str = "") -> str:
 def _line_compact(index: int, row: dict, page_url: str = "") -> str:
     """سطر مختصر: الدولة | المكان | القتلى | نوع الذخيرة | لينك."""
     country = _esc(row.get("country") or "غير محدد")
-    place = _esc(row.get("location") or "غير محدد")
+    raw_place = (row.get("location") or "غير محدد").split()
+    place = _esc(" ".join(raw_place[:4]) if raw_place else "غير محدد")
     killed = f"{row['killed']} قتيل" if row.get("killed") is not None else "قتلى غير مسجلين"
     munition = row.get("munition") or "غير محدد"
     munition = _esc(munition) if munition != "غير محدد" else "ذخيرة غير محددة"
@@ -93,8 +94,9 @@ def build_messages(date: str, day_rows: list[dict], totals: dict, links: dict,
         head.append(" | ".join(files))
     if by_country:
         head.append("")
-        head.append(f"<b>العداد التراكمي لكل دولة من 1 يناير {_esc(date[:4])} لحد النهاردة:</b>")
-        parts = [f"{_esc(c.get('country') or 'غير محدد')} {c.get('incidents', 0)}" for c in by_country if c.get("incidents")]
+        head.append(f"<b>العداد التراكمي — أعلى ١٠ دول من 1 يناير {_esc(date[:4])} لحد النهاردة:</b>")
+        top = [c for c in by_country if c.get("incidents")][:10]
+        parts = [f"{_esc(c.get('country') or 'غير محدد')} {c.get('incidents', 0)}" for c in top]
         line = " | ".join(parts)
         while len(line) > 700:
             cut = line.rfind(" | ", 0, 700)
