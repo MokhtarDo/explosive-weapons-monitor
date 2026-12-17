@@ -72,10 +72,8 @@ def _line_compact(index: int, row: dict, page_url: str = "") -> str:
     return f"<b>{index})</b> {country} | {place} | {killed} | {munition} | {link}"
 
 
-def build_messages(date: str, day_rows: list[dict], totals: dict, links: dict,
-                   by_country: list[dict] | None = None, mode: str = "compact",
-                   page_url: str = "", max_messages: int = 0) -> list[str]:
-    """رسالة أولى بعدد اليوم وروابط الملفات، وبعدها كل الوقائع موزّعة على رسائل متتالية."""
+def _header(date: str, totals: dict, links: dict, by_country: list[dict] | None) -> str:
+    """رأس الرسالة الأولى: التاريخ + عدد اليوم + العدادات التراكمية + أعلى ١٠ دول."""
     head = [
         f"<b>رصد الأسلحة المتفجرة — {_esc(date)}</b>",
         f"النهارده <b>{totals.get('day_incidents', 0)}</b> واقعة موثّقة.",
@@ -96,101 +94,58 @@ def build_messages(date: str, day_rows: list[dict], totals: dict, links: dict,
         head.append("")
         head.append(f"<b>العداد التراكمي — أعلى ١٠ دول من 1 يناير {_esc(date[:4])} لحد النهاردة:</b>")
         top = [c for c in by_country if c.get("incidents")][:10]
-        parts = [f"{_esc(c.get('country') or 'غير محدد')} {c.get('incidents', 0)}" for c in top]
-        line = " | ".join(parts)
-        while len(line) > 700:
-            cut = line.rfind(" | ", 0, 700)
-            if cut <= 0:
-                break
-            head.append(line[:cut])
-            line = line[cut + 3:]
-        if line:
-            head.append(line)
+        head.append(" | ".join(f"{_esc(c.get('country') or 'غير محدد')} {c.get('incidents', 0)}" for c in top))
     head.append("")
     head.append("<b>كل الوقائع بسطر لكل واحدة:</b>")
+    return "\n".join(head)
+
+
+def build_messages(date: str, day_rows: list[dict], totals: dict, links: dict,
+                   by_country: list[dict] | None = None, mode: str = "compact",
+                   page_url: str = "", max_messages: int = 0) -> list[str]:
+    """رسائل اليوم: رأس في الأولى + كل الوقائع موزّعة على رسائل متتالية (كل واحدة < 4000 حرف).
+    لو عدد الرسائل تعدّى max_messages، الباقي بيتجمّع في ملف الورد المرفق
+    وآخر رسالة بتقول عدد الباقي والإجمالي."""
+    header = _header(date, totals, links, by_country)
+    if not day_rows:
+        return [header + "\nمفيش وقائع مطابقة للمعايير النهاردة."]
+
+    lines = [
+        _line_compact(i, row, page_url) if mode == "compact" else _incident_line(i, row, date)
+        for i, row in enumerate(day_rows, start=1)
+    ]
+
+    chunks: list[list[str]] = []
+    current: list[str] = []
+    current_len = len(header)
+    for line in lines:
+        if current and current_len + len(line) + 1 > MAX_LEN:
+            chunks.append(current)
+            current, current_len = [], 0
+        current.append(line)
+        current_len += len(line) + 1
+    if current:
+        chunks.append(current)
+
+    dropped = 0
+    if max_messages and len(chunks) > max_messages:
+        dropped = sum(len(c) for c in chunks[max_messages:])
+        chunks = chunks[:max_messages]
 
     messages: list[str] = []
-    current = "\n".join(head)
-    truncated = False
-    for i, row in enumerate(day_rows, start=1):
-        line = _line_compact(i, row, page_url) if mode == "compact" else _incident_line(i, row, date)
-        block = "\n" + line
-        if len(current) + len(block) > MAX_LEN:
-            messages.append(current)
-            if max_messages and len(messages) >= max_messages:
-                truncated = True
-                break
-            current = f"<b>تكملة وقائع {_esc(date)} ({i}–)</b>"
-        current += block
-    if truncated:
-        messages[-1] += "\n… باقي الوقائع في ملف الورد المرفق."
-    if not day_rows:
-        messages.append(current + "\nمفيش وقائع مطابقة للمعايير النهاردة.")
-    elif not truncated:
-        messages.append(current)
-    return messages
-
-
-def _chat_id_from_updates(token: str) -> str:
-    """لو TELEGRAM_CHAT_ID مش موجود: بنجيب آخر شات بعت /start للبوت من getUpdates."""
-    try:
-        resp = requests.get(f"https://api.telegram.org/bot{token}/getUpdates", timeout=25)
-        data = resp.json()
-    except (requests.RequestException, ValueError) as exc:
-        log.warning("تعذّر جلب chat id من getUpdates: %s", exc)
-        return ""
-    found = []
-    for upd in data.get("result", []) or []:
-        msg = upd.get("message") or upd.get("edited_message") or upd.get("channel_post") or {}
-        chat = msg.get("chat") or {}
-        if chat.get("id") is not None:
-            found.append((int(upd.get("update_id", 0)), str(chat["id"])))
-    if not found:
-        return ""
-    return max(found)[1]
-
-
-def resolve_chat_id(token: str) -> str:
-    """ترتيب الاختيار: السر TELEGRAM_CHAT_ID، وبعده آخر شات في getUpdates."""
-    global _CHAT_ID_CACHE
-    explicit = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if explicit:
-        return explicit
-    if _CHAT_ID_CACHE is None:
-        _CHAT_ID_CACHE = _chat_id_from_updates(token)
-        if _CHAT_ID_CACHE:
-            log.info("chat id اتحدد أوتوماتيك من getUpdates (آخر شات بعت /start)")
+    shown = 0
+    for idx, chunk in enumerate(chunks):
+        body = "\n".join(chunk)
+        if idx == 0:
+            messages.append(header + "\n" + body)
         else:
-            log.warning("مفيش chat id: مفيش سر TELEGRAM_CHAT_ID ومفيش رسائل في getUpdates "
-                        "(لازم حد يفتح البوت ويبعت /start مرة واحدة)")
-    return _CHAT_ID_CACHE
+            messages.append(f"<b>تكملة وقائع {_esc(date)} ({shown + 1}–)</b>\n" + body)
+        shown += len(chunk)
 
-
-def send_text(message: str) -> bool:
-    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    if not token:
-        return False
-    chat_id = resolve_chat_id(token)
-    if not chat_id:
-        return False
-    try:
-        resp = requests.post(
-            f"https://api.telegram.org/bot{token}/sendMessage",
-            json={
-                "chat_id": chat_id,
-                "text": message,
-                "parse_mode": "HTML",
-                "disable_web_page_preview": True,
-            },
-            timeout=30,
-        )
-        if resp.status_code != 200:
-            log.error("تليجرام رفض الإشعار: %s %s", resp.status_code, resp.text[:300])
-            return False
-        return True
-    except requests.RequestException as exc:
-        log.error("فشل إرسال تليجرام: %s", exc)
-        return False
+    if dropped:
+        messages[-1] += (f"\n… باقي الوقائع ({dropped} واقعة) في ملف الورد المرفق — "
+                         f"الإجمالي {len(day_rows)} واقعة.")
+    return messages
 
 
 def send_document(path: str, caption: str = "") -> bool:
