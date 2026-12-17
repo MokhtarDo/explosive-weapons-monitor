@@ -1,0 +1,60 @@
+# ============================================================
+# فحص سريع لإعداد تليجرام (تشغيل يدوي فقط، ثوانٍ ومش بيسحب أخبار):
+# بيتأكد إن التوكن صالح، ويجيب chat id، ويبعت رسالة تجريبية، ويطبع النتيجة
+# من غير ما يطبع التوكن أو أي سر.
+# ============================================================
+name: test-telegram
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: فحص التوكن وإرسال رسالة تجريبية
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          print("طول التوكن:", len(token), "| فيه مسافات:", " " in token)
+          if not token:
+              raise SystemExit("TELEGRAM_BOT_TOKEN مش موجود")
+          def call(method, payload=None):
+              url = f"https://api.telegram.org/bot{token}/{method}"
+              data = json.dumps(payload).encode() if payload else None
+              req = urllib.request.Request(url, data=data, headers={"Content-Type": "application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=25) as r:
+                      return json.loads(r.read())
+              except urllib.error.HTTPError as exc:
+                  return {"ok": False, "http": exc.code, "description": exc.reason}
+          me = call("getMe")
+          print("getMe:", me.get("ok"), "| البوت:", (me.get("result") or {}).get("username"), "|", me.get("description", ""))
+          if not me.get("ok"):
+              raise SystemExit("التوكن غير صالح — انسخه كامل من BotFather")
+          ups = call("getUpdates")
+          updates = (ups.get("result") or [])
+          print("getUpdates:", ups.get("ok"), "| عدد التحديثات:", len(updates))
+          chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+          if not chat_id:
+              ids = [(u.get("update_id", 0), (u.get("message") or {}).get("chat", {}).get("id")) for u in updates]
+              ids = [x for x in ids if x[1] is not None]
+              chat_id = str(max(ids)[1]) if ids else ""
+              print("chat id من getUpdates:", chat_id or "مفيش — لازم /start للبوت")
+          sent = call("sendMessage", {"chat_id": chat_id, "text": "اختبار مرصد الأسلحة المتفجرة: الإعداد سليم ✅"})
+          print("sendMessage:", sent.get("ok"), "| message_id:", (sent.get("result") or {}).get("message_id"), "|", sent.get("description", ""))
+          if not sent.get("ok"):
+              raise SystemExit("الإرسال فشل")
+          PY
