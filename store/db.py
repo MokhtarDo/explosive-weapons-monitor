@@ -52,7 +52,7 @@ COLUMNS = [
     "url_hash", "date", "published_at", "country", "country_code", "location", "party",
     "munition", "munition_inferred", "delivery", "killed", "injured", "casualties_note",
     "impact", "link_status", "title", "description", "source_name", "source_type", "lang", "url",
-    "first_seen", "last_seen",
+    "first_seen", "last_seen", "verify_status", "verify_note",
 ]
 
 

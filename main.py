@@ -25,6 +25,8 @@ from extract.filters import Filters
 from extract.links import resolve_many
 from extract.normalize import normalize
 from extract.verify import check_links
+from extract.impact_quote import impact_quote
+from extract.verify_incident import verify_many
 from report import docx_cards, docx_report, html_report, telegram_notify, xlsx_report
 from store import db as store
 
@@ -135,7 +137,7 @@ def build_records(articles: list[dict], filters: Filters, extractor: Extractor,
                 "killed": killed,
                 "injured": injured,
                 "casualties_note": note,
-                "impact": extractor.impact(text),
+                "impact": impact_quote(f"{art['title']} {art.get('summary', '')}") or "المصدر مذكرش",
                 "title": art["title"],
                 "description": description(art["title"], art.get("summary", "")),
                 "source_name": art.get("source_name", ""),
@@ -255,6 +257,23 @@ def main() -> int:
         link_check = check_links(fresh) if fresh else {"checked": 0, "ok": 0, "failed": 0,
                                                        "blocked": 0, "dead": 0, "unreachable": 0}
         link_check["google_intermediates"] = len([r for r in fresh if "news.google.com" in r["url"]])
+        # مراجعة كل واقعة جديدة على نص مصدرها قبل الحفظ
+        if fresh:
+            gaz_map = {c["code"]: c for c in gazetteer.get("countries", [])}
+            vres = verify_many(fresh, gaz_map)
+            kept = []
+            vcount = {"verified": 0, "corrected": 0, "needs_review": 0, "removed": 0}
+            for rec, res in zip(fresh, vres):
+                rec["verify_status"] = res["status"]
+                rec["verify_note"] = "; ".join(res["issues"])[:400]
+                for key, val in res["corrections"].items():
+                    rec[key] = val
+                vcount[res["status"]] = vcount.get(res["status"], 0) + 1
+                if res["status"] != "removed":
+                    kept.append(rec)
+            fresh = kept
+            stats["verify"] = vcount
+            log.info("مراجعة المصادر: %s", vcount)
         for rec in fresh:
             store.insert_incident(conn, rec)
         log.info("وقائع جديدة: %s (مكرر متشال: %s)", len(fresh), dup_count)
@@ -280,6 +299,9 @@ def main() -> int:
     arab_year_rows = [r for r in year_all_rows if r.get("country_code") in ARAB_STATES]
     arab_year_by_country = [c for c in by_country_year if c.get("country_code") in ARAB_STATES]
     arab_day_rows = [r for r in day_rows if r.get("country_code") in ARAB_STATES]
+    restored_rows = store.restored_rows(conn, report_date)
+    verify_counts = store.verify_counts(conn, report_date[:4])
+    pending_rows = store.pending_rows(conn)
 
     def _totals_for(rows: list[dict], day_subset: list[dict] | None = None) -> dict:
         d = day_rows if day_subset is None else day_subset
@@ -299,11 +321,15 @@ def main() -> int:
     docx_report.build(
         report_date, year_all_rows, _totals_for(year_all_rows), by_country_year, [], cfg,
         cards_world_path, scope_ar="لكل دول العالم",
+        restored=restored_rows, verify_counts=verify_counts, pending=pending_rows,
         title_ar=f"رصد الأسلحة المتفجرة — تقرير تراكمي لكل دول العالم (1 يناير {report_date[:4]} — {report_date})",
     )
     docx_report.build(
         report_date, arab_year_rows, _totals_for(arab_year_rows, arab_day_rows), arab_year_by_country, [], cfg,
         cards_arab_path, scope_ar="للدول العربية",
+        restored=[r for r in restored_rows if r.get("country_code") in ARAB_STATES],
+        verify_counts=verify_counts,
+        pending=[r for r in pending_rows if r.get("country_code") in ARAB_STATES],
         title_ar=f"رصد الأسلحة المتفجرة — تقرير تراكمي للدول العربية الـ٢٢ (1 يناير {report_date[:4]} — {report_date})",
     )
 

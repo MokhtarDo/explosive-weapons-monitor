@@ -27,6 +27,11 @@ IMPACT_WORDS = [
 
 _SPLIT = re.compile(r"(?<=[.!؟\n])\s+|؛|،\s(?=[A-Za-z])")
 
+NAV_MARKERS = ["تخطي إلى المحتوى", "أقسام رئيسية", "شاهد استمع", "تسجيل الدخول", "سياسة الخصوصية",
+               "إعدادات المستخدم", "الرئيسية البرامج", "تخطى إلى المحتوى", "القائمة القائمة",
+               "cookie", "الاشتراك في النشرة", "جميع الحقوق محفوظة", "اتصل بنا", "من نحن",
+               "رئيسية شاهد", "أخبار اقتصاد صحة وعلوم", "الأكثر قراءة", "شارك المقال"]
+
 
 def impact_quote(text: str, max_len: int = 150) -> str:
     """أقرب جملة من نص المصدر فيها ذكر للأثر — بالنص الحرفي."""
@@ -38,6 +43,8 @@ def impact_quote(text: str, max_len: int = 150) -> str:
         if len(chunk) < 12:
             continue
         low = chunk.lower()
+        if any(m.lower() in low for m in NAV_MARKERS):
+            continue
         if any(w in low for w in IMPACT_WORDS):
             if len(chunk) <= max_len:
                 return chunk

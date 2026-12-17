@@ -126,7 +126,9 @@ def _add_table(doc, rows: list[dict], font: str, b_size: int) -> None:
 
 def build(date: str, rows: list[dict], totals: dict, by_country: list[dict],
           sources: list[dict], cfg: dict, out_path: str, title_ar: str = "",
-          subtitle_ar: str = "", scope_ar: str = "") -> str:
+          subtitle_ar: str = "", scope_ar: str = "",
+          restored: list[dict] | None = None, verify_counts: dict | None = None,
+          pending: list[dict] | None = None) -> str:
     rep = cfg.get("report", {})
     font = rep.get("font_name", "Arial")
     h_size = rep.get("heading_size", 16)
@@ -174,6 +176,20 @@ def build(date: str, rows: list[dict], totals: dict, by_country: list[dict],
         size=b_size - 4, font=font, color=RGBColor(0x44, 0x44, 0x44),
     )
 
+    if verify_counts:
+        add_paragraph(
+            doc,
+            f"مراجعة المصادر: {verify_counts.get('verified', 0)} واقعة مطابقة لمصدرها، "
+            f"{verify_counts.get('corrected', 0)} اتصحّحت من المصدر، "
+            f"{verify_counts.get('needs_review', 0)} محتاجة مراجعة (مش محسوبة في العدادات)، "
+            f"{verify_counts.get('removed', 0)} اتشالت لسبب موثق.",
+            size=b_size - 2, font=font,
+        )
+    if restored:
+        add_paragraph(doc, f"اللي رجع النهاردة: {len(restored)} واقعة قديمة دخلت أو اترجعت بتاريخها الأصلي",
+                      size=h_size, bold=True, font=font)
+        _add_table(doc, restored, font, b_size)
+
     # ---------- الجدول (شهري لو كتير) ----------
     rows = sorted(rows, key=lambda r: (r.get("date") or "", r.get("country") or ""))
     if not rows:
@@ -191,6 +207,45 @@ def build(date: str, rows: list[dict], totals: dict, by_country: list[dict],
             _add_table(doc, groups[month], font, b_size)
     else:
         _add_table(doc, rows, font, b_size)
+
+    if pending:
+        add_paragraph(doc, f"وقائع محتاجة مراجعة (مش محسوبة في العدادات): {len(pending)} واقعة",
+                      size=h_size, bold=True, font=font)
+        add_paragraph(doc, "دي وقائع المصدر بتاعها مفتوحش آليًا (403/429) أو الحقول مش مذكورة في نصه. "
+                           "محتاجة مراجعة يدوية قبل ما تتحسب.",
+                      size=b_size - 4, font=font)
+        pcols = ["التاريخ", "الدولة", "المكان", "قتلى", "مصابين", "سبب المراجعة", "المصدر"]
+        pwid = [2.4, 2.0, 2.2, 1.1, 1.3, 6.5, 9.8]
+        pt = doc.add_table(rows=1, cols=len(pcols))
+        pt.style = "Table Grid"
+        pt.autofit = False
+        table_rtl(pt)
+        for i, head in enumerate(pcols):
+            cell = pt.rows[0].cells[i]
+            cell.text = ""
+            cell.paragraphs[0].add_run(head)
+            rtl_paragraph(cell.paragraphs[0], size=b_size - 5, bold=True, font=font,
+                          align=WD_ALIGN_PARAGRAPH.CENTER)
+            shade_cell(cell)
+        _repeat_header(pt.rows[0])
+        for row in pending:
+            cells = pt.add_row().cells
+            vals = [row.get("date", ""), row.get("country", ""), row.get("location", ""),
+                    row.get("killed") if row.get("killed") is not None else "-",
+                    row.get("injured") if row.get("injured") is not None else "-",
+                    (row.get("verify_note") or "")[:120], ""]
+            for i, val in enumerate(vals[:-1]):
+                cells[i].text = ""
+                cells[i].paragraphs[0].add_run(str(val))
+                rtl_paragraph(cells[i].paragraphs[0], size=b_size - 5, font=font)
+            cells[-1].text = ""
+            url = row.get("url") or ""
+            if url:
+                shown = unquote(url)
+                add_hyperlink(cells[-1].paragraphs[0], url,
+                              "\u200b".join(shown[i:i + 40] for i in range(0, len(shown), 40)),
+                              size=b_size - 8, font=font)
+        _fix_layout(pt, pwid)
 
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     doc.save(out_path)
