@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write     # عشان يحفظ state/telegram_offset.json
+  actions: write      # عشان يقدر يطلب تشغيل daily-monitor لو الـcron نام
 
 concurrency:
   group: commands
@@ -24,6 +25,20 @@ jobs:
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - uses: actions/checkout@v4
+
+      - name: حارس الدورة اليومية (لو الـcron بتاع daily-monitor نام)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TODAY=$(TZ=Africa/Cairo date +%F)
+          HOUR=$(date -u +%H)
+          echo "تاريخ القاهرة: $TODAY | الساعة UTC: $HOUR"
+          if [ "$HOUR" -lt 18 ]; then echo "لسه قبل 18:00Z — مفيش حاجة"; exit 0; fi
+          if [ -f "data/daily/$TODAY.json" ] && [ -f "reports/report-$TODAY.docx" ]; then
+            echo "تقرير $TODAY موجود بالفعل — مفيش حاجة"; exit 0
+          fi
+          echo "تقرير $TODAY ناقص — بطلب تشغيل daily-monitor"
+          gh workflow run daily.yml --ref main || echo "طلب التشغيل فشل"
 
       - uses: actions/setup-python@v5
         with:

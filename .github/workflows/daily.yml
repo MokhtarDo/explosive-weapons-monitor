@@ -160,6 +160,13 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: نشر GitHub Pages
-        id: deployment
+      - name: نشر GitHub Pages (محاولة 1)
+        id: deployment1
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: نشر GitHub Pages (محاولة 2 لو الأولى فشلت)
+        id: deployment
+        if: steps.deployment1.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 600000
