@@ -314,6 +314,14 @@ def verify(rec: dict, text: str, status: int, gaz: dict, published: str = "",
         return {"status": "removed", "issues": ["الخبر مش عن واقعة سلاح متفجر (مفيش سلاح/أثر في نص المصدر)"],
                 "corrections": {}}
 
+    # 1ب) إعادة نشر: لينك فيه سنة قديمة => محتاجة مراجعة
+    import re as _re
+    old_year = _re.search(r"/(20(?:1\d|2[0-5]))[/-]", rec.get("url", ""))
+    if old_year:
+        return {"status": "needs_review",
+                "issues": [f"لينك المقال فيه سنة قديمة ({old_year.group(1)}) — إعادة نشر، محتاجة مراجعة"],
+                "corrections": {}}
+
     # 2) التاريخ: نصحّح من تاريخ نشر الصفحة، ونقارن بأي تاريخ مذكور في النص
     page_date = _parse_page_date(published)
     rec_date = (rec.get("date") or "")[:10]
@@ -336,7 +344,8 @@ def verify(rec: dict, text: str, status: int, gaz: dict, published: str = "",
                 return 99999
         near = min(dates, key=_dist)
         near_s = f"{near[0]}-{near[1]:02d}-{near[2]:02d}"
-        if near_s != rec_date and _dist(near) <= 120 and near_s[:4] == rec_date[:4]:
+        # التصحيح للأقدم بس، وممنوع نرجّع الواقعة لتاريخ النشر
+        if near_s != rec_date and near_s < rec_date and _dist(near) <= 120 and near_s[:4] == rec_date[:4]:
             # لازم التاريخ يبقى مذكور في أول النص (متن الخبر) مش في الفوتر
             head_txt = text[:1500]
             if near_s in _dates_str(head_txt, y):

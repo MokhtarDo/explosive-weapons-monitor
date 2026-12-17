@@ -263,16 +263,21 @@ def main() -> int:
             vres = verify_many(fresh, gaz_map)
             kept = []
             vcount = {"verified": 0, "corrected": 0, "needs_review": 0, "removed": 0}
+            date_changes = []
             for rec, res in zip(fresh, vres):
                 rec["verify_status"] = res["status"]
                 rec["verify_note"] = "; ".join(res["issues"])[:400]
                 for key, val in res["corrections"].items():
+                    if key == "date":
+                        date_changes.append({"url": rec.get("url", ""), "from": rec.get("date"),
+                                             "to": val, "evidence": "; ".join(res["issues"])[:300]})
                     rec[key] = val
                 vcount[res["status"]] = vcount.get(res["status"], 0) + 1
                 if res["status"] != "removed":
                     kept.append(rec)
             fresh = kept
             stats["verify"] = vcount
+            stats["date_changes"] = date_changes
             log.info("مراجعة المصادر: %s", vcount)
         for rec in fresh:
             store.insert_incident(conn, rec)
