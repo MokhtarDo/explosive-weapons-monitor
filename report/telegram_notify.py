@@ -156,12 +156,17 @@ def _chat_id_from_updates(token: str) -> str:
     except (requests.RequestException, ValueError) as exc:
         log.warning("تعذّر جلب chat id من getUpdates: %s", exc)
         return ""
+    if not data.get("ok"):
+        log.warning("تليجرام رفض getUpdates: HTTP %s — %s",
+                    resp.status_code, data.get("description", "بدون وصف"))
+        return ""
     found = []
     for upd in data.get("result", []) or []:
         msg = upd.get("message") or upd.get("edited_message") or upd.get("channel_post") or {}
         chat = msg.get("chat") or {}
         if chat.get("id") is not None:
             found.append((int(upd.get("update_id", 0)), str(chat["id"])))
+    log.info("getUpdates: %s تحديث متاح", len(data.get("result", []) or []))
     if not found:
         return ""
     return max(found)[1]

@@ -52,6 +52,27 @@ jobs:
           fi
           echo "PAGES_URL=$URL" >> "$GITHUB_ENV"
 
+      - name: فحص إعداد تليجرام (بدون طباعة أي سر)
+        if: ${{ env.TELEGRAM_BOT_TOKEN != '' }}
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          token = os.environ["TELEGRAM_BOT_TOKEN"]
+          print("طول التوكن:", len(token), "| فيه مسافات:", " " in token)
+          for method in ("getMe", "getUpdates"):
+              try:
+                  with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/{method}", timeout=20) as r:
+                      data = json.loads(r.read())
+                  if method == "getMe":
+                      print("getMe:", data.get("ok"), data.get("result", {}).get("username"))
+                  else:
+                      print("getUpdates:", data.get("ok"), "| عدد التحديثات:", len(data.get("result", [])))
+              except Exception as exc:
+                  print(method, "فشل:", exc)
+          PY
+
       - name: تشغيل الدورة اليومية
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
