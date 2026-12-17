@@ -1,0 +1,41 @@
+{
+ "run_id": "2026-12-17-bbd27bfc",
+ "date": "2026-12-17",
+ "raw_articles": 0,
+ "after_filter": 0,
+ "new_incidents": 0,
+ "duplicates_removed": 0,
+ "link_check": {
+  "checked": 0,
+  "ok": 0,
+  "failed": 0
+ },
+ "filter_stats": {
+  "total": 0,
+  "no_weapon": 0,
+  "no_impact": 0,
+  "short": 0,
+  "excluded": 0,
+  "no_url": 0
+ },
+ "sources": [],
+ "day_totals": {
+  "day_incidents": 16,
+  "day_killed": 46,
+  "day_injured": 40,
+  "day_countries": 6,
+  "year_incidents": 61,
+  "year_killed": 430,
+  "year_injured": 65,
+  "year_countries": 11,
+  "with_source": 61
+ },
+ "files": {
+  "docx": "reports/report-2026-12-17.docx",
+  "xlsx": "reports/report-2026-12-17.xlsx",
+  "csv_day": "data/daily/2026-12-17.csv",
+  "json_day": "data/daily/2026-12-17.json",
+  "html": "docs/index.html"
+ },
+ "samples": []
+}

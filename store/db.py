@@ -141,7 +141,8 @@ def available_months(conn: sqlite3.Connection) -> list[dict]:
 def totals(conn: sqlite3.Connection, year: str) -> dict:
     row = conn.execute(
         "SELECT COUNT(*) AS incidents, COALESCE(SUM(killed),0) AS killed, "
-        "COALESCE(SUM(injured),0) AS injured, COUNT(DISTINCT country_code) AS countries, "
+        "COALESCE(SUM(injured),0) AS injured, "
+        "COUNT(DISTINCT CASE WHEN country_code IS NOT NULL AND country_code <> '' THEN country_code END) AS countries, "
         "COALESCE(SUM(CASE WHEN url IS NOT NULL AND url <> '' THEN 1 ELSE 0 END),0) AS with_source "
         "FROM incidents WHERE substr(date,1,4) = ? AND " + VERIFIED_SQL,
         (year,),
@@ -152,7 +153,8 @@ def totals(conn: sqlite3.Connection, year: str) -> dict:
 def totals_for_day(conn: sqlite3.Connection, date: str) -> dict:
     row = conn.execute(
         "SELECT COUNT(*) AS incidents, COALESCE(SUM(killed),0) AS killed, "
-        "COALESCE(SUM(injured),0) AS injured, COUNT(DISTINCT country_code) AS countries "
+        "COALESCE(SUM(injured),0) AS injured, "
+        "COUNT(DISTINCT CASE WHEN country_code IS NOT NULL AND country_code <> '' THEN country_code END) AS countries "
         "FROM incidents WHERE date = ? AND " + VERIFIED_SQL,
         (date,),
     ).fetchone()
