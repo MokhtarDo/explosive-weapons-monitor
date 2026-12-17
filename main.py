@@ -256,27 +256,36 @@ def main() -> int:
     docx_report.build(report_date, day_rows, totals, by_country_day or by_country_year,
                       source_reports, cfg, docx_path)
 
-    # ملفين ورد بالبطاقات الكاملة: العالم كله + الدول العربية الـ٢٢
+    # ملفين ورد بالبطاقات الكاملة — **تراكمي**: كل وقائع السنة لحد يوم التقرير
     from bot.commands import ARAB_STATES
-    arab_day_rows = [r for r in day_rows if r.get("country_code") in ARAB_STATES]
-    arab_day_by_country = [c for c in (by_country_day or by_country_year) if c.get("country_code") in ARAB_STATES]
-    arab_day_totals = {
-        "day_incidents": len(arab_day_rows),
-        "day_killed": sum(r.get("killed") or 0 for r in arab_day_rows),
-        "day_injured": sum(r.get("injured") or 0 for r in arab_day_rows),
-        "day_countries": len({r.get("country_code") for r in arab_day_rows if r.get("country_code")}),
-        "year_incidents": totals.get("year_incidents", 0),
-        "year_killed": totals.get("year_killed", 0),
-        "year_injured": totals.get("year_injured", 0),
-        "year_countries": totals.get("year_countries", 0),
-    }
-    cards_world_path = os.path.join(reports_dir, f"cards-world-{report_date}.docx")
-    cards_arab_path = os.path.join(reports_dir, f"cards-arab-{report_date}.docx")
-    docx_cards.build(report_date, day_rows, totals, by_country_day or by_country_year, cfg,
-                     cards_world_path, "رصد يومي لوقائع الأسلحة المتفجرة — العالم")
-    docx_cards.build(report_date, arab_day_rows, arab_day_totals, arab_day_by_country, cfg,
-                     cards_arab_path, "رصد يومي لوقائع الأسلحة المتفجرة — الدول العربية الـ٢٢")
-    xlsx_report.build(report_date, day_rows, year_rows, year_totals, by_country_year, xlsx_path)
+    year_all_rows = year_rows                      # كل وقائع السنة لحد النهاردة
+    arab_year_rows = [r for r in year_all_rows if r.get("country_code") in ARAB_STATES]
+    arab_year_by_country = [c for c in by_country_year if c.get("country_code") in ARAB_STATES]
+
+    def _totals_for(rows: list[dict]) -> dict:
+        return {
+            "day_incidents": len(day_rows),
+            "day_killed": sum(r.get("killed") or 0 for r in day_rows),
+            "day_injured": sum(r.get("injured") or 0 for r in day_rows),
+            "day_countries": len({r.get("country_code") for r in day_rows if r.get("country_code")}),
+            "year_incidents": len(rows),
+            "year_killed": sum(r.get("killed") or 0 for r in rows),
+            "year_injured": sum(r.get("injured") or 0 for r in rows),
+            "year_countries": len({r.get("country_code") for r in rows if r.get("country_code")}),
+        }
+
+    cards_world_path = os.path.join(reports_dir, f"cards-world-{report_date}-cumulative.docx")
+    cards_arab_path = os.path.join(reports_dir, f"cards-arab-{report_date}-cumulative.docx")
+    docx_cards.build(
+        report_date, year_all_rows, _totals_for(year_all_rows), by_country_year, cfg,
+        cards_world_path,
+        f"رصد الأسلحة المتفجرة — تقرير تراكمي لكل دول العالم (1 يناير {report_date[:4]} — {report_date})",
+    )
+    docx_cards.build(
+        report_date, arab_year_rows, _totals_for(arab_year_rows), arab_year_by_country, cfg,
+        cards_arab_path,
+        f"رصد الأسلحة المتفجرة — تقرير تراكمي للدول العربية الـ٢٢ (1 يناير {report_date[:4]} — {report_date})",
+    )
 
     # نسخ الملفات لمجلد الصفحة عشان تتحمّل من GitHub Pages
     site_reports = os.path.join(site_dir, "reports")
@@ -406,17 +415,29 @@ def main() -> int:
         if tg_cfg.get("send_documents", True):
             sent_docs = 0
             caption_world = (
-                f"تقرير {report_date} — العالم: {totals.get('day_incidents', 0)} واقعة اليوم، "
-                f"والعداد التراكمي {totals.get('year_incidents', 0)} واقعة في "
-                f"{totals.get('year_countries', 0)} دولة"
+                f"تقرير تراكمي — العالم: {len(year_all_rows)} واقعة من 1 يناير {report_date[:4]} "
+                f"لحد {report_date} ({totals.get('year_countries', 0)} دولة). "
+                f"وقائع النهاردة: {totals.get('day_incidents', 0)}"
             )
             for path, caption in (
                 (cards_world_path, caption_world),
-                (cards_arab_path, f"تقرير {report_date} — الدول العربية الـ٢٢: {len(arab_day_rows)} واقعة اليوم"),
+                (cards_arab_path,
+                 f"تقرير تراكمي — الدول العربية الـ٢٢: {len(arab_year_rows)} واقعة من 1 يناير {report_date[:4]}"),
                 (xlsx_path, f"بيانات {report_date} — Excel (وقائع اليوم + كل السنة)"),
             ):
-                if os.path.exists(path):
-                    sent_docs += 1 if telegram_notify.send_document(path, caption) else 0
+                if not os.path.exists(path):
+                    continue
+                size_mb = os.path.getsize(path) / (1024 * 1024)
+                if size_mb > telegram_notify.MAX_DOC_MB:
+                    zpath = path + ".zip"
+                    import zipfile
+                    with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as zf:
+                        zf.write(path, os.path.basename(path))
+                    run_summary.setdefault("telegram_zip_fallbacks", []).append(os.path.basename(zpath))
+                    sent_docs += 1 if telegram_notify.send_document(
+                        zpath, caption + f" (مضغوط — الحجم الأصلي {size_mb:.1f} ميجا)") else 0
+                    continue
+                sent_docs += 1 if telegram_notify.send_document(path, caption) else 0
             run_summary["telegram_documents"] = sent_docs
         run_summary["telegram_sent"] = telegram_notify.send(messages)
 

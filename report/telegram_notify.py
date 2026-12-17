@@ -18,6 +18,7 @@ from extract.dedupe import normalize_url
 log = logging.getLogger(__name__)
 
 MAX_LEN = 3800
+MAX_DOC_MB = 45     # حد تليجرام للبوت 50 ميجا — بنسيب هامش
 MAX_URL_LEN = 120   # فوق كده الرابط بيعطّل الرسالة، فبنستخدم رابط صفحة اليوم
 _CHAT_ID_CACHE: str | None = None
 # مفيش حد أقصى لعدد الرسائل: كل وقائع اليوم بتتبعت، لو طالت بتتقسم على رسائل متتالية
