@@ -4,3 +4,4 @@ __pycache__/
 venv/
 .DS_Store
 # قاعدة البيانات والمخرجات بيتحفظوا في الريبو عن قصد (data/, reports/, docs/)
+reports/bot/

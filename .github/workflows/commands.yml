@@ -1,0 +1,59 @@
+# ============================================================
+# أوامر البوت: كل ٣٠ دقيقة بيقرأ رسائل تليجرام الجديدة ويرد على أوامر محمد بس.
+# الأوامر: /today /arab /stats /help
+# ============================================================
+name: commands
+
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write     # عشان يحفظ state/telegram_offset.json
+
+concurrency:
+  group: commands
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: تحديد رابط الصفحة
+        run: |
+          REPO="${{ github.repository }}"
+          OWNER="${REPO%%/*}"; NAME="${REPO##*/}"
+          OWNER_LC=$(echo "$OWNER" | tr '[:upper:]' '[:lower:]')
+          if [ "$NAME" = "${OWNER_LC}.github.io" ]; then
+            echo "PAGES_URL=https://${OWNER_LC}.github.io" >> "$GITHUB_ENV"
+          else
+            echo "PAGES_URL=https://${OWNER_LC}.github.io/${NAME}" >> "$GITHUB_ENV"
+          fi
+
+      - name: تنفيذ الأوامر
+        run: python commands_runner.py
+
+      - name: حفظ حالة الأوفست
+        run: |
+          git config user.name "explosive-monitor-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add state reports/bot 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "مفيش تغييرات"
+          else
+            git commit -m "حالة أوامر تليجرام $(date -u +%Y-%m-%dT%H:%M)"
+            git push
+          fi

@@ -141,3 +141,23 @@ class TestTelegramSend(unittest.TestCase):
         with patch.dict("os.environ", {}, clear=False):
             os.environ.pop("TELEGRAM_BOT_TOKEN", None)
             self.assertEqual(tn.send(["x"]), 0)
+
+
+class TestBotCommands(unittest.TestCase):
+    def test_parse(self):
+        from bot.commands import parse_command
+
+        self.assertEqual(parse_command("/today"), "today")
+        self.assertEqual(parse_command("/TODAY@Tertrist_bot"), "today")
+        self.assertEqual(parse_command("/arab"), "arab")
+        self.assertEqual(parse_command("/stats"), "stats")
+        self.assertEqual(parse_command("/help"), "help")
+        self.assertEqual(parse_command("مرحبا"), "unknown")
+        self.assertEqual(parse_command("/whatever"), "unknown")
+
+    def test_arab_states_count(self):
+        from bot.commands import ARAB_STATES
+
+        self.assertEqual(len(ARAB_STATES), 22)
+        self.assertIn("PS", ARAB_STATES)
+        self.assertNotIn("IL", ARAB_STATES)
