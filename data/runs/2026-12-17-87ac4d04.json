@@ -1,0 +1,351 @@
+{
+ "run_id": "2026-12-17-87ac4d04",
+ "date": "2026-12-17",
+ "raw_articles": 1310,
+ "after_filter": 122,
+ "new_incidents": 0,
+ "duplicates_removed": 122,
+ "link_check": {
+  "checked": 0,
+  "ok": 0,
+  "failed": 0
+ },
+ "filter_stats": {
+  "total": 1310,
+  "no_weapon": 928,
+  "no_impact": 208,
+  "short": 1,
+  "excluded": 47,
+  "no_url": 0
+ },
+ "sources": [
+  {
+   "source": "الجزيرة نت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "بي بي سي عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 11
+  },
+  {
+   "source": "DW عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 13
+  },
+  {
+   "source": "فرانس 24 عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 24
+  },
+  {
+   "source": "سكاي نيوز عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 95
+  },
+  {
+   "source": "الأناضول عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "الشرق الأوسط",
+   "type": "rss",
+   "status": "تمام",
+   "count": 300
+  },
+  {
+   "source": "مصراوي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "مدى مصر",
+   "type": "rss",
+   "status": "تمام",
+   "count": 4
+  },
+  {
+   "source": "إيجبت إندبندنت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 10
+  },
+  {
+   "source": "الأناضول English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "العربية",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "سودان تريبيون",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "العربي الجديد",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "الوطن",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "راديو تمازج",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "دبنقا سودان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "Sudan War Monitor",
+   "type": "rss",
+   "status": "تمام",
+   "count": 3
+  },
+  {
+   "source": "الجزيرة English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "ميدل إيست آي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ميدل إيست مونيتور",
+   "type": "rss",
+   "status": "تمام",
+   "count": 46
+  },
+  {
+   "source": "الغارديان - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 35
+  },
+  {
+   "source": "نيويورك تايمز - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 37
+  },
+  {
+   "source": "أخبار الأمم المتحدة - عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 7
+  },
+  {
+   "source": "هيومان رايتس ووتش",
+   "type": "rss",
+   "status": "تمام",
+   "count": 8
+  },
+  {
+   "source": "أوكرينفورم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "أوريكس (تحليل مفتوح)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "إن بي إيه سوريا",
+   "type": "rss",
+   "status": "تمام",
+   "count": 8
+  },
+  {
+   "source": "غاروي أونلاين (الصومال)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 16
+  },
+  {
+   "source": "سومالي غارديان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 2
+  },
+  {
+   "source": "ريبورتس: رويترز",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (airstrike OR \"air strike\" OR \"air raids",
+   "type": "gdelt",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "GDELT: (missile OR drone OR UAV) (killed OR inj",
+   "type": "gdelt",
+   "status": "تمام",
+   "count": 38
+  },
+  {
+   "source": "GDELT: (cluster munition OR \"explosive weapons\"",
+   "type": "gdelt",
+   "status": "فشل/تجاوز حد (429) — اتخطّى باقي استعلامات GDELT",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (قصف OR غارة OR صاروخ OR مدفعية) (مستشفى",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (Gaza OR Lebanon OR Sudan OR Yemen OR Sy",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "جوجل: غارات وقصف عربي",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: ضحايا مدنيين",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 76
+  },
+  {
+   "source": "جوجل: airstrike casualties",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: explosive weapons",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 99
+  },
+  {
+   "source": "العربية (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ريبار Rybar",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 16
+  },
+  {
+   "source": "أوكرافسكا",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 8
+  },
+  {
+   "source": "سودان تريبيون (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "الجزيرة (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "سكاي نيوز عربية (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "ReliefWeb",
+   "type": "reliefweb",
+   "status": "محتاج appname (مش موجود في الأسرار) — اتخطّى",
+   "count": 0
+  },
+  {
+   "source": "Reddit",
+   "type": "reddit",
+   "status": "403 من IP سحابي — اشتغل محليًا لو حبيت",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: airstrike hospital",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: shelling civilians",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: غارة مستشفى",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  }
+ ],
+ "day_totals": {
+  "day_incidents": 117,
+  "day_killed": 785,
+  "day_injured": 110,
+  "day_countries": 16,
+  "year_incidents": 123,
+  "year_killed": 792,
+  "year_injured": 122,
+  "year_countries": 17,
+  "with_source": 123
+ },
+ "files": {
+  "docx": "reports/report-2026-12-17.docx",
+  "xlsx": "reports/report-2026-12-17.xlsx",
+  "csv_day": "data/daily/2026-12-17.csv",
+  "json_day": "data/daily/2026-12-17.json",
+  "html": "docs/index.html"
+ },
+ "samples": [],
+ "telegram_messages": 6,
+ "telegram_documents": 0,
+ "telegram_sent": 0
+}
