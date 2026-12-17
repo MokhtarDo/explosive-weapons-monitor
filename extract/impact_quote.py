@@ -15,7 +15,22 @@ HARM_WORDS = [
     "killed", "dead", "injured", "wounded", "casualties", "damaged", "destroyed",
     "flattened", "razed", "displaced", "hospital", "school", "market",
 ]
-# الكلمات اللي لازم تكون موجودة فعلًا (ضرر ملموس) — أسماء الأماكن لوحدها مش كفاية
+HARM_NOUNS = [
+    "قتلى", "قتيل", "جرحى", "جريح", "مصابين", "إصابات", "اصابات", "شهداء", "شهيد",
+    "منازل", "مبانٍ", "مباني", "مستشفى", "مستشفيات", "مدرسة", "مدارس", "سوق", "أسواق",
+    "مرفق", "مرافق", "شبكة مياه", "نازحين", "نزوح", "مخيم", "مأوى", "جسر", "محطة",
+    "killed", "dead", "injured", "wounded", "casualties", "displaced", "hospital",
+    "school", "market", "buildings", "homes",
+]
+HARM_VERBS = [
+    "أسفر عن", "اسفر عن", "أدى إلى", "ادى الى", "خلف", "خلفت", "قتل", "قتلت", "أصاب", "اصاب",
+    "دُمّر", "دمر", "دمّرت", "انهار", "تضرر", "تضررت", "نزح", "سقط", "استهدف", "استهدفت",
+    "أوقع", "اوقع", "killed", "injured", "destroyed", "damaged", "hit", "struck", "wounded",
+]
+ALWAYS_REJECT = [
+    "اقرأ", "أقرأ", "إقرأ", "اقرا", "بيان", "وزارة", "تعازي", "أعرب عن", "اعرب عن",
+    "ندد", "شجب", "رحب", "وللتوضيح", "متابعة", "تتابع",
+]
 STRONG_IMPACT = [
     "قتل", "قتلى", "قتيل", "شهيد", "شهداء", "جرحى", "جريح", "مصابين", "إصابات", "اصابات",
     "أضرار", "اضرار", "تدمير", "دمار", "انهيار", "إنهيار", "تضرر", "تشييع", "نزوح", "نازحين",
@@ -68,7 +83,11 @@ def impact_quote(text: str, max_len: int = 250) -> str:
         s = re.sub(r"^(?:سريع|عاجل)\s*[:\-–—]\s*", "", s).strip()
         if len(s) < 25:
             continue
-        if not any(w.lower() in low for w in STRONG_IMPACT):
+        if any(k in s for k in ALWAYS_REJECT):
+            continue
+        if not any(v.lower() in low for v in HARM_VERBS):
+            continue
+        if not any(n.lower() in low for n in HARM_NOUNS):
             continue
         if any(k in s for k in REJECT_IF_STATEMENT) and not any(
                 k in s for k in ("قتل", "قتلى", "قتيل", "جرحى", "مصابين", "أضرار", "اضرار",
