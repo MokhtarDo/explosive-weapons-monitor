@@ -22,6 +22,7 @@ from collectors.base import HttpClient
 from extract.dedupe import find_duplicate, url_hash
 from extract.fields import Extractor, description, iso_date
 from extract.filters import Filters
+from extract.links import resolve_many
 from extract.normalize import normalize
 from extract.verify import check_links
 from report import docx_cards, docx_report, html_report, telegram_notify, xlsx_report
@@ -145,6 +146,21 @@ def build_records(articles: list[dict], filters: Filters, extractor: Extractor,
                 "last_seen": store.stamp(),
             }
         )
+    # تحويل لينكات أخبار جوجل الوسيطة للينك المقال الأصلي عند الناشر
+    if accepted:
+        google_total = len([r for r in accepted if "news.google.com" in r["url"]])
+        resolved = resolve_many([r["url"] for r in accepted])
+        fixed = 0
+        for rec in accepted:
+            new_url = resolved.get(rec["url"])
+            if new_url and new_url != rec["url"]:
+                rec["url"] = new_url
+                rec["url_hash"] = url_hash(new_url)
+                rec["source_type"] = f"{rec['source_type']}|resolved"
+                fixed += 1
+        stats["google_links_total"] = google_total
+        stats["google_links_resolved"] = fixed
+        log.info("لينكات جوجل: %s اتحوّلت من %s", fixed, google_total)
     return accepted, stats
 
 
@@ -236,7 +252,9 @@ def main() -> int:
         log.info("عدّت الفلترة: %s من %s", len(records), stats["total"])
 
         fresh, dup_count = dedupe(records, conn)
-        link_check = check_links(fresh) if fresh else {"checked": 0, "ok": 0, "failed": 0}
+        link_check = check_links(fresh) if fresh else {"checked": 0, "ok": 0, "failed": 0,
+                                                       "blocked": 0, "dead": 0, "unreachable": 0}
+        link_check["google_intermediates"] = len([r for r in fresh if "news.google.com" in r["url"]])
         for rec in fresh:
             store.insert_incident(conn, rec)
         log.info("وقائع جديدة: %s (مكرر متشال: %s)", len(fresh), dup_count)
@@ -276,15 +294,15 @@ def main() -> int:
 
     cards_world_path = os.path.join(reports_dir, f"cards-world-{report_date}-cumulative.docx")
     cards_arab_path = os.path.join(reports_dir, f"cards-arab-{report_date}-cumulative.docx")
-    docx_cards.build(
-        report_date, year_all_rows, _totals_for(year_all_rows), by_country_year, cfg,
+    docx_report.build(
+        report_date, year_all_rows, _totals_for(year_all_rows), by_country_year, [], cfg,
         cards_world_path,
-        f"رصد الأسلحة المتفجرة — تقرير تراكمي لكل دول العالم (1 يناير {report_date[:4]} — {report_date})",
+        title_ar=f"رصد الأسلحة المتفجرة — تقرير تراكمي لكل دول العالم (1 يناير {report_date[:4]} — {report_date})",
     )
-    docx_cards.build(
-        report_date, arab_year_rows, _totals_for(arab_year_rows), arab_year_by_country, cfg,
+    docx_report.build(
+        report_date, arab_year_rows, _totals_for(arab_year_rows), arab_year_by_country, [], cfg,
         cards_arab_path,
-        f"رصد الأسلحة المتفجرة — تقرير تراكمي للدول العربية الـ٢٢ (1 يناير {report_date[:4]} — {report_date})",
+        title_ar=f"رصد الأسلحة المتفجرة — تقرير تراكمي للدول العربية الـ٢٢ (1 يناير {report_date[:4]} — {report_date})",
     )
 
     # نسخ الملفات لمجلد الصفحة عشان تتحمّل من GitHub Pages

@@ -1,4 +1,10 @@
-"""تقرير Word عربي يومي: عنوان 16، نص 14، جدول الوقائع بالمصادر."""
+"""تقرير Word عربي في جدول: أعمدة الوقائع كاملة + لينك المصدر الكامل ظاهر وقابل للضغط.
+
+- صفحة أفقية (landscape) عشان الأعمدة تدخل.
+- رأس الجدول بيتكرر في كل صفحة.
+- صفوف مرتبة بالتاريخ.
+- لو الوقائع كتير، بيتقسم جداول شهرية (جدول لكل شهر) بدل ما يتقطع.
+"""
 from __future__ import annotations
 
 import os
@@ -6,16 +12,119 @@ import os
 from docx import Document
 from docx.enum.section import WD_ORIENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
-from docx.shared import Pt, RGBColor, Cm
+from docx.oxml import OxmlElement
+from docx.oxml.ns import qn
+from docx.shared import Cm, Pt, RGBColor
 
 from .docx_helpers import add_hyperlink, add_paragraph, rtl_paragraph, set_section_rtl, shade_cell, table_rtl
 
-COLS = ["التاريخ", "الدولة", "المكان", "الطرف المنسوب", "نوع الذخيرة", "طريقة الإطلاق",
-        "القتلى", "المصابين", "اللي اتضرر", "المصدر"]
+COLS = ["التاريخ", "الدولة", "المكان", "الطرف", "نوع الذخيرة", "قتلى", "مصابين", "الأثر", "المصدر"]
+WIDTHS_CM = [2.5, 1.9, 2.1, 2.5, 2.6, 1.4, 1.6, 2.9, 9.8]
+MONTH_NAMES = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+               "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
+
+
+def _repeat_header(row) -> None:
+    """رأس الجدول يتكرر في كل صفحة."""
+    tr_pr = row._tr.get_or_add_trPr()
+    header = OxmlElement("w:tblHeader")
+    header.set(qn("w:val"), "true")
+    tr_pr.append(header)
+
+
+def _row_values(row: dict) -> list[str]:
+    return [
+        row.get("date", ""),
+        row.get("country", ""),
+        row.get("location", ""),
+        row.get("party", ""),
+        row.get("munition", ""),
+        row.get("killed") if row.get("killed") is not None else "-",
+        row.get("injured") if row.get("injured") is not None else "-",
+        row.get("impact", ""),
+    ]
+
+
+def _fix_layout(table, widths_cm: list[float]) -> None:
+    """تثبيت عرض الأعمدة (layout ثابت) عشان الوورد والليربيفيس يحترموا العروض."""
+    tbl = table._tbl
+    tbl_pr = tbl.tblPr
+    for tag in ("w:tblLayout", "w:tblW"):
+        for el in tbl_pr.findall(qn(tag)):
+            tbl_pr.remove(el)
+    layout = OxmlElement("w:tblLayout")
+    layout.set(qn("w:type"), "fixed")
+    tbl_pr.append(layout)
+    total = int(sum(widths_cm) * 567)  # cm -> twips
+    tbl_w = OxmlElement("w:tblW")
+    tbl_w.set(qn("w:type"), "dxa")
+    tbl_w.set(qn("w:w"), str(total))
+    tbl_pr.append(tbl_w)
+    grid = tbl.find(qn("w:tblGrid"))
+    if grid is not None:
+        for gc, w in zip(grid.findall(qn("w:gridCol")), widths_cm):
+            gc.set(qn("w:w"), str(int(w * 567)))
+    for row in table.rows:
+        for cell, w in zip(row.cells, widths_cm):
+            cell.width = Cm(w)
+            tc_pr = cell._tc.get_or_add_tcPr()
+            for el in tc_pr.findall(qn("w:tcW")):
+                tc_pr.remove(el)
+            tc_w = OxmlElement("w:tcW")
+            tc_w.set(qn("w:type"), "dxa")
+            tc_w.set(qn("w:w"), str(int(w * 567)))
+            tc_pr.append(tc_w)
+
+
+def _add_table(doc, rows: list[dict], font: str, b_size: int) -> None:
+    table = doc.add_table(rows=1, cols=len(COLS))
+    table.style = "Table Grid"
+    table.autofit = False
+    table_rtl(table)
+
+    header = table.rows[0]
+    for i, head in enumerate(COLS):
+        cell = header.cells[i]
+        cell.width = Cm(WIDTHS_CM[i])
+        cell.text = ""
+        p = cell.paragraphs[0]
+        p.add_run(head)
+        rtl_paragraph(p, size=b_size - 5, bold=True, font=font, align=WD_ALIGN_PARAGRAPH.CENTER)
+        shade_cell(cell)
+    _repeat_header(header)
+
+    for row in rows:
+        new_row = table.add_row()
+        tr_pr = new_row._tr.get_or_add_trPr()
+        cant = OxmlElement("w:cantSplit")  # الصف ميتقسمش بين صفحتين
+        tr_pr.append(cant)
+        cells = new_row.cells
+        for i, val in enumerate(_row_values(row)):
+            cells[i].width = Cm(WIDTHS_CM[i])
+            cells[i].text = ""
+            p = cells[i].paragraphs[0]
+            p.add_run(str(val))
+            rtl_paragraph(p, size=b_size - 4, font=font, align=WD_ALIGN_PARAGRAPH.RIGHT)
+        # خلية المصدر: اسم المصدر + اللينك الكامل ظاهر وقابل للضغط
+        cell = cells[-1]
+        cell.width = Cm(WIDTHS_CM[-1])
+        cell.text = ""
+        p = cell.paragraphs[0]
+        p.add_run(str(row.get("source_name") or ""))
+        rtl_paragraph(p, size=b_size - 5, font=font)
+        url = row.get("url") or ""
+        if url:
+            p2 = cell.add_paragraph()
+            # مسافات عرض صفر عشان اللينك الطويل يتكسر في الوورد من غير ما يتقص
+            display = "\u200b".join(url[i:i + 40] for i in range(0, len(url), 40))
+            add_hyperlink(p2, url, display, size=b_size - 7, font=font)
+
+    _fix_layout(table, WIDTHS_CM)
 
 
 def build(date: str, rows: list[dict], totals: dict, by_country: list[dict],
-          sources: list[dict], cfg: dict, out_path: str) -> str:
+          sources: list[dict], cfg: dict, out_path: str, title_ar: str = "",
+          subtitle_ar: str = "") -> str:
     rep = cfg.get("report", {})
     font = rep.get("font_name", "Arial")
     h_size = rep.get("heading_size", 16)
@@ -23,32 +132,26 @@ def build(date: str, rows: list[dict], totals: dict, by_country: list[dict],
 
     doc = Document()
     section = doc.sections[0]
-    # صفحة عرضية عشان جدول الوقائع (10 أعمدة) يبان مرتاح
     section.orientation = WD_ORIENT.LANDSCAPE
     section.page_width, section.page_height = section.page_height, section.page_width
     set_section_rtl(section)
-    section.left_margin = Cm(1.2)
-    section.right_margin = Cm(1.2)
-    section.top_margin = Cm(1.2)
-    section.bottom_margin = Cm(1.2)
-    style = doc.styles["Normal"]
-    style.font.name = font
-    style.font.size = Pt(b_size)
+    for attr in ("left_margin", "right_margin", "top_margin", "bottom_margin"):
+        setattr(section, attr, Cm(1.2))
+    doc.styles["Normal"].font.name = font
+    doc.styles["Normal"].font.size = Pt(b_size)
 
-    # العنوان
-    add_paragraph(doc, rep.get("main_title_ar", "رصد يومي لوقائع الأسلحة المتفجرة"),
-                  size=h_size + 4, bold=True, font=font, align=WD_ALIGN_PARAGRAPH.CENTER)
+    # ---------- الرأس والعدادات ----------
+    add_paragraph(doc, title_ar or rep.get("main_title_ar", "رصد يومي لوقائع الأسلحة المتفجرة"),
+                  size=h_size + 2, bold=True, font=font, align=WD_ALIGN_PARAGRAPH.CENTER)
+    if subtitle_ar:
+        add_paragraph(doc, subtitle_ar, size=b_size - 2, font=font, align=WD_ALIGN_PARAGRAPH.CENTER,
+                      color=RGBColor(0x55, 0x55, 0x55))
     add_paragraph(doc, f"تقرير يوم {date}", size=h_size, bold=True, font=font,
                   align=WD_ALIGN_PARAGRAPH.CENTER)
-    add_paragraph(doc, rep.get("org_line_ar", ""), size=b_size - 2, font=font,
-                  align=WD_ALIGN_PARAGRAPH.CENTER, color=RGBColor(0x55, 0x55, 0x55))
-
-    # ملخص اليوم
-    add_paragraph(doc, "ملخص اليوم", size=h_size, bold=True, font=font)
     add_paragraph(
         doc,
-        f"عدد الوقائع: {totals.get('day_incidents', 0)} — إجمالي القتلى: {totals.get('day_killed', 0)} — "
-        f"إجمالي المصابين: {totals.get('day_injured', 0)} — عدد الدول: {totals.get('day_countries', 0)}",
+        f"وقائع اليوم: {totals.get('day_incidents', 0)} — قتلى اليوم: {totals.get('day_killed', 0)} — "
+        f"مصابين اليوم: {totals.get('day_injured', 0)} — دول اليوم: {totals.get('day_countries', 0)}",
         size=b_size, font=font,
     )
     add_paragraph(
@@ -58,100 +161,33 @@ def build(date: str, rows: list[dict], totals: dict, by_country: list[dict],
         f"في {totals.get('year_countries', 0)} دولة.",
         size=b_size, font=font,
     )
+    if by_country:
+        counts = " | ".join(f"{c.get('country')} {c.get('incidents')}" for c in by_country if c.get("incidents"))
+        add_paragraph(doc, f"عداد الدول: {counts}", size=b_size - 2, font=font)
     add_paragraph(
         doc,
-        "ملاحظة منهجية: كل واقعة في التقرير ليها لينك مصدر ظاهر. الأرقام بتتسجل زي ما المصدر "
-        "قالها بالحرف؛ لو المصدر مذكرش رقم القتلى أو المصابين الخانة بتفضل فاضية ومفيش تخمين. "
-        "نوع الذخيرة لو مش مذكور صريح بيتكتب جنبه «مستنتجة من طريقة الإطلاق».",
-        size=b_size - 2, font=font, color=RGBColor(0x44, 0x44, 0x44),
+        "كل صف فيه لينك مصدره كامل وظاهر. الخانة الفاضية معناها إن المصدر مذكرش الرقم. "
+        "نوع الذخيرة المكتوب جنبه «(مستنتجة)» معناه إن المصدر ذكر طريقة الإطلاق بس.",
+        size=b_size - 4, font=font, color=RGBColor(0x44, 0x44, 0x44),
     )
 
-    # توزيع الدول
-    if by_country:
-        add_paragraph(doc, "توزيع الوقائع على الدول (اليوم)", size=h_size, bold=True, font=font)
-        t = doc.add_table(rows=1, cols=4)
-        t.style = "Table Grid"
-        table_rtl(t)
-        for i, head in enumerate(["الدولة", "عدد الوقائع", "القتلى", "المصابين"]):
-            cell = t.rows[0].cells[i]
-            cell.text = ""
-            p = cell.paragraphs[0]
-            p.add_run(head)
-            rtl_paragraph(p, size=b_size - 2, bold=True, font=font, align=WD_ALIGN_PARAGRAPH.CENTER)
-            shade_cell(cell)
-        for c in by_country:
-            cells = t.add_row().cells
-            for i, val in enumerate([c.get("country", ""), c.get("incidents", 0), c.get("killed", 0), c.get("injured", 0)]):
-                cells[i].text = ""
-                p = cells[i].paragraphs[0]
-                p.add_run(str(val))
-                rtl_paragraph(p, size=b_size - 2, font=font, align=WD_ALIGN_PARAGRAPH.CENTER)
-
-    # جدول الوقائع
-    add_paragraph(doc, "جدول الوقائع", size=h_size, bold=True, font=font)
-    # توضيح معنى «مستنتجة» قبل الجدول
-    add_paragraph(doc, "(مستنتجة) = المصدر ذكر طريقة الإطلاق بس، فنوع الذخيرة مستنتج منها، مش منسوب للمصدر.",
-                  size=b_size - 4, font=font, color=RGBColor(0x44, 0x44, 0x44))
+    # ---------- الجدول (شهري لو كتير) ----------
+    rows = sorted(rows, key=lambda r: (r.get("date") or "", r.get("country") or ""))
     if not rows:
-        add_paragraph(doc, "مفيش وقائع مطابقة للمعايير في اليوم ده.", size=b_size, font=font)
+        add_paragraph(doc, "مفيش وقائع مطابقة في الفترة دي.", size=b_size, font=font)
+    elif len(rows) > 300:
+        groups: dict[str, list[dict]] = {}
+        for r in rows:
+            groups.setdefault((r.get("date") or "")[:7], []).append(r)
+        for month in sorted(groups):
+            try:
+                label = f"{MONTH_NAMES[int(month[5:7]) - 1]} {month[:4]}"
+            except (ValueError, IndexError):
+                label = month
+            add_paragraph(doc, f"شهر {label} — {len(groups[month])} واقعة", size=h_size, bold=True, font=font)
+            _add_table(doc, groups[month], font, b_size)
     else:
-        table = doc.add_table(rows=1, cols=len(COLS))
-        table.style = "Table Grid"
-        table.autofit = False
-        table_rtl(table)
-        widths_cm = [2.2, 2.2, 2.4, 3.0, 3.2, 2.6, 1.4, 1.6, 3.2, 4.6]
-        for row in table.rows:
-            for i, w in enumerate(widths_cm):
-                row.cells[i].width = Cm(w)
-        for i, head in enumerate(COLS):
-            cell = table.rows[0].cells[i]
-            cell.text = ""
-            p = cell.paragraphs[0]
-            p.add_run(head)
-            rtl_paragraph(p, size=b_size - 3, bold=True, font=font, align=WD_ALIGN_PARAGRAPH.CENTER)
-            shade_cell(cell)
-        for row in rows:
-            cells = table.add_row().cells
-            values = [
-                row.get("date", ""), row.get("country", ""), row.get("location", ""),
-                row.get("party", ""), row.get("munition", ""), row.get("delivery", ""),
-                row.get("killed") if row.get("killed") is not None else "-",
-                row.get("injured") if row.get("injured") is not None else "-",
-                row.get("impact", ""),
-            ]
-            for i, val in enumerate(values):
-                cells[i].text = ""
-                p = cells[i].paragraphs[0]
-                p.add_run(str(val))
-                rtl_paragraph(p, size=b_size - 4, font=font, align=WD_ALIGN_PARAGRAPH.RIGHT)
-            # خلية المصدر: اسم المصدر + لينك
-            cells[-1].text = ""
-            p = cells[-1].paragraphs[0]
-            p.add_run(f"{row.get('source_name', '')} ")
-            rtl_paragraph(p, size=b_size - 4, font=font)
-            if row.get("url"):
-                add_hyperlink(p, row["url"], "فتح المصدر", size=b_size - 4, font=font)
-
-    # حالة المصادر
-    if sources:
-        add_paragraph(doc, "حالة المصادر في دورة اليوم", size=h_size, bold=True, font=font)
-        t2 = doc.add_table(rows=1, cols=3)
-        t2.style = "Table Grid"
-        table_rtl(t2)
-        for i, head in enumerate(["المصدر", "الحالة", "عدد الأخبار"]):
-            cell = t2.rows[0].cells[i]
-            cell.text = ""
-            p = cell.paragraphs[0]
-            p.add_run(head)
-            rtl_paragraph(p, size=b_size - 2, bold=True, font=font, align=WD_ALIGN_PARAGRAPH.CENTER)
-            shade_cell(cell)
-        for s in sources:
-            cells = t2.add_row().cells
-            for i, val in enumerate([s.get("source", ""), s.get("status", ""), s.get("count", 0)]):
-                cells[i].text = ""
-                p = cells[i].paragraphs[0]
-                p.add_run(str(val))
-                rtl_paragraph(p, size=b_size - 3, font=font, align=WD_ALIGN_PARAGRAPH.CENTER)
+        _add_table(doc, rows, font, b_size)
 
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     doc.save(out_path)
