@@ -33,7 +33,9 @@ jobs:
           TODAY=$(TZ=Africa/Cairo date +%F)
           HOUR=$(date -u +%H)
           echo "تاريخ القاهرة: $TODAY | الساعة UTC: $HOUR"
-          if [ "$HOUR" -lt 18 ]; then echo "لسه قبل 18:00Z — مفيش حاجة"; exit 0; fi
+          if [ "$HOUR" -lt 17 ] || [ "$HOUR" -ge 20 ]; then
+            echo "برّه نافذة التسليم (17:00Z–20:00Z) — مفيش حاجة"; exit 0
+          fi
           SENT_DATE=""
           if [ -f "state/last_sent.json" ]; then
             SENT_DATE=$(python -c "import json;print(json.load(open('state/last_sent.json')).get('date',''))" 2>/dev/null || echo "")
