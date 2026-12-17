@@ -501,6 +501,18 @@ def main() -> int:
         )
         run_summary["telegram_messages"] = len(messages)
         # الملفات الأول عشان تبقى فوق الرسائل (مع أول رسالة)
+        sent_marker = os.path.join(ROOT, "state", "last_sent.json")
+        already_sent = False
+        if os.path.exists(sent_marker):
+            try:
+                info = json.load(open(sent_marker, encoding="utf-8"))
+                already_sent = info.get("date") == report_date
+            except (ValueError, OSError):
+                already_sent = False
+        if already_sent:
+            run_summary["telegram_skipped"] = f"اتبعت خلاص النهاردة ({report_date}) — مفيش إرسال تاني"
+            log.info("الإرسال اتعمل النهاردة قبل كده — مش هبعت تاني")
+            tg_cfg = dict(tg_cfg, send_documents=False)
         pause_file = os.path.join(ROOT, "state", "send_paused.txt")
         if os.path.exists(pause_file):
             run_summary["telegram_skipped"] = "الإرسال متوقف مؤقتًا (state/send_paused.txt)"
@@ -540,6 +552,16 @@ def main() -> int:
             run_summary["telegram_documents"] = sent_docs
             run_summary["telegram_document_results"] = doc_log
         run_summary["telegram_sent"] = telegram_notify.send(messages)
+        if run_summary.get("telegram_sent"):
+            try:
+                os.makedirs(os.path.join(ROOT, "state"), exist_ok=True)
+                json.dump({"date": report_date, "at": store.stamp(),
+                           "messages": run_summary.get("telegram_sent"),
+                           "documents": run_summary.get("telegram_documents", 0)},
+                          open(os.path.join(ROOT, "state", "last_sent.json"), "w", encoding="utf-8"),
+                          ensure_ascii=False)
+            except OSError as exc:
+                log.warning("مش قادر أكتب state/last_sent.json: %s", exc)
 
     os.makedirs(os.path.join(data_dir, "runs"), exist_ok=True)
     with open(os.path.join(data_dir, "runs", f"{run_id}.json"), "w", encoding="utf-8") as fh:
