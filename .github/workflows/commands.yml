@@ -38,7 +38,8 @@ jobs:
             echo "تقرير $TODAY موجود بالفعل — مفيش حاجة"; exit 0
           fi
           echo "تقرير $TODAY ناقص — بطلب تشغيل daily-monitor"
-          gh workflow run daily.yml --ref main || echo "طلب التشغيل فشل"
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/daily.yml/dispatches" \
+            -f ref=main || echo "طلب التشغيل فشل"
 
       - uses: actions/setup-python@v5
         with:
