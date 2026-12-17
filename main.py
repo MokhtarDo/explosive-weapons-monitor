@@ -506,7 +506,8 @@ def main() -> int:
         if os.path.exists(sent_marker):
             try:
                 info = json.load(open(sent_marker, encoding="utf-8"))
-                already_sent = info.get("date") == report_date
+                # الإرسال يتحسب «تم» بس لو حصل جوه نافذة التسليم 17:00Z–20:00Z
+                already_sent = (info.get("date") == report_date and bool(info.get("in_window")))
             except (ValueError, OSError):
                 already_sent = False
         if already_sent:
@@ -555,7 +556,9 @@ def main() -> int:
         if run_summary.get("telegram_sent"):
             try:
                 os.makedirs(os.path.join(ROOT, "state"), exist_ok=True)
+                utc_hour = datetime.now(timezone.utc).hour
                 json.dump({"date": report_date, "at": store.stamp(),
+                           "in_window": 17 <= utc_hour < 20,
                            "messages": run_summary.get("telegram_sent"),
                            "documents": run_summary.get("telegram_documents", 0)},
                           open(os.path.join(ROOT, "state", "last_sent.json"), "w", encoding="utf-8"),

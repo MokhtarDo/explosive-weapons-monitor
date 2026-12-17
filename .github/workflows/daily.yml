@@ -54,12 +54,22 @@ jobs:
           else
             echo "need_build=true" >> "$GITHUB_OUTPUT"
           fi
+          HOUR=$(date -u +%H)
+          if [ "$HOUR" -ge 17 ] && [ "$HOUR" -lt 20 ]; then
+            echo "in_window=true" >> "$GITHUB_OUTPUT"
+            echo "داخل نافذة التسليم (17:00Z–20:00Z)"
+          else
+            echo "in_window=false" >> "$GITHUB_OUTPUT"
+            echo "برّه نافذة التسليم — مفيش إرسال"
+          fi
           SENT_DATE=""
+          SENT_IN_WINDOW="false"
           if [ -f "state/last_sent.json" ]; then
             SENT_DATE=$(python -c "import json;print(json.load(open('state/last_sent.json')).get('date',''))" 2>/dev/null || echo "")
+            SENT_IN_WINDOW=$(python -c "import json;print(str(json.load(open('state/last_sent.json')).get('in_window',False)).lower())" 2>/dev/null || echo "false")
           fi
-          echo "آخر إرسال: ${SENT_DATE:-لا شيء}"
-          if [ "$SENT_DATE" = "$TODAY" ]; then
+          echo "آخر إرسال: ${SENT_DATE:-لا شيء} | داخل النافذة: $SENT_IN_WINDOW"
+          if [ "$SENT_DATE" = "$TODAY" ] && [ "$SENT_IN_WINDOW" = "true" ]; then
             echo "need_send=false" >> "$GITHUB_OUTPUT"
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
@@ -116,8 +126,8 @@ jobs:
           if [ -n "${{ github.event.inputs.date }}" ]; then EXTRA="$EXTRA --date ${{ github.event.inputs.date }}"; fi
           python main.py --pages-url "$PAGES_URL" --no-notify $EXTRA
 
-      - name: إرسال تليجرام (لو لسه ما اتبعتش النهاردة)
-        if: steps.guard.outputs.need_send == 'true' && github.event.inputs.notify != 'false'
+      - name: إرسال تليجرام (جوه نافذة التسليم ولو لسه ما اتبعتش)
+        if: steps.guard.outputs.need_send == 'true' && steps.guard.outputs.in_window == 'true' && github.event.inputs.notify != 'false'
         run: |
           EXTRA=""
           if [ -n "${{ github.event.inputs.date }}" ]; then EXTRA="$EXTRA --date ${{ github.event.inputs.date }}"; fi
