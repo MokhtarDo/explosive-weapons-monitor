@@ -94,10 +94,20 @@ jobs:
           git add data reports docs
           if git diff --staged --quiet; then
             echo "مفيش تغييرات النهاردة"
-          else
-            git commit -m "تحديث يومي $(date -u +%Y-%m-%d)"
-            git push
+            exit 0
           fi
+          git commit -m "تحديث يومي $(date -u +%Y-%m-%d)"
+          # لو حد دفع في نفس الوقت: نسحب ونعيد المحاولة بدل ما الدورة تفشل
+          for i in 1 2 3; do
+            if git pull --rebase --autostash -q && git push -q; then
+              echo "تم الدفع (محاولة $i)"
+              exit 0
+            fi
+            echo "محاولة $i فشلت، إعادة بعد ٥ ثوانٍ"
+            sleep 5
+          done
+          echo "تعذّر الدفع بعد 3 محاولات"
+          exit 1
 
       - name: رفع المخرجات كـartifacts
         uses: actions/upload-artifact@v4

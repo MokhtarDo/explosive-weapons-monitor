@@ -53,7 +53,16 @@ jobs:
           git add state reports/bot 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "مفيش تغييرات"
-          else
-            git commit -m "حالة أوامر تليجرام $(date -u +%Y-%m-%dT%H:%M)"
-            git push
+            exit 0
           fi
+          git commit -m "حالة أوامر تليجرام $(date -u +%Y-%m-%dT%H:%M)"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash -q && git push -q; then
+              echo "تم الدفع (محاولة $i)"
+              exit 0
+            fi
+            echo "محاولة $i فشلت، إعادة بعد ٥ ثوانٍ"
+            sleep 5
+          done
+          echo "تعذّر الدفع بعد 3 محاولات"
+          exit 1
