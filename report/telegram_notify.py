@@ -24,18 +24,30 @@ def _esc(text) -> str:
     return html.escape(str(text if text is not None else ""), quote=False)
 
 
-def _incident_line(index: int, row: dict) -> str:
-    """سطر واحد لكل واقعة: الدولة | المكان | التاريخ | القتلى | المصابين | نوع الذخيرة | اللي اتضرر | اللينك."""
+def _incident_line(index: int, row: dict, report_date: str = "") -> str:
+    """سطر واحد لكل واقعة: الدولة — المكان | التاريخ (لو مش يوم التقرير) | القتلى | المصابين | الذخيرة | اللي اتضرر | اللينك."""
     country = _esc(row.get("country") or "غير محدد")
-    place = _esc(row.get("location") or "غير محدد")
-    date = _esc(row.get("date") or "")
-    killed = f"{row['killed']}" if row.get("killed") is not None else "-"
-    injured = f"{row['injured']}" if row.get("injured") is not None else "-"
-    munition = _esc(row.get("munition") or "غير محدد")
-    impact = _esc(row.get("impact") or "غير محدد")
+    place = row.get("location") or ""
+    head = f"<b>{index})</b> {country}"
+    if place and place != "غير محدد":
+        head += f" — {_esc(place)}"
+    parts = []
+    if row.get("date") and row.get("date") != report_date:
+        parts.append(_esc(row["date"]))
+    if row.get("killed") is not None:
+        parts.append(f"{row['killed']} قتيل")
+    if row.get("injured") is not None:
+        parts.append(f"{row['injured']} مصاب")
+    munition = row.get("munition") or ""
+    if munition and munition != "غير محدد":
+        parts.append(_esc(munition))
+    impact = row.get("impact") or ""
+    if impact and impact != "غير محدد":
+        parts.append(_esc(impact))
     source = _esc(row.get("source_name") or "المصدر")
-    link = f"<a href=\"{_esc(row.get('url',''))}\">{source}</a>" if row.get("url") else "بدون لينك"
-    return f"<b>{index})</b> {country} | {place} | {date} | {killed} قتيل | {injured} مصاب | {munition} | {impact} | {link}"
+    if row.get("url"):
+        parts.append(f"<a href=\"{_esc(row['url'])}\">{source}</a>")
+    return head + (" | " + " | ".join(parts) if parts else "")
 
 
 def build_messages(date: str, day_rows: list[dict], totals: dict, links: dict,
@@ -76,7 +88,7 @@ def build_messages(date: str, day_rows: list[dict], totals: dict, links: dict,
     messages: list[str] = []
     current = "\n".join(head)
     for i, row in enumerate(day_rows, start=1):
-        block = "\n" + _incident_line(i, row)
+        block = "\n" + _incident_line(i, row, date)
         if len(current) + len(block) > MAX_LEN:
             messages.append(current)
             current = f"<b>تكملة وقائع {_esc(date)} ({i}–)</b>"
