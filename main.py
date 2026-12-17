@@ -348,7 +348,10 @@ def main() -> int:
     os.makedirs(site_reports, exist_ok=True)
     import shutil
     for src_path in (docx_path, xlsx_path, cards_world_path, cards_arab_path):
-        shutil.copy2(src_path, os.path.join(site_reports, os.path.basename(src_path)))
+        if os.path.exists(src_path):
+            shutil.copy2(src_path, os.path.join(site_reports, os.path.basename(src_path)))
+        else:
+            log.warning("ملف مش موجود للنشر على الصفحة: %s", src_path)
 
     csv_day = os.path.join(data_dir, "daily", f"{report_date}.csv")
     json_day = os.path.join(data_dir, "daily", f"{report_date}.json")
@@ -411,10 +414,32 @@ def main() -> int:
         "xlsx": f"{base}/reports/report-{report_date}.xlsx" if base else "",
         "csv": f"{base}/data/{report_date[:4]}.json" if base else "",
     }
+    # ---------- التقرير الشهري (من يوم 28 في الشهر) ----------
+    monthly_notice = ""
+    if int(report_date[8:10]) >= 28:
+        month = report_date[:7]
+        mrows = store.month_rows(conn, month)
+        marab = [r for r in mrows if r.get("country_code") in ARAB_STATES]
+        mcounts = store.verify_counts(conn, month)
+        for tag, sub, mtitle in (
+            ("world", mrows, f"تقرير شهري — العالم — شهر {month}"),
+            ("arab", marab, f"تقرير شهري — الدول العربية الـ٢٢ — شهر {month}"),
+        ):
+            mpath = os.path.join(reports_dir, f"monthly-{tag}-{month}.docx")
+            docx_report.build(month, sub, _totals_for(sub), by_country_year, [], cfg, mpath,
+                              title_ar=mtitle, scope_ar="للشهر", verify_counts=mcounts)
+            site_m = os.path.join(site_dir, "reports", os.path.basename(mpath))
+            os.makedirs(os.path.dirname(site_m), exist_ok=True)
+            import shutil as _sh
+            _sh.copy2(mpath, site_m)
+        monthly_notice = (f"التقرير الشهري لشهر {month} جاهز — عالم: {len(mrows)} واقعة، "
+                          f"عربي: {len(marab)} واقعة.")
+        log.info(monthly_notice)
+
     html_report.build(
         report_date, day_rows, year_rows, totals, by_country_year, day_list[-30:], cfg,
         os.path.join(site_dir, "index.html"), by_month=by_month_year, month_pages=month_list,
-        pending_rows=pending_rows, restored_rows=restored_rows,
+        pending_rows=pending_rows, restored_rows=restored_rows, notice=monthly_notice,
         files={"docx": f"reports/report-{report_date}.docx",
                "xlsx": f"reports/report-{report_date}.xlsx",
                "csv": f"data/{report_date[:4]}.json"},

@@ -56,6 +56,7 @@
     <div class="card"><b>{{ year_countries }}</b><span>دول السنة</span></div>
   </div>
 
+  {% if notice %}<p class="notice">{{ notice }}</p>{% endif %}
   <h2 class="sec">العداد التراكمي لكل دولة — من 1 يناير {{ year }} لحد النهاردة ({{ year_incidents }} واقعة)</h2>
   <table class="sortable" id="ct">
     <thead><tr>
