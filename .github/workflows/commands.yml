@@ -34,10 +34,14 @@ jobs:
           HOUR=$(date -u +%H)
           echo "تاريخ القاهرة: $TODAY | الساعة UTC: $HOUR"
           if [ "$HOUR" -lt 18 ]; then echo "لسه قبل 18:00Z — مفيش حاجة"; exit 0; fi
-          if [ -f "data/daily/$TODAY.json" ] && [ -f "reports/report-$TODAY.docx" ]; then
-            echo "تقرير $TODAY موجود بالفعل — مفيش حاجة"; exit 0
+          SENT_DATE=""
+          if [ -f "state/last_sent.json" ]; then
+            SENT_DATE=$(python -c "import json;print(json.load(open('state/last_sent.json')).get('date',''))" 2>/dev/null || echo "")
           fi
-          echo "تقرير $TODAY ناقص — بطلب تشغيل daily-monitor"
+          if [ "$SENT_DATE" = "$TODAY" ]; then
+            echo "اتبعث لمحمد النهاردة ($TODAY) — مفيش حاجة"; exit 0
+          fi
+          echo "لسه ما اتبعتش النهاردة — بطلب تشغيل daily-monitor"
           gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/daily.yml/dispatches" \
             -f ref=main || echo "طلب التشغيل فشل"
 

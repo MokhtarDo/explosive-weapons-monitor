@@ -6,10 +6,10 @@ name: daily-monitor
 
 on:
   schedule:
-    - cron: "0 18 * * *"     # 18:00 UTC = 08:00 مساءً بتوقيت القاهرة (الأساسي)
-    - cron: "7 18 * * *"     # احتياطي 0 — GitHub بيزحم الدقايق :00 فأحيانًا بيسقطها
-    - cron: "20 18 * * *"    # احتياطي 1 لو الأساسي اتأخر أو اتسقط
-    - cron: "45 18 * * *"    # احتياطي 2
+    - cron: "30 17 * * *"    # 17:30 UTC = 07:30 م القاهرة (الأساسي — الـcron بيتأخر ~30-40 دقيقة فبيوصل 8)
+    - cron: "0 18 * * *"     # احتياطي 1
+    - cron: "20 18 * * *"    # احتياطي 2
+    - cron: "45 18 * * *"    # احتياطي 3
   workflow_dispatch:          # تشغيل يدوي من تبويب Actions
     inputs:
       date:
@@ -44,20 +44,26 @@ jobs:
       - name: تنزيل الريبو
         uses: actions/checkout@v4
 
-      - name: هل تقرير النهاردة اتعمل بالفعل؟
+      - name: هل محتاجين نبني؟ وهل محتاجين نبعت؟
         id: guard
         run: |
           TODAY=$(TZ=Africa/Cairo date +%F)
           echo "تاريخ القاهرة: $TODAY"
-          if [ -n "${{ github.event.inputs.date }}" ]; then
-            echo "تشغيل يدوي بتاريخ محدد — منعملش فحص التكرار"
-            echo "skip=false" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
           if [ -f "data/daily/$TODAY.json" ] && [ -f "reports/report-$TODAY.docx" ]; then
-            echo "تقرير $TODAY موجود بالفعل — الخروج من غير أي شغل"
+            echo "need_build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "need_build=true" >> "$GITHUB_OUTPUT"
+          fi
+          SENT_DATE=""
+          if [ -f "state/last_sent.json" ]; then
+            SENT_DATE=$(python -c "import json;print(json.load(open('state/last_sent.json')).get('date',''))" 2>/dev/null || echo "")
+          fi
+          echo "آخر إرسال: ${SENT_DATE:-لا شيء}"
+          if [ "$SENT_DATE" = "$TODAY" ]; then
+            echo "need_send=false" >> "$GITHUB_OUTPUT"
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
+            echo "need_send=true" >> "$GITHUB_OUTPUT"
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
 
@@ -103,13 +109,19 @@ jobs:
                   print(method, "فشل:", exc)
           PY
 
-      - name: تشغيل الدورة اليومية
-        if: steps.guard.outputs.skip != 'true'
+      - name: بناء التقارير (بدون إرسال)
+        if: steps.guard.outputs.need_build == 'true'
         run: |
           EXTRA=""
           if [ -n "${{ github.event.inputs.date }}" ]; then EXTRA="$EXTRA --date ${{ github.event.inputs.date }}"; fi
-          if [ "${{ github.event.inputs.notify }}" = "false" ]; then EXTRA="$EXTRA --no-notify"; fi
-          python main.py --pages-url "$PAGES_URL" $EXTRA
+          python main.py --pages-url "$PAGES_URL" --no-notify $EXTRA
+
+      - name: إرسال تليجرام (لو لسه ما اتبعتش النهاردة)
+        if: steps.guard.outputs.need_send == 'true' && github.event.inputs.notify != 'false'
+        run: |
+          EXTRA=""
+          if [ -n "${{ github.event.inputs.date }}" ]; then EXTRA="$EXTRA --date ${{ github.event.inputs.date }}"; fi
+          python main.py --reports-only --pages-url "$PAGES_URL" $EXTRA
 
       - name: حفظ التغييرات في الريبو
         if: steps.guard.outputs.skip != 'true'
