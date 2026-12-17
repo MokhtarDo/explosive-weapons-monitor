@@ -64,6 +64,8 @@ def impact_quote(text: str, max_len: int = 250) -> str:
         if any(k in s for k in NO_INFO_MARKERS):
             continue
         s = re.sub(r"^[\s\d/:.,،\-–—()]*?(?=[\u0621-\u064aA-Za-z])", "", s).strip()
+        s = re.sub(r"^(?:ال\S+\s+)?\d{1,2}\s+\S+(?:\s+\S+)?\s+\d{4}\s*(?:ساعة\s*\d{1,2}:\d{2})?\s*(?:سريع)?[:\-–—]?\s*", "", s).strip()
+        s = re.sub(r"^(?:سريع|عاجل)\s*[:\-–—]\s*", "", s).strip()
         if len(s) < 25:
             continue
         if not any(w.lower() in low for w in STRONG_IMPACT):

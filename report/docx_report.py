@@ -20,7 +20,7 @@ from docx.shared import Cm, Pt, RGBColor
 from .docx_helpers import add_hyperlink, add_paragraph, rtl_paragraph, set_section_rtl, shade_cell, table_rtl
 
 COLS = ["التاريخ", "الدولة", "المكان", "الطرف", "نوع الذخيرة", "قتلى", "مصابين", "الأثر", "المصدر"]
-WIDTHS_CM = [2.6, 2.0, 2.2, 2.6, 2.6, 1.2, 1.5, 4.6, 8.0]
+WIDTHS_CM = [2.6, 1.9, 2.1, 2.5, 2.5, 1.2, 1.9, 4.6, 8.0]
 MONTH_NAMES = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
                "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 
@@ -90,7 +90,7 @@ def _add_table(doc, rows: list[dict], font: str, b_size: int) -> None:
         cell.text = ""
         p = cell.paragraphs[0]
         p.add_run(head)
-        rtl_paragraph(p, size=b_size - 6, bold=True, font=font, align=WD_ALIGN_PARAGRAPH.CENTER)
+        rtl_paragraph(p, size=7.5, bold=True, font=font, align=WD_ALIGN_PARAGRAPH.CENTER)
         shade_cell(cell)
     _repeat_header(header)
 
