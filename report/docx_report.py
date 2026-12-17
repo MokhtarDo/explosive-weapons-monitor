@@ -20,7 +20,7 @@ from docx.shared import Cm, Pt, RGBColor
 from .docx_helpers import add_hyperlink, add_paragraph, rtl_paragraph, set_section_rtl, shade_cell, table_rtl
 
 COLS = ["التاريخ", "الدولة", "المكان", "الطرف", "نوع الذخيرة", "قتلى", "مصابين", "الأثر", "المصدر"]
-WIDTHS_CM = [2.5, 1.9, 2.1, 2.5, 2.6, 1.4, 1.6, 2.9, 9.8]
+WIDTHS_CM = [2.3, 1.8, 1.9, 2.2, 2.2, 1.1, 1.3, 5.4, 9.1]
 MONTH_NAMES = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
                "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 
@@ -42,7 +42,7 @@ def _row_values(row: dict) -> list[str]:
         row.get("munition", ""),
         row.get("killed") if row.get("killed") is not None else "-",
         row.get("injured") if row.get("injured") is not None else "-",
-        row.get("impact", ""),
+        (row.get("impact") or "")[:130],
     ]
 
 
@@ -166,9 +166,16 @@ def build(date: str, rows: list[dict], totals: dict, by_country: list[dict],
         f"في {totals.get('year_countries', 0)} دولة.",
         size=b_size, font=font,
     )
-    if by_country:
-        counts = " | ".join(f"{c.get('country')} {c.get('incidents')}" for c in by_country if c.get("incidents"))
+    known = [c for c in by_country if c.get("incidents") and (c.get("country_code") or "").strip()
+             and c.get("country") not in ("غير محدد", "")]
+    unknown_n = sum(c.get("incidents", 0) for c in by_country
+                    if not (c.get("country_code") or "").strip() or c.get("country") in ("غير محدد", ""))
+    if known:
+        counts = " | ".join(f"{c.get('country')} {c.get('incidents')}" for c in known)
         add_paragraph(doc, f"عداد الدول: {counts}", size=b_size - 2, font=font)
+    if unknown_n:
+        add_paragraph(doc, f"وقائع بدون بلد محدد: {unknown_n} (مش محسوبة في عداد الدول)",
+                      size=b_size - 2, font=font)
     add_paragraph(
         doc,
         "كل صف فيه لينك مصدره كامل وظاهر. الخانة الفاضية معناها إن المصدر مذكرش الرقم. "

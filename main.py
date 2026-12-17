@@ -458,6 +458,11 @@ def main() -> int:
         )
         run_summary["telegram_messages"] = len(messages)
         # الملفات الأول عشان تبقى فوق الرسائل (مع أول رسالة)
+        pause_file = os.path.join(ROOT, "state", "send_paused.txt")
+        if os.path.exists(pause_file):
+            run_summary["telegram_skipped"] = "الإرسال متوقف مؤقتًا (state/send_paused.txt)"
+            log.info("الإرسال متوقف مؤقتًا — مش هبعت أي ملف أو رسالة")
+            tg_cfg = dict(tg_cfg, send_documents=False)
         if tg_cfg.get("send_documents", True):
             sent_docs = 0
             doc_log: list[dict] = []
