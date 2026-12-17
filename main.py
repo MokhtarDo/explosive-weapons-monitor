@@ -341,9 +341,6 @@ def main() -> int:
             for r in sorted(fresh, key=lambda r: (r.get("killed") or 0), reverse=True)[:5]
         ],
     }
-    os.makedirs(os.path.join(data_dir, "runs"), exist_ok=True)
-    with open(os.path.join(data_dir, "runs", f"{run_id}.json"), "w", encoding="utf-8") as fh:
-        json.dump(run_summary, fh, ensure_ascii=False, indent=1)
 
     if not args.no_notify:
         tg_cfg = cfg.get("telegram", {})
@@ -365,6 +362,10 @@ def main() -> int:
                     xlsx_path, f"بيانات {report_date} — Excel") else 0
             run_summary["telegram_documents"] = sent_docs
         run_summary["telegram_sent"] = telegram_notify.send(messages)
+
+    os.makedirs(os.path.join(data_dir, "runs"), exist_ok=True)
+    with open(os.path.join(data_dir, "runs", f"{run_id}.json"), "w", encoding="utf-8") as fh:
+        json.dump(run_summary, fh, ensure_ascii=False, indent=1)
 
     print(json.dumps(run_summary, ensure_ascii=False, indent=1))
     conn.close()
