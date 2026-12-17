@@ -13,9 +13,12 @@ import os
 
 import requests
 
+from extract.dedupe import normalize_url
+
 log = logging.getLogger(__name__)
 
 MAX_LEN = 3800
+MAX_URL_LEN = 120   # فوق كده الرابط بيعطّل الرسالة، فبنستخدم رابط صفحة اليوم
 _CHAT_ID_CACHE: str | None = None          # أقل من حد تليجرام (4096) عشان الأمان
 # مفيش حد أقصى لعدد الرسائل: كل وقائع اليوم بتتبعت، لو طالت بتتقسم على رسائل متتالية
 
@@ -50,8 +53,27 @@ def _incident_line(index: int, row: dict, report_date: str = "") -> str:
     return head + (" | " + " | ".join(parts) if parts else "")
 
 
+def _line_compact(index: int, row: dict, page_url: str = "") -> str:
+    """سطر مختصر: الدولة | المكان | القتلى | نوع الذخيرة | لينك."""
+    country = _esc(row.get("country") or "غير محدد")
+    place = _esc(row.get("location") or "غير محدد")
+    killed = f"{row['killed']} قتيل" if row.get("killed") is not None else "قتلى غير مسجلين"
+    munition = row.get("munition") or "غير محدد"
+    munition = _esc(munition) if munition != "غير محدد" else "ذخيرة غير محددة"
+    url = normalize_url(row.get("url") or "")
+    label = _esc(row.get("source_name") or "المصدر")
+    if not url:
+        link = "بدون لينك"
+    elif len(url) > MAX_URL_LEN and page_url:
+        link = f"<a href=\"{_esc(page_url)}#i{index}\">الواقعة والمصدر</a>"
+    else:
+        link = f"<a href=\"{_esc(url)}\">{label}</a>"
+    return f"<b>{index})</b> {country} | {place} | {killed} | {munition} | {link}"
+
+
 def build_messages(date: str, day_rows: list[dict], totals: dict, links: dict,
-                   by_country: list[dict] | None = None) -> list[str]:
+                   by_country: list[dict] | None = None, mode: str = "compact",
+                   page_url: str = "", max_messages: int = 0) -> list[str]:
     """رسالة أولى بعدد اليوم وروابط الملفات، وبعدها كل الوقائع موزّعة على رسائل متتالية."""
     head = [
         f"<b>رصد الأسلحة المتفجرة — {_esc(date)}</b>",
@@ -87,15 +109,23 @@ def build_messages(date: str, day_rows: list[dict], totals: dict, links: dict,
 
     messages: list[str] = []
     current = "\n".join(head)
+    truncated = False
     for i, row in enumerate(day_rows, start=1):
-        block = "\n" + _incident_line(i, row, date)
+        line = _line_compact(i, row, page_url) if mode == "compact" else _incident_line(i, row, date)
+        block = "\n" + line
         if len(current) + len(block) > MAX_LEN:
             messages.append(current)
+            if max_messages and len(messages) >= max_messages:
+                truncated = True
+                break
             current = f"<b>تكملة وقائع {_esc(date)} ({i}–)</b>"
         current += block
+    if truncated:
+        messages[-1] += "\n… باقي الوقائع في ملف الورد المرفق."
     if not day_rows:
-        current += "\nمفيش وقائع مطابقة للمعايير النهاردة."
-    messages.append(current)
+        messages.append(current + "\nمفيش وقائع مطابقة للمعايير النهاردة.")
+    elif not truncated:
+        messages.append(current)
     return messages
 
 
@@ -158,6 +188,32 @@ def send_text(message: str) -> bool:
         return True
     except requests.RequestException as exc:
         log.error("فشل إرسال تليجرام: %s", exc)
+        return False
+
+
+def send_document(path: str, caption: str = "") -> bool:
+    """بيبعت ملف (ورد/إكسل) على نفس الشات كمرفق."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if not token or not os.path.exists(path):
+        return False
+    chat_id = resolve_chat_id(token)
+    if not chat_id:
+        return False
+    try:
+        with open(path, "rb") as fh:
+            resp = requests.post(
+                f"https://api.telegram.org/bot{token}/sendDocument",
+                data={"chat_id": chat_id, "caption": caption[:900]},
+                files={"document": (os.path.basename(path), fh)},
+                timeout=120,
+            )
+        if resp.status_code != 200:
+            log.error("تليجرام رفض الملف %s: %s %s", os.path.basename(path), resp.status_code, resp.text[:200])
+            return False
+        log.info("تم إرسال الملف %s", os.path.basename(path))
+        return True
+    except requests.RequestException as exc:
+        log.error("فشل إرسال الملف %s: %s", path, exc)
         return False
 
 

@@ -100,7 +100,7 @@
     </thead>
     <tbody>
       {% for r in rows %}
-      <tr data-country="{{ r.country }}">
+      <tr id="i{{ loop.index }}" data-country="{{ r.country }}">
         <td>{{ r.country }}</td>
         <td>{{ r.date }}</td>
         <td class="hide-sm">{{ r.location }}</td>
