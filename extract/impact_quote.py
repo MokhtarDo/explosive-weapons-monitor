@@ -26,6 +26,10 @@ REJECT_IF_STATEMENT = [
     "طالب", "دعا", "أكد", "اكد", "شدد", "ناشد", "قال إن", "قال ان", "بيان", "صرح", "أعلن", "اعلن",
     "متابعة", "تتابع", "متابع", "أخبار", "اخبار", "حذر", "أشار", "اشار", "أوضح", "اوضح",
 ]
+NO_INFO_MARKERS = [
+    "لم تتوفر", "لم يُعرف", "لم يعرف", "لم يتسن", "لم يتسنَّ", "لم ترد معلومات", "لم يذكر",
+    "لم تعلن", "لم يصدر", "لم يتضح", "no information", "not immediately known",
+]
 BAD_MARKERS = [
     "menu", "الرئيسية", "منوعات", "رياضة", "ثقافة", "تسجيل الدخول", "اشترك", "اقرأ أيضا",
     "اقرأ أيضاً", "الأكثر قراءة", "تخطي إلى المحتوى", "تخطى إلى المحتوى", "أخبار محلية",
@@ -36,6 +40,12 @@ BAD_MARKERS = [
     "Top news", "Kremlin says", "list of 4 items", "احتجاج", "تقارير فيديو",
     "سفيرة بريطانيا", "حمزة مصطفى", "وزير الإسكان",
 ]
+INCIDENT_VERBS = [
+    "أسفر", "اسفر", "أدى", "ادى", "قتل", "قتلت", "قُتل", "أصاب", "اصاب", "دُمّر", "دمر", "دمّرت",
+    "انهار", "سقط", "استهدف", "استهدفت", "أوقع", "اوقع", "خلف", "خلفت", "تضرر", "تضررت",
+    "killed", "injured", "destroyed", "damaged", "hit", "struck", "wounded", "razed", "flattened",
+]
+_DATE_PREFIX = re.compile(r"^\s*(?:\d{4}/\d{1,2}/\d{1,2}|\d{1,2}/\d{1,2}/\d{4}|\d{1,2}:\d{2}|0\s)")
 _SPLIT = re.compile(r"(?<=[.!؟])\s+|\n+|؛")
 
 
@@ -51,6 +61,11 @@ def impact_quote(text: str, max_len: int = 250) -> str:
         low = s.lower()
         if any(b.lower() in low for b in BAD_MARKERS):
             continue
+        if any(k in s for k in NO_INFO_MARKERS):
+            continue
+        s = re.sub(r"^[\s\d/:.,،\-–—()]*?(?=[\u0621-\u064aA-Za-z])", "", s).strip()
+        if len(s) < 25:
+            continue
         if not any(w.lower() in low for w in STRONG_IMPACT):
             continue
         if any(k in s for k in REJECT_IF_STATEMENT) and not any(
@@ -59,7 +74,11 @@ def impact_quote(text: str, max_len: int = 250) -> str:
             continue
         if len(s.split()) < 6:
             continue
-        if re.match(r"^\s*\d{1,2}:\d{2}", s):
+        if _DATE_PREFIX.match(s):
+            continue
+        if "|" in s or "::" in s:
+            continue
+        if not any(v in s for v in INCIDENT_VERBS) and not re.search(r"\d", s):
             continue
         out = s[:max_len].strip()
         arabic = sum(1 for ch in out if "\u0600" <= ch <= "\u06ff")
