@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import os
+from urllib.parse import unquote
 
 from docx import Document
 from docx.enum.section import WD_ORIENT
@@ -115,16 +116,17 @@ def _add_table(doc, rows: list[dict], font: str, b_size: int) -> None:
         url = row.get("url") or ""
         if url:
             p2 = cell.add_paragraph()
-            # مسافات عرض صفر عشان اللينك الطويل يتكسر في الوورد من غير ما يتقص
-            display = "\u200b".join(url[i:i + 40] for i in range(0, len(url), 40))
-            add_hyperlink(p2, url, display, size=b_size - 7, font=font)
+            # بنعرض اللينك مفكوك التشفير عشان يبقى مفهوم، والهدف اللي بيتضغط عليه هو اللينك الأصلي
+            shown = unquote(url)
+            display = "\u200b".join(shown[i:i + 40] for i in range(0, len(shown), 40))
+            add_hyperlink(p2, url, display, size=b_size - 8 if len(shown) > 90 else b_size - 7, font=font)
 
     _fix_layout(table, WIDTHS_CM)
 
 
 def build(date: str, rows: list[dict], totals: dict, by_country: list[dict],
           sources: list[dict], cfg: dict, out_path: str, title_ar: str = "",
-          subtitle_ar: str = "") -> str:
+          subtitle_ar: str = "", scope_ar: str = "") -> str:
     rep = cfg.get("report", {})
     font = rep.get("font_name", "Arial")
     h_size = rep.get("heading_size", 16)
@@ -148,15 +150,16 @@ def build(date: str, rows: list[dict], totals: dict, by_country: list[dict],
                       color=RGBColor(0x55, 0x55, 0x55))
     add_paragraph(doc, f"تقرير يوم {date}", size=h_size, bold=True, font=font,
                   align=WD_ALIGN_PARAGRAPH.CENTER)
+    scope = f" ({scope_ar})" if scope_ar else ""
     add_paragraph(
         doc,
-        f"وقائع اليوم: {totals.get('day_incidents', 0)} — قتلى اليوم: {totals.get('day_killed', 0)} — "
-        f"مصابين اليوم: {totals.get('day_injured', 0)} — دول اليوم: {totals.get('day_countries', 0)}",
+        f"وقائع اليوم{scope}: {totals.get('day_incidents', 0)} — قتلى اليوم{scope}: {totals.get('day_killed', 0)} — "
+        f"مصابين اليوم{scope}: {totals.get('day_injured', 0)} — دول اليوم{scope}: {totals.get('day_countries', 0)}",
         size=b_size, font=font,
     )
     add_paragraph(
         doc,
-        f"العداد التراكمي لسنة {date[:4]}: {totals.get('year_incidents', 0)} واقعة، "
+        f"العداد التراكمي{scope} لسنة {date[:4]}: {totals.get('year_incidents', 0)} واقعة، "
         f"{totals.get('year_killed', 0)} قتيل، {totals.get('year_injured', 0)} مصاب، "
         f"في {totals.get('year_countries', 0)} دولة.",
         size=b_size, font=font,

@@ -279,13 +279,15 @@ def main() -> int:
     year_all_rows = year_rows                      # كل وقائع السنة لحد النهاردة
     arab_year_rows = [r for r in year_all_rows if r.get("country_code") in ARAB_STATES]
     arab_year_by_country = [c for c in by_country_year if c.get("country_code") in ARAB_STATES]
+    arab_day_rows = [r for r in day_rows if r.get("country_code") in ARAB_STATES]
 
-    def _totals_for(rows: list[dict]) -> dict:
+    def _totals_for(rows: list[dict], day_subset: list[dict] | None = None) -> dict:
+        d = day_rows if day_subset is None else day_subset
         return {
-            "day_incidents": len(day_rows),
-            "day_killed": sum(r.get("killed") or 0 for r in day_rows),
-            "day_injured": sum(r.get("injured") or 0 for r in day_rows),
-            "day_countries": len({r.get("country_code") for r in day_rows if r.get("country_code")}),
+            "day_incidents": len(d),
+            "day_killed": sum(r.get("killed") or 0 for r in d),
+            "day_injured": sum(r.get("injured") or 0 for r in d),
+            "day_countries": len({r.get("country_code") for r in d if r.get("country_code")}),
             "year_incidents": len(rows),
             "year_killed": sum(r.get("killed") or 0 for r in rows),
             "year_injured": sum(r.get("injured") or 0 for r in rows),
@@ -296,12 +298,12 @@ def main() -> int:
     cards_arab_path = os.path.join(reports_dir, f"cards-arab-{report_date}-cumulative.docx")
     docx_report.build(
         report_date, year_all_rows, _totals_for(year_all_rows), by_country_year, [], cfg,
-        cards_world_path,
+        cards_world_path, scope_ar="لكل دول العالم",
         title_ar=f"رصد الأسلحة المتفجرة — تقرير تراكمي لكل دول العالم (1 يناير {report_date[:4]} — {report_date})",
     )
     docx_report.build(
-        report_date, arab_year_rows, _totals_for(arab_year_rows), arab_year_by_country, [], cfg,
-        cards_arab_path,
+        report_date, arab_year_rows, _totals_for(arab_year_rows, arab_day_rows), arab_year_by_country, [], cfg,
+        cards_arab_path, scope_ar="للدول العربية",
         title_ar=f"رصد الأسلحة المتفجرة — تقرير تراكمي للدول العربية الـ٢٢ (1 يناير {report_date[:4]} — {report_date})",
     )
 

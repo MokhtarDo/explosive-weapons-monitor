@@ -93,10 +93,26 @@ def log_run(conn: sqlite3.Connection, run: dict) -> None:
     conn.commit()
 
 
+VERIFIED_SQL = "(verify_status IN ('verified','corrected'))"
+
+
 def _rows(conn: sqlite3.Connection, where: str, params: tuple) -> list[dict]:
     cur = conn.execute(
-        f"SELECT * FROM incidents WHERE {where} ORDER BY date DESC, killed DESC, id DESC", params
+        "SELECT * FROM incidents WHERE " + where + " AND " + VERIFIED_SQL +
+        " ORDER BY date DESC, killed DESC, id DESC", params
     )
+    return [dict(r) for r in cur.fetchall()]
+
+
+def pending_rows(conn: sqlite3.Connection, date: str = "") -> list[dict]:
+    """وقائع محتاجة مراجعة (مش داخلة في العدادات)."""
+    where = "verify_status = 'needs_review'"
+    params: tuple = ()
+    if date:
+        where += " AND date = ?"
+        params = (date,)
+    cur = conn.execute(
+        "SELECT * FROM incidents WHERE " + where + " ORDER BY date DESC, killed DESC, id DESC", params)
     return [dict(r) for r in cur.fetchall()]
 
 
@@ -115,21 +131,19 @@ def month_rows(conn: sqlite3.Connection, month: str) -> list[dict]:
 
 def available_months(conn: sqlite3.Connection) -> list[dict]:
     cur = conn.execute(
-        """SELECT substr(date,1,7) AS month, COUNT(*) AS incidents,
-                  COALESCE(SUM(killed),0) AS killed, COALESCE(SUM(injured),0) AS injured
-           FROM incidents GROUP BY month ORDER BY month DESC"""
+        "SELECT substr(date,1,7) AS month, COUNT(*) AS incidents, "
+        "COALESCE(SUM(killed),0) AS killed, COALESCE(SUM(injured),0) AS injured "
+        "FROM incidents WHERE " + VERIFIED_SQL + " GROUP BY month ORDER BY month DESC"
     )
     return [dict(r) for r in cur.fetchall()]
 
 
 def totals(conn: sqlite3.Connection, year: str) -> dict:
     row = conn.execute(
-        """SELECT COUNT(*) AS incidents,
-                  COALESCE(SUM(killed),0) AS killed,
-                  COALESCE(SUM(injured),0) AS injured,
-                  COUNT(DISTINCT country_code) AS countries,
-                  COALESCE(SUM(CASE WHEN url IS NOT NULL AND url <> '' THEN 1 ELSE 0 END),0) AS with_source
-           FROM incidents WHERE substr(date,1,4) = ?""",
+        "SELECT COUNT(*) AS incidents, COALESCE(SUM(killed),0) AS killed, "
+        "COALESCE(SUM(injured),0) AS injured, COUNT(DISTINCT country_code) AS countries, "
+        "COALESCE(SUM(CASE WHEN url IS NOT NULL AND url <> '' THEN 1 ELSE 0 END),0) AS with_source "
+        "FROM incidents WHERE substr(date,1,4) = ? AND " + VERIFIED_SQL,
         (year,),
     ).fetchone()
     return dict(row)
@@ -137,22 +151,30 @@ def totals(conn: sqlite3.Connection, year: str) -> dict:
 
 def totals_for_day(conn: sqlite3.Connection, date: str) -> dict:
     row = conn.execute(
-        """SELECT COUNT(*) AS incidents,
-                  COALESCE(SUM(killed),0) AS killed,
-                  COALESCE(SUM(injured),0) AS injured,
-                  COUNT(DISTINCT country_code) AS countries
-           FROM incidents WHERE date = ?""",
+        "SELECT COUNT(*) AS incidents, COALESCE(SUM(killed),0) AS killed, "
+        "COALESCE(SUM(injured),0) AS injured, COUNT(DISTINCT country_code) AS countries "
+        "FROM incidents WHERE date = ? AND " + VERIFIED_SQL,
         (date,),
     ).fetchone()
     return dict(row)
 
 
+def verify_counts(conn: sqlite3.Connection, year: str = "") -> dict:
+    """عدادات المراجعة: متأكد / متصحح / محتاج مراجعة / متشال."""
+    where = "substr(date,1,4) = ?" if year else "1=1"
+    params: tuple = (year,) if year else ()
+    cur = conn.execute(
+        "SELECT COALESCE(verify_status,'unverified') AS st, COUNT(*) AS n "
+        "FROM incidents WHERE " + where + " GROUP BY st", params)
+    return {r["st"]: r["n"] for r in cur.fetchall()}
+
+
 def by_country_for_day(conn: sqlite3.Connection, date: str) -> list[dict]:
     cur = conn.execute(
-        """SELECT country, country_code, COUNT(*) AS incidents,
-                  COALESCE(SUM(killed),0) AS killed, COALESCE(SUM(injured),0) AS injured
-           FROM incidents WHERE date = ?
-           GROUP BY country_code, country ORDER BY incidents DESC""",
+        "SELECT country, country_code, COUNT(*) AS incidents, "
+        "COALESCE(SUM(killed),0) AS killed, COALESCE(SUM(injured),0) AS injured "
+        "FROM incidents WHERE date = ? AND " + VERIFIED_SQL +
+        " GROUP BY country_code, country ORDER BY incidents DESC",
         (date,),
     )
     return [dict(r) for r in cur.fetchall()]
@@ -160,10 +182,10 @@ def by_country_for_day(conn: sqlite3.Connection, date: str) -> list[dict]:
 
 def by_country(conn: sqlite3.Connection, year: str) -> list[dict]:
     cur = conn.execute(
-        """SELECT country, country_code, COUNT(*) AS incidents,
-                  COALESCE(SUM(killed),0) AS killed, COALESCE(SUM(injured),0) AS injured
-           FROM incidents WHERE substr(date,1,4) = ?
-           GROUP BY country_code, country ORDER BY incidents DESC""",
+        "SELECT country, country_code, COUNT(*) AS incidents, "
+        "COALESCE(SUM(killed),0) AS killed, COALESCE(SUM(injured),0) AS injured "
+        "FROM incidents WHERE substr(date,1,4) = ? AND " + VERIFIED_SQL +
+        " GROUP BY country_code, country ORDER BY incidents DESC",
         (year,),
     )
     return [dict(r) for r in cur.fetchall()]
@@ -171,8 +193,9 @@ def by_country(conn: sqlite3.Connection, year: str) -> list[dict]:
 
 def by_day(conn: sqlite3.Connection, year: str) -> list[dict]:
     cur = conn.execute(
-        """SELECT date, COUNT(*) AS incidents, COALESCE(SUM(killed),0) AS killed
-           FROM incidents WHERE substr(date,1,4) = ? GROUP BY date ORDER BY date""",
+        "SELECT date, COUNT(*) AS incidents, COALESCE(SUM(killed),0) AS killed "
+        "FROM incidents WHERE substr(date,1,4) = ? AND " + VERIFIED_SQL +
+        " GROUP BY date ORDER BY date",
         (year,),
     )
     return [dict(r) for r in cur.fetchall()]
@@ -181,11 +204,21 @@ def by_day(conn: sqlite3.Connection, year: str) -> list[dict]:
 def by_month(conn: sqlite3.Connection, year: str) -> list[dict]:
     """عداد شهري للسنة: عدد الوقائع والقتلى والمصابين في كل شهر."""
     cur = conn.execute(
-        """SELECT substr(date,6,2) AS month, COUNT(*) AS incidents,
-                  COALESCE(SUM(killed),0) AS killed, COALESCE(SUM(injured),0) AS injured
-           FROM incidents WHERE substr(date,1,4) = ?
-           GROUP BY month ORDER BY month""",
+        "SELECT substr(date,6,2) AS month, COUNT(*) AS incidents, "
+        "COALESCE(SUM(killed),0) AS killed, COALESCE(SUM(injured),0) AS injured "
+        "FROM incidents WHERE substr(date,1,4) = ? AND " + VERIFIED_SQL +
+        " GROUP BY month ORDER BY month",
         (year,),
+    )
+    return [dict(r) for r in cur.fetchall()]
+
+
+def restored_rows(conn: sqlite3.Connection, report_date: str) -> list[dict]:
+    """وقائع قديمة (تاريخها أقدم من يوم التقرير) دخلت أو اترجعت النهاردة."""
+    cur = conn.execute(
+        "SELECT * FROM incidents WHERE date < ? AND substr(first_seen,1,10) = ? AND " + VERIFIED_SQL +
+        " ORDER BY date DESC, killed DESC",
+        (report_date, report_date),
     )
     return [dict(r) for r in cur.fetchall()]
 
