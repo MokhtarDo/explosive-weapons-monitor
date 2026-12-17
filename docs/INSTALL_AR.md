@@ -72,17 +72,20 @@ git push -u origin main
    - دوّر على `"chat":{"id":123456789` — الرقم ده هو `chat_id`.
    - (بديل: ابعت رسالة لـ **@userinfobot** وهيوريك الـid.)
 
-## الخطوة ٦: حط الأسرار في الريبو
+## الخطوة ٦: حط السر في الريبو (سرّ واحد بس)
 
 **Settings** → **Secrets and variables** → **Actions** → **New repository secret**:
 
-| Name | Value |
-|---|---|
-| `TELEGRAM_BOT_TOKEN` | التوكن من BotFather |
-| `TELEGRAM_CHAT_ID` | رقم المحادثة |
+| Name | Value | إجباري؟ |
+|---|---|---|
+| `TELEGRAM_BOT_TOKEN` | التوكن من BotFather | آه |
+| `TELEGRAM_CHAT_ID` | رقم المحادثة | **لأ** — التطبيق بيجيبه لوحده |
+| `RELIEFWEB_APPNAME` | appname مجاني من https://apidoc.reliefweb.int/#appname | لأ |
 
-اختياري (لو عايز ReliefWeb): اطلب `appname` مجاني من https://apidoc.reliefweb.int/#appname
-وحطه في سر اسمه `RELIEFWEB_APPNAME`.
+**إزاي بيجيبه لوحده؟** أول ما تحط `TELEGRAM_BOT_TOKEN` بس، التطبيق بينده `getUpdates`
+وبياخد آخر شات بعت للبوت `/start` ويبعت عليه. الشرط الوحيد: تكون فتحت البوت وبعتله `/start` مرة واحدة.
+
+لو عايز تحدّده انت (مثلًا جروب مش شات شخصي): ضيف `TELEGRAM_CHAT_ID` وهو اللي هيكسب.
 
 بعد كده شغّل الدورة تاني (**Run workflow**) — لازم توصلك رسالة على تليجرام فيها عدد وقائع اليوم
 وكل واقعة بسطر مع لينك مصدرها، ولينك ملف Word وExcel.

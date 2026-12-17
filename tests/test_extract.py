@@ -65,3 +65,32 @@ class TestFields(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestTelegramChatId(unittest.TestCase):
+    """اختبار استخراج chat id أوتوماتيك من getUpdates (لو السر مش موجود)."""
+
+    class _Resp:
+        def __init__(self, payload):
+            self._p = payload
+
+        def json(self):
+            return self._p
+
+    def test_picks_latest_update(self):
+        from unittest.mock import patch
+        import report.telegram_notify as tn
+
+        payload = {"ok": True, "result": [
+            {"update_id": 100, "message": {"chat": {"id": 111}}},
+            {"update_id": 105, "message": {"chat": {"id": 222}}},
+        ]}
+        with patch.object(tn.requests, "get", return_value=self._Resp(payload)):
+            self.assertEqual(tn._chat_id_from_updates("x:y"), "222")
+
+    def test_no_messages(self):
+        from unittest.mock import patch
+        import report.telegram_notify as tn
+
+        with patch.object(tn.requests, "get", return_value=self._Resp({"ok": True, "result": []})):
+            self.assertEqual(tn._chat_id_from_updates("x:y"), "")

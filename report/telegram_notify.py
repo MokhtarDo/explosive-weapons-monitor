@@ -15,7 +15,8 @@ import requests
 
 log = logging.getLogger(__name__)
 
-MAX_LEN = 3800          # أقل من حد تليجرام (4096) عشان الأمان
+MAX_LEN = 3800
+_CHAT_ID_CACHE: str | None = None          # أقل من حد تليجرام (4096) عشان الأمان
 # مفيش حد أقصى لعدد الرسائل: كل وقائع اليوم بتتبعت، لو طالت بتتقسم على رسائل متتالية
 
 
@@ -86,10 +87,47 @@ def build_messages(date: str, day_rows: list[dict], totals: dict, links: dict,
     return messages
 
 
+def _chat_id_from_updates(token: str) -> str:
+    """لو TELEGRAM_CHAT_ID مش موجود: بنجيب آخر شات بعت /start للبوت من getUpdates."""
+    try:
+        resp = requests.get(f"https://api.telegram.org/bot{token}/getUpdates", timeout=25)
+        data = resp.json()
+    except (requests.RequestException, ValueError) as exc:
+        log.warning("تعذّر جلب chat id من getUpdates: %s", exc)
+        return ""
+    found = []
+    for upd in data.get("result", []) or []:
+        msg = upd.get("message") or upd.get("edited_message") or upd.get("channel_post") or {}
+        chat = msg.get("chat") or {}
+        if chat.get("id") is not None:
+            found.append((int(upd.get("update_id", 0)), str(chat["id"])))
+    if not found:
+        return ""
+    return max(found)[1]
+
+
+def resolve_chat_id(token: str) -> str:
+    """ترتيب الاختيار: السر TELEGRAM_CHAT_ID، وبعده آخر شات في getUpdates."""
+    global _CHAT_ID_CACHE
+    explicit = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if explicit:
+        return explicit
+    if _CHAT_ID_CACHE is None:
+        _CHAT_ID_CACHE = _chat_id_from_updates(token)
+        if _CHAT_ID_CACHE:
+            log.info("chat id اتحدد أوتوماتيك من getUpdates (آخر شات بعت /start)")
+        else:
+            log.warning("مفيش chat id: مفيش سر TELEGRAM_CHAT_ID ومفيش رسائل في getUpdates "
+                        "(لازم حد يفتح البوت ويبعت /start مرة واحدة)")
+    return _CHAT_ID_CACHE
+
+
 def send_text(message: str) -> bool:
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not token or not chat_id:
+    if not token:
+        return False
+    chat_id = resolve_chat_id(token)
+    if not chat_id:
         return False
     try:
         resp = requests.post(
@@ -112,11 +150,14 @@ def send_text(message: str) -> bool:
 
 
 def send(messages: list[str]) -> int:
-    """بيبعت الرسائل بالترتيب ويرجع عدد اللي اتبعت فعلًا."""
+    """بيبعت الرسائل بالترتيب ويرجع عدد اللي اتبعت فعلًا.
+    محتاج TELEGRAM_BOT_TOKEN بس؛ الـchat id بيتجاب أوتوماتيك لو مش متسجّل."""
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
-    if not token or not chat_id:
-        log.info("إشعار تليجرام متخطّى: التوكن أو chat id مش موجودين في الأسرار")
+    if not token:
+        log.info("إشعار تليجرام متخطّى: TELEGRAM_BOT_TOKEN مش موجود في الأسرار")
+        return 0
+    if not resolve_chat_id(token):
+        log.info("إشعار تليجرام متخطّى: مفيش chat id")
         return 0
     sent = 0
     for msg in messages:
