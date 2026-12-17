@@ -28,6 +28,8 @@ HARM_VERBS = [
     "أوقع", "اوقع", "killed", "injured", "destroyed", "damaged", "hit", "struck", "wounded",
 ]
 ALWAYS_REJECT = [
+    "http", "t.co/", "www.", "&#", "Executive Director", "Key Findings", "Editor", "Director",
+    "Conflicts ", "Advertisement", "Photo:", "Video:", "Reuters)",
     "اقرأ", "أقرأ", "إقرأ", "اقرا", "بيان", "وزارة", "تعازي", "أعرب عن", "اعرب عن",
     "ندد", "شجب", "رحب", "وللتوضيح", "متابعة", "تتابع",
 ]
@@ -84,6 +86,8 @@ def impact_quote(text: str, max_len: int = 250) -> str:
         if len(s) < 25:
             continue
         if any(k in s for k in ALWAYS_REJECT):
+            continue
+        if re.search(r"(?:^|\s)(?:https?://|t\.co|www\.)", s):
             continue
         if not any(v.lower() in low for v in HARM_VERBS):
             continue
