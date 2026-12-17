@@ -8,7 +8,7 @@ from __future__ import annotations
 import logging
 import os
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta
 
 import requests
 import yaml
@@ -114,6 +114,13 @@ def main() -> int:
         text = msg.get("text") or ""
         if not chat_id or not text:
             continue
+        # لو الأوفست ضاع، منردّش على رسائل أقدم من ساعتين (حماية من تكرار الردود)
+        msg_ts = msg.get("date")
+        if msg_ts:
+            age = datetime.now(tz) - datetime.fromtimestamp(int(msg_ts), tz)
+            if age > timedelta(hours=2):
+                log.info("تخطّيت رسالة قديمة (%s) من %s", age, chat_id)
+                continue
         if not allowed:
             # أول تشات بيظهر هو صاحب البوت (محمد) — بنقفله ونحفظه
             allowed = chat_id
