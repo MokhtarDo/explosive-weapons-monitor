@@ -159,10 +159,14 @@ def totals_for_day(conn: sqlite3.Connection, date: str) -> dict:
     return dict(row)
 
 
-def verify_counts(conn: sqlite3.Connection, year: str = "") -> dict:
-    """عدادات المراجعة: متأكد / متصحح / محتاج مراجعة / متشال."""
-    where = "substr(date,1,4) = ?" if year else "1=1"
-    params: tuple = (year,) if year else ()
+def verify_counts(conn: sqlite3.Connection, period: str = "") -> dict:
+    """عدادات المراجعة: متأكد / متصحح / محتاج مراجعة / متشال. period سنة أو شهر."""
+    if len(period) == 7:
+        where, params = "substr(date,1,7) = ?", (period,)
+    elif len(period) == 4:
+        where, params = "substr(date,1,4) = ?", (period,)
+    else:
+        where, params = "1=1", ()
     cur = conn.execute(
         "SELECT COALESCE(verify_status,'unverified') AS st, COUNT(*) AS n "
         "FROM incidents WHERE " + where + " GROUP BY st", params)
