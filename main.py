@@ -284,6 +284,11 @@ def main() -> int:
     year_totals = store.totals(conn, report_date[:4])
     by_country_day = store.by_country_for_day(conn, report_date)
     by_country_year = store.by_country(conn, report_date[:4])
+    # «غير محدد» مش دولة: بيتشال من عداد الدول وبيتذكر في سطر منفصل
+    unknown_country_rows = [c for c in by_country_year
+                            if not (c.get("country_code") or "").strip()
+                            or c.get("country") in ("غير محدد", "")]
+    by_country_year = [c for c in by_country_year if c not in unknown_country_rows]
     by_month_year = store.by_month(conn, report_date[:4])
     totals = summarize_totals(day_rows, year_totals)
     totals["with_source"] = year_totals.get("with_source", 0)
