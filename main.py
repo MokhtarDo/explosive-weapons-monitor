@@ -279,14 +279,14 @@ def main() -> int:
     for d in store.by_day(conn, report_date[:4]):
         href = f"days/{d['date']}.html"
         day_list.append({"date": d["date"], "incidents": d["incidents"], "href": href})
-        if d["date"] != report_date:
-            rows_for_day = store.day_rows(conn, d["date"])
-            html_report.build(
-                d["date"], rows_for_day, [], totals, by_country_year, [], cfg,
-                os.path.join(days_dir, f"{d['date']}.html"),
-                files={"docx": f"../reports/report-{d['date']}.docx",
-                       "xlsx": f"../reports/report-{d['date']}.xlsx"},
-            )
+        # كل يوم ليه صفحة، حتى يوم التقرير نفسه (مراسي #iN بتستخدمها رسائل تليجرام)
+        rows_for_day = store.day_rows(conn, d["date"])
+        html_report.build(
+            d["date"], rows_for_day, [], totals, by_country_year, [], cfg,
+            os.path.join(days_dir, f"{d['date']}.html"),
+            files={"docx": f"../reports/report-{d['date']}.docx",
+                   "xlsx": f"../reports/report-{d['date']}.xlsx"},
+        )
 
     base = args.pages_url.rstrip("/")
     links = {
