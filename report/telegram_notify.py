@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import html
+import json
 import logging
 import os
 
@@ -173,14 +174,50 @@ def _chat_id_from_updates(token: str) -> str:
     return max(found)[1]
 
 
+def _saved_chat_id() -> str:
+    """chat id محفوظ من تشغيل سابق (state/telegram_chat_id.json أو offset بتاع الأوامر)."""
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    for rel, key in (("state/telegram_chat_id.json", "chat_id"),
+                     ("state/telegram_offset.json", "allowed_chat_id")):
+        path = os.path.join(root, rel)
+        if os.path.exists(path):
+            try:
+                val = str(json.load(open(path, encoding="utf-8")).get(key, "") or "").strip()
+            except (ValueError, OSError):
+                val = ""
+            if val:
+                return val
+    return ""
+
+
+def save_chat_id(chat_id: str) -> None:
+    """نحفظ الـchat id عشان المرات الجاية ما نحتاجش getUpdates."""
+    if not chat_id:
+        return
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    try:
+        os.makedirs(os.path.join(root, "state"), exist_ok=True)
+        json.dump({"chat_id": chat_id}, open(os.path.join(root, "state", "telegram_chat_id.json"),
+                                             "w", encoding="utf-8"))
+    except OSError:
+        pass
+
+
 def resolve_chat_id(token: str) -> str:
-    """ترتيب الاختيار: السر TELEGRAM_CHAT_ID، وبعده آخر شات في getUpdates."""
+    """الترتيب: السر TELEGRAM_CHAT_ID، وبعده chat id محفوظ، وبعده آخر شات في getUpdates."""
     global _CHAT_ID_CACHE
     explicit = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
     if explicit:
         return explicit
     if _CHAT_ID_CACHE is None:
+        saved = _saved_chat_id()
+        if saved:
+            _CHAT_ID_CACHE = saved
+            log.info("chat id من الحالة المحفوظة: %s", saved)
+            return _CHAT_ID_CACHE
         _CHAT_ID_CACHE = _chat_id_from_updates(token)
+        if _CHAT_ID_CACHE:
+            save_chat_id(_CHAT_ID_CACHE)
         if _CHAT_ID_CACHE:
             log.info("chat id اتحدد أوتوماتيك من getUpdates (آخر شات بعت /start)")
         else:
