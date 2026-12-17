@@ -20,7 +20,7 @@ from docx.shared import Cm, Pt, RGBColor
 from .docx_helpers import add_hyperlink, add_paragraph, rtl_paragraph, set_section_rtl, shade_cell, table_rtl
 
 COLS = ["التاريخ", "الدولة", "المكان", "الطرف", "نوع الذخيرة", "قتلى", "مصابين", "الأثر", "المصدر"]
-WIDTHS_CM = [2.3, 1.8, 1.9, 2.2, 2.2, 1.1, 1.3, 5.4, 9.1]
+WIDTHS_CM = [2.6, 1.7, 1.8, 2.0, 2.1, 1.2, 1.4, 5.0, 9.5]
 MONTH_NAMES = ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
                "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"]
 
@@ -90,7 +90,7 @@ def _add_table(doc, rows: list[dict], font: str, b_size: int) -> None:
         cell.text = ""
         p = cell.paragraphs[0]
         p.add_run(head)
-        rtl_paragraph(p, size=b_size - 5, bold=True, font=font, align=WD_ALIGN_PARAGRAPH.CENTER)
+        rtl_paragraph(p, size=b_size - 7, bold=True, font=font, align=WD_ALIGN_PARAGRAPH.CENTER)
         shade_cell(cell)
     _repeat_header(header)
 
@@ -105,7 +105,7 @@ def _add_table(doc, rows: list[dict], font: str, b_size: int) -> None:
             cells[i].text = ""
             p = cells[i].paragraphs[0]
             p.add_run(str(val))
-            rtl_paragraph(p, size=b_size - 4, font=font, align=WD_ALIGN_PARAGRAPH.RIGHT)
+            rtl_paragraph(p, size=b_size - 5, font=font, align=WD_ALIGN_PARAGRAPH.RIGHT)
         # خلية المصدر: اسم المصدر + اللينك الكامل ظاهر وقابل للضغط
         cell = cells[-1]
         cell.width = Cm(WIDTHS_CM[-1])
