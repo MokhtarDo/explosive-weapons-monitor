@@ -29,7 +29,9 @@ HARM_VERBS = [
 ]
 ALWAYS_REJECT = [
     "http", "t.co/", "www.", "&#", "Executive Director", "Key Findings", "Editor", "Director",
-    "Conflicts ", "Advertisement", "Photo:", "Video:", "Reuters)",
+    "Conflicts ", "Advertisement", "Photo:", "Video:", "Reuters", "AFP", "dpa", "with AFP",
+    "September 2026", "::", "--", "—", "..",
+]
     "اقرأ", "أقرأ", "إقرأ", "اقرا", "بيان", "وزارة", "تعازي", "أعرب عن", "اعرب عن",
     "ندد", "شجب", "رحب", "وللتوضيح", "متابعة", "تتابع",
 ]
@@ -66,7 +68,14 @@ _DATE_PREFIX = re.compile(r"^\s*(?:\d{4}/\d{1,2}/\d{1,2}|\d{1,2}/\d{1,2}/\d{4}|\
 _SPLIT = re.compile(r"(?<=[.!؟])\s+|\n+|؛")
 
 
-def impact_quote(text: str, max_len: int = 250) -> str:
+_MONTH_YEAR = re.compile(
+    r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+20\d\d\b")
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
+_CAPS3 = re.compile(r"^(?:[A-Z][a-z]+\s+){3,}")
+_DATE_INSIDE = re.compile(r"\b\d{1,2}/\d{1,2}/?\d{0,4}\b|/20\d\d\b")
+
+
+def impact_quote(text: str, max_len: int = 220) -> str:
     """جملة أثر واحدة من متن المصدر، أو نص فاضي."""
     if not text:
         return ""
@@ -88,6 +97,12 @@ def impact_quote(text: str, max_len: int = 250) -> str:
         if any(k in s for k in ALWAYS_REJECT):
             continue
         if re.search(r"(?:^|\s)(?:https?://|t\.co|www\.)", s):
+            continue
+        if _EMAIL.search(s) or _MONTH_YEAR.search(s) or _CAPS3.match(s):
+            continue
+        if _DATE_INSIDE.search(s):
+            continue
+        if len(s) > 220:
             continue
         if not any(v.lower() in low for v in HARM_VERBS):
             continue
