@@ -216,14 +216,20 @@ def send_text(message: str) -> bool:
         return False
 
 
-def send_document(path: str, caption: str = "") -> bool:
-    """بيبعت ملف (ورد/إكسل) على نفس الشات كمرفق."""
+def send_document_detail(path: str, caption: str = "") -> dict:
+    """بيبعت ملف ويرجّع تفاصيل: اسم الملف + ok/failed + رسالة الخطأ."""
+    info = {"file": os.path.basename(path), "ok": False, "error": ""}
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-    if not token or not os.path.exists(path):
-        return False
+    if not token:
+        info["error"] = "TELEGRAM_BOT_TOKEN مش موجود"
+        return info
+    if not os.path.exists(path):
+        info["error"] = "الملف مش موجود"
+        return info
     chat_id = resolve_chat_id(token)
     if not chat_id:
-        return False
+        info["error"] = "مش لاقي chat_id"
+        return info
     try:
         with open(path, "rb") as fh:
             resp = requests.post(
@@ -234,12 +240,20 @@ def send_document(path: str, caption: str = "") -> bool:
             )
         if resp.status_code != 200:
             log.error("تليجرام رفض الملف %s: %s %s", os.path.basename(path), resp.status_code, resp.text[:200])
-            return False
+            info["error"] = f"HTTP {resp.status_code}: {resp.text[:200]}"
+            return info
         log.info("تم إرسال الملف %s", os.path.basename(path))
-        return True
+        info["ok"] = True
+        return info
     except requests.RequestException as exc:
         log.error("فشل إرسال الملف %s: %s", path, exc)
-        return False
+        info["error"] = str(exc)[:200]
+        return info
+
+
+def send_document(path: str, caption: str = "") -> bool:
+    """بيبعت ملف (ورد/إكسل) على نفس الشات كمرفق."""
+    return send_document_detail(path, caption)["ok"]
 
 
 def send(messages: list[str]) -> int:

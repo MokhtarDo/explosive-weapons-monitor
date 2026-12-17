@@ -460,6 +460,7 @@ def main() -> int:
         # الملفات الأول عشان تبقى فوق الرسائل (مع أول رسالة)
         if tg_cfg.get("send_documents", True):
             sent_docs = 0
+            doc_log: list[dict] = []
             caption_world = (
                 f"تقرير تراكمي — العالم: {len(year_all_rows)} واقعة من 1 يناير {report_date[:4]} "
                 f"لحد {report_date} ({totals.get('year_countries', 0)} دولة). "
@@ -480,11 +481,16 @@ def main() -> int:
                     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as zf:
                         zf.write(path, os.path.basename(path))
                     run_summary.setdefault("telegram_zip_fallbacks", []).append(os.path.basename(zpath))
-                    sent_docs += 1 if telegram_notify.send_document(
-                        zpath, caption + f" (مضغوط — الحجم الأصلي {size_mb:.1f} ميجا)") else 0
+                    info = telegram_notify.send_document_detail(
+                        zpath, caption + f" (مضغوط — الحجم الأصلي {size_mb:.1f} ميجا)")
+                    doc_log.append(info)
+                    sent_docs += 1 if info["ok"] else 0
                     continue
-                sent_docs += 1 if telegram_notify.send_document(path, caption) else 0
+                info = telegram_notify.send_document_detail(path, caption)
+                doc_log.append(info)
+                sent_docs += 1 if info["ok"] else 0
             run_summary["telegram_documents"] = sent_docs
+            run_summary["telegram_document_results"] = doc_log
         run_summary["telegram_sent"] = telegram_notify.send(messages)
 
     os.makedirs(os.path.join(data_dir, "runs"), exist_ok=True)
