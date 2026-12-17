@@ -4,6 +4,7 @@ from __future__ import annotations
 import os
 
 from docx import Document
+from docx.enum.section import WD_ORIENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.shared import Pt, RGBColor, Cm
 
@@ -21,9 +22,15 @@ def build(date: str, rows: list[dict], totals: dict, by_country: list[dict],
     b_size = rep.get("body_size", 14)
 
     doc = Document()
-    set_section_rtl(doc.sections[0])
-    doc.sections[0].left_margin = Cm(1.5)
-    doc.sections[0].right_margin = Cm(1.5)
+    section = doc.sections[0]
+    # صفحة عرضية عشان جدول الوقائع (10 أعمدة) يبان مرتاح
+    section.orientation = WD_ORIENT.LANDSCAPE
+    section.page_width, section.page_height = section.page_height, section.page_width
+    set_section_rtl(section)
+    section.left_margin = Cm(1.2)
+    section.right_margin = Cm(1.2)
+    section.top_margin = Cm(1.2)
+    section.bottom_margin = Cm(1.2)
     style = doc.styles["Normal"]
     style.font.name = font
     style.font.size = Pt(b_size)
@@ -82,12 +89,20 @@ def build(date: str, rows: list[dict], totals: dict, by_country: list[dict],
 
     # جدول الوقائع
     add_paragraph(doc, "جدول الوقائع", size=h_size, bold=True, font=font)
+    # توضيح معنى «مستنتجة» قبل الجدول
+    add_paragraph(doc, "(مستنتجة) = المصدر ذكر طريقة الإطلاق بس، فنوع الذخيرة مستنتج منها، مش منسوب للمصدر.",
+                  size=b_size - 4, font=font, color=RGBColor(0x44, 0x44, 0x44))
     if not rows:
         add_paragraph(doc, "مفيش وقائع مطابقة للمعايير في اليوم ده.", size=b_size, font=font)
     else:
         table = doc.add_table(rows=1, cols=len(COLS))
         table.style = "Table Grid"
+        table.autofit = False
         table_rtl(table)
+        widths_cm = [2.2, 2.2, 2.4, 3.0, 3.2, 2.6, 1.4, 1.6, 3.2, 4.6]
+        for row in table.rows:
+            for i, w in enumerate(widths_cm):
+                row.cells[i].width = Cm(w)
         for i, head in enumerate(COLS):
             cell = table.rows[0].cells[i]
             cell.text = ""
