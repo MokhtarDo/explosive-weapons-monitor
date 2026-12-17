@@ -1,0 +1,425 @@
+# ============================================================
+# قاموس الدول والمدن (عربي + إنجليزي)
+# بيستخدم لاستخراج "الدولة" و"المكان" من نص الخبر.
+# المدن بتغلب اسم الدولة (لأن الخبر بيقول "غارة إسرائيلية على بيروت" = لبنان).
+# ============================================================
+countries:
+  - code: PS
+    ar: فلسطين
+    en: Palestine
+    aliases: [فلسطين, الأراضي الفلسطينية, الضفة الغربية, قطاع غزة, غزة, القدس الشرقية, west bank, gaza strip, palestinian territories, occupied palestinian territory, فلسطيني, فلسطينية]
+    cities:
+      - {ar: غزة, en: Gaza}
+      - {ar: غزة المدينة, en: Gaza City}
+      - {ar: خان يونس, en: Khan Younis}
+      - {ar: رفح, en: Rafah}
+      - {ar: دير البلح, en: Deir al-Balah}
+      - {ar: جباليا, en: Jabalia}
+      - {ar: بيت لاهيا, en: Beit Lahia}
+      - {ar: بيت حانون, en: Beit Hanoun}
+      - {ar: النصيرات, en: Nuseirat}
+      - {ar: البريج, en: Bureij}
+      - {ar: المغازي, en: Maghazi}
+      - {ar: الزوايدة, en: Zawaida}
+      - {ar: جنين, en: Jenin}
+      - {ar: نابلس, en: Nablus}
+      - {ar: طولكرم, en: Tulkarm}
+      - {ar: رام الله, en: Ramallah}
+      - {ar: الخليل, en: Hebron}
+      - {ar: بيت لحم, en: Bethlehem}
+      - {ar: قلقيلية, en: Qalqilya}
+      - {ar: طوباس, en: Tubas}
+      - {ar: أريحا, en: Jericho}
+      - {ar: سلفيت, en: Salfit}
+      - {ar: مخيم بلاطة, en: Balata camp}
+  - code: IL
+    ar: إسرائيل
+    en: Israel
+    aliases: [إسرائيل, اسرائيل, الدولة العبرية, israel, إسرائيلي, اسرائيلي, إسرائيلية, israeli]
+    cities:
+      - {ar: تل أبيب, en: Tel Aviv}
+      - {ar: القدس, en: Jerusalem}
+      - {ar: حيفا, en: Haifa}
+      - {ar: بئر السبع, en: Beersheba}
+      - {ar: أسدود, en: Ashdod}
+      - {ar: عسقلان, en: Ashkelon}
+      - {ar: صفد, en: Safed}
+      - {ar: نهاريا, en: Nahariya}
+      - {ar: طبريا, en: Tiberias}
+      - {ar: إيلات, en: Eilat}
+  - code: LB
+    ar: لبنان
+    en: Lebanon
+    aliases: [لبنان, لبنانية, lebanon, lebanese]
+    cities:
+      - {ar: بيروت, en: Beirut}
+      - {ar: الضاحية الجنوبية, en: Dahiyeh}
+      - {ar: صور, en: Tyre}
+      - {ar: صيدا, en: Sidon}
+      - {ar: النبطية, en: Nabatieh}
+      - {ar: بعلبك, en: Baalbek}
+      - {ar: الهرمل, en: Hermel}
+      - {ar: بنت جبيل, en: Bint Jbeil}
+      - {ar: الخيام, en: Khiam}
+      - {ar: مرجعيون, en: Marjayoun}
+      - {ar: عيتا الشعب, en: Aita al-Shaab}
+      - {ar: طرابلس, en: Tripoli}
+      - {ar: زحلة, en: Zahle}
+      - {ar: بعلبك الهرمل, en: Baalbek-Hermel}
+  - code: SY
+    ar: سوريا
+    en: Syria
+    aliases: [سوريا, سورية, syria, syrian]
+    cities:
+      - {ar: دمشق, en: Damascus}
+      - {ar: حلب, en: Aleppo}
+      - {ar: إدلب, en: Idlib}
+      - {ar: حمص, en: Homs}
+      - {ar: حماة, en: Hama}
+      - {ar: اللاذقية, en: Latakia}
+      - {ar: طرطوس, en: Tartus}
+      - {ar: دير الزور, en: Deir ez-Zor}
+      - {ar: الرقة, en: Raqqa}
+      - {ar: درعا, en: Daraa}
+      - {ar: السويداء, en: Suweida}
+      - {ar: القامشلي, en: Qamishli}
+      - {ar: الحسكة, en: Hasakah}
+      - {ar: أعزاز, en: Azaz}
+      - {ar: عفرين, en: Afrin}
+      - {ar: معرة النعمان, en: Maarat al-Numan}
+      - {ar: سراقب, en: Saraqib}
+      - {ar: الباب, en: al-Bab}
+      - {ar: جرابلس, en: Jarablus}
+      - {ar: السفيرة, en: al-Safira}
+  - code: YE
+    ar: اليمن
+    en: Yemen
+    aliases: [اليمن, يمني, yemen, يمنية, yemeni]
+    cities:
+      - {ar: صنعاء, en: Sanaa}
+      - {ar: عدن, en: Aden}
+      - {ar: الحديدة, en: Hodeidah}
+      - {ar: تعز, en: Taiz}
+      - {ar: مأرب, en: Marib}
+      - {ar: صعدة, en: Saada}
+      - {ar: إب, en: Ibb}
+      - {ar: ذمار, en: Dhamar}
+      - {ar: حجة, en: Hajjah}
+      - {ar: البيضاء, en: Al Bayda}
+      - {ar: شبوة, en: Shabwa}
+      - {ar: المكلا, en: Mukalla}
+      - {ar: زنجبار, en: Zinjibar}
+      - {ar: الضالع, en: al-Dhale}
+  - code: SD
+    ar: السودان
+    en: Sudan
+    aliases: [السودان, سوداني, sudan, sudanese, سودانية]
+    cities:
+      - {ar: الخرطوم, en: Khartoum}
+      - {ar: أم درمان, en: Omdurman}
+      - {ar: بحري, en: Bahri}
+      - {ar: الفاشر, en: El Fasher}
+      - {ar: نيالا, en: Nyala}
+      - {ar: الجنينة, en: El Geneina}
+      - {ar: زالنجي, en: Zalingei}
+      - {ar: كادوقلي, en: Kadugli}
+      - {ar: الدلنج, en: Dilling}
+      - {ar: سنار, en: Sennar}
+      - {ar: ود مدني, en: Wad Madani}
+      - {ar: بورتسودان, en: Port Sudan}
+      - {ar: الأبيض, en: El Obeid}
+      - {ar: كوستي, en: Kosti}
+      - {ar: بابنوسة, en: Babanusa}
+      - {ar: مليط, en: Mellit}
+      - {ar: كتم, en: Kutum}
+      - {ar: الطينة, en: al-Tina}
+      - {ar: الجزيرة أبا, en: al-Jazira Aba}
+  - code: IQ
+    ar: العراق
+    en: Iraq
+    aliases: [العراق, عراقي, iraq, عراقية, iraqi]
+    cities:
+      - {ar: بغداد, en: Baghdad}
+      - {ar: الموصل, en: Mosul}
+      - {ar: أربيل, en: Erbil}
+      - {ar: السليمانية, en: Sulaymaniyah}
+      - {ar: كركوك, en: Kirkuk}
+      - {ar: الفلوجة, en: Fallujah}
+      - {ar: الرمادي, en: Ramadi}
+      - {ar: البصرة, en: Basra}
+      - {ar: النجف, en: Najaf}
+      - {ar: كربلاء, en: Karbala}
+      - {ar: ديالى, en: Diyala}
+      - {ar: سنجار, en: Sinjar}
+      - {ar: تلعفر, en: Tal Afar}
+      - {ar: الأنبار, en: Anbar}
+      - {ar: الحويجة, en: Hawija}
+  - code: LY
+    ar: ليبيا
+    en: Libya
+    aliases: [ليبيا, ليبي, libya, ليبية, libyan]
+    cities:
+      - {ar: طرابلس, en: Tripoli}
+      - {ar: بنغازي, en: Benghazi}
+      - {ar: مصراتة, en: Misrata}
+      - {ar: درنة, en: Derna}
+      - {ar: سبها, en: Sabha}
+      - {ar: الزاوية, en: Zawiya}
+      - {ar: أجدابيا, en: Ajdabiya}
+      - {ar: سرت, en: Sirte}
+      - {ar: الكفرة, en: Kufra}
+      - {ar: مرزق, en: Murzuq}
+      - {ar: البيضاء الليبية, en: al-Bayda Libya}
+  - code: EG
+    ar: مصر
+    en: Egypt
+    aliases: [مصر, مصري, egypt, مصرية, egyptian]
+    cities:
+      - {ar: القاهرة, en: Cairo}
+      - {ar: الإسكندرية, en: Alexandria}
+      - {ar: العريش, en: Arish}
+      - {ar: الشيخ زويد, en: Sheikh Zuweid}
+      - {ar: رفح المصرية, en: Rafah Egypt}
+      - {ar: سيناء, en: Sinai}
+      - {ar: الحسنة, en: al-Hasana}
+      - {ar: بئر العبد, en: Bir al-Abd}
+  - code: JO
+    ar: الأردن
+    en: Jordan
+    aliases: [الأردن, اردن, jordan, أردني, اردني, أردنية, jordanian]
+    cities:
+      - {ar: عمّان, en: Amman}
+      - {ar: الزرقاء, en: Zarqa}
+      - {ar: إربد, en: Irbid}
+      - {ar: معان, en: Maan}
+  - code: SA
+    ar: السعودية
+    en: Saudi Arabia
+    aliases: [السعودية, السعوديه, saudi arabia, saudi, سعودي, سعودية]
+    cities:
+      - {ar: الرياض, en: Riyadh}
+      - {ar: جدة, en: Jeddah}
+      - {ar: أبها, en: Abha}
+      - {ar: نجران, en: Najran}
+      - {ar: جيزان, en: Jizan}
+      - {ar: خميس مشيط, en: Khamis Mushait}
+      - {ar: الظهران, en: Dhahran}
+  - code: AE
+    ar: الإمارات
+    en: United Arab Emirates
+    aliases: [الإمارات, الامارات, united arab emirates, uae, emirati, إماراتي, اماراتي]
+    cities:
+      - {ar: أبوظبي, en: Abu Dhabi}
+      - {ar: دبي, en: Dubai}
+      - {ar: الشارقة, en: Sharjah}
+  - code: QA
+    ar: قطر
+    en: Qatar
+    aliases: [قطر, qatar, قطري, qatari]
+    cities: [{ar: الدوحة, en: Doha}]
+  - code: KW
+    ar: الكويت
+    en: Kuwait
+    aliases: [الكويت, kuwait, كويتي, kuwaiti]
+    cities: [{ar: مدينة الكويت, en: Kuwait City}]
+  - code: BH
+    ar: البحرين
+    en: Bahrain
+    aliases: [البحرين, bahrain, بحريني, bahraini]
+    cities: [{ar: المنامة, en: Manama}]
+  - code: OM
+    ar: عمان
+    en: Oman
+    aliases: [سلطنة عمان, oman, عماني, عمانية, omani]
+    cities: [{ar: مسقط, en: Muscat}, {ar: صلالة, en: Salalah}]
+  - code: MA
+    ar: المغرب
+    en: Morocco
+    aliases: [المغرب, مغربي, morocco, مغربية, moroccan]
+    cities:
+      - {ar: الدار البيضاء, en: Casablanca}
+      - {ar: الرباط, en: Rabat}
+      - {ar: مراكش, en: Marrakesh}
+      - {ar: العيون, en: Laayoune}
+      - {ar: السمارة, en: Smara}
+      - {ar: الصحراء الغربية, en: Western Sahara}
+  - code: DZ
+    ar: الجزائر
+    en: Algeria
+    aliases: [الجزائر, جزائري, algeria, جزائرية, algerian]
+    cities:
+      - {ar: مدينة الجزائر, en: Algiers}
+      - {ar: وهران, en: Oran}
+      - {ar: قسنطينة, en: Constantine}
+      - {ar: تمنراست, en: Tamanrasset}
+  - code: TN
+    ar: تونس
+    en: Tunisia
+    aliases: [تونس, tunisia, تونسي, تونسية, tunisian]
+    cities: [{ar: مدينة تونس, en: Tunis}, {ar: صفاقس, en: Sfax}]
+  - code: MR
+    ar: موريتانيا
+    en: Mauritania
+    aliases: [موريتانيا, mauritania, موريتاني, mauritanian]
+    cities: [{ar: نواكشوط, en: Nouakchott}]
+  - code: KM
+    ar: جزر القمر
+    en: Comoros
+    aliases: [جزر القمر, comoros]
+    cities: [{ar: موروني, en: Moroni}]
+  - code: DJ
+    ar: جيبوتي
+    en: Djibouti
+    aliases: [جيبوتي, djibouti, جيبوتي]
+    cities: [{ar: مدينة جيبوتي, en: Djibouti City}]
+  - code: SO
+    ar: الصومال
+    en: Somalia
+    aliases: [الصومال, صومالي, somalia, صومالية]
+    cities:
+      - {ar: مقديشو, en: Mogadishu}
+      - {ar: بيدوا, en: Baidoa}
+      - {ar: كيسمايو, en: Kismayo}
+      - {ar: بلدوين, en: Beledweyne}
+      - {ar: غالكعيو, en: Galkayo}
+      - {ar: دوسمريب, en: Dhusamareb}
+      - {ar: جلب, en: Jilib}
+  - code: TR
+    ar: تركيا
+    en: Turkey
+    aliases: [تركيا, turkiye, turkey, turkish, تركي, تركية]
+    cities:
+      - {ar: أنقرة, en: Ankara}
+      - {ar: إسطنبول, en: Istanbul}
+      - {ar: ديار بكر, en: Diyarbakir}
+      - {ar: هاتاي, en: Hatay}
+      - {ar: غازي عنتاب, en: Gaziantep}
+  - code: IR
+    ar: إيران
+    en: Iran
+    aliases: [إيران, ايران, iran, iranian, إيراني, ايراني, إيرانية]
+    cities:
+      - {ar: طهران, en: Tehran}
+      - {ar: أصفهان, en: Isfahan}
+      - {ar: بندر عباس, en: Bandar Abbas}
+      - {ar: تبريز, en: Tabriz}
+  - code: UA
+    ar: أوكرانيا
+    en: Ukraine
+    aliases: [أوكرانيا, اوكرانيا, ukraine, ukrainian, أوكراني, أوكرانية]
+    cities:
+      - {ar: كييف, en: Kyiv}
+      - {ar: خاركيف, en: Kharkiv}
+      - {ar: أوديسا, en: Odesa}
+      - {ar: خيرسون, en: Kherson}
+      - {ar: زابوريجيا, en: Zaporizhzhia}
+      - {ar: دونيتسك, en: Donetsk}
+      - {ar: ماريوبول, en: Mariupol}
+      - {ar: سومي, en: Sumy}
+      - {ar: كراماتورسك, en: Kramatorsk}
+      - {ar: بوكروفسك, en: Pokrovsk}
+      - {ar: نيكوبول, en: Nikopol}
+      - {ar: دنيبرو, en: Dnipro}
+      - {ar: لفيف, en: Lviv}
+      - {ar: تشيرنيهيف, en: Chernihiv}
+      - {ar: كوبيانسك, en: Kupyansk}
+      - {ar: توريتسك, en: Toretsk}
+      - {ar: كوستيانتينيفكا, en: Kostiantynivka}
+      - {ar: خيرسون, en: Kherson}
+  - code: RU
+    ar: روسيا
+    en: Russia
+    aliases: [روسيا, روسي, russia, russian, روسية]
+    cities:
+      - {ar: موسكو, en: Moscow}
+      - {ar: بيلغورود, en: Belgorod}
+      - {ar: كورسك, en: Kursk}
+      - {ar: بريانسك, en: Bryansk}
+      - {ar: روستوف, en: Rostov}
+      - {ar: سيفاستوبول, en: Sevastopol}
+      - {ar: القرم, en: Crimea}
+  - code: AF
+    ar: أفغانستان
+    en: Afghanistan
+    aliases: [أفغانستان, افغانستان, afghanistan, أفغاني, افغاني]
+    cities: [{ar: كابول, en: Kabul}, {ar: قندهار, en: Kandahar}, {ar: هرات, en: Herat}, {ar: غزني, en: Ghazni}]
+  - code: PK
+    ar: باكستان
+    en: Pakistan
+    aliases: [باكستان, pakistan, باكستاني, باكستانية, pakistani]
+    cities: [{ar: كراتشي, en: Karachi}, {ar: بيشاور, en: Peshawar}, {ar: كويتا, en: Quetta}, {ar: وزيرستان, en: Waziristan}]
+  - code: NG
+    ar: نيجيريا
+    en: Nigeria
+    aliases: [نيجيريا, nigeria, نيجيري, نيجيرية, nigerian]
+    cities: [{ar: أبوجا, en: Abuja}, {ar: لاغوس, en: Lagos}, {ar: مايدوغوري, en: Maiduguri}]
+  - code: ET
+    ar: إثيوبيا
+    en: Ethiopia
+    aliases: [إثيوبيا, اثيوبيا, ethiopia, إثيوبي, إثيوبية, ethiopian]
+    cities: [{ar: أديس أبابا, en: Addis Ababa}, {ar: مقلي, en: Mekelle}, {ar: تيغراي, en: Tigray}, {ar: أمهرة, en: Amhara}]
+  - code: CD
+    ar: الكونغو الديمقراطية
+    en: DR Congo
+    aliases: [الكونغو الديمقراطية, dr congo, democratic republic of the congo, كونغولي, congolese]
+    cities: [{ar: كينشاسا, en: Kinshasa}, {ar: غوما, en: Goma}]
+  - code: MM
+    ar: ميانمار
+    en: Myanmar
+    aliases: [ميانمار, بورما, myanmar, burma, ميانمار, بورمي]
+    cities: [{ar: رانغون, en: Yangon}, {ar: ماندالاي, en: Mandalay}]
+  - code: IN
+    ar: الهند
+    en: India
+    aliases: [الهند, india, هندي, هندية, indian]
+    cities: [{ar: نيودلهي, en: New Delhi}, {ar: كشمير, en: Kashmir}]
+  - code: TH
+    ar: تايلاند
+    en: Thailand
+    aliases: [تايلاند, thailand]
+    cities: [{ar: بانكوك, en: Bangkok}]
+  - code: PH
+    ar: الفلبين
+    en: Philippines
+    aliases: [الفلبين, philippines]
+    cities: [{ar: مانيلا, en: Manila}]
+  - code: CO
+    ar: كولومبيا
+    en: Colombia
+    aliases: [كولومبيا, colombia]
+    cities: [{ar: بوغوتا, en: Bogota}]
+  - code: MX
+    ar: المكسيك
+    en: Mexico
+    aliases: [المكسيك, mexico]
+    cities: [{ar: مكسيكو سيتي, en: Mexico City}]
+  - code: HT
+    ar: هايتي
+    en: Haiti
+    aliases: [هايتي, haiti]
+    cities: [{ar: بورت أو برنس, en: Port-au-Prince}]
+  - code: VE
+    ar: فنزويلا
+    en: Venezuela
+    aliases: [فنزويلا, venezuela]
+    cities: [{ar: كاراكاس, en: Caracas}]
+  - code: KP
+    ar: كوريا الشمالية
+    en: North Korea
+    aliases: [كوريا الشمالية, north korea]
+    cities: []
+  - code: GE
+    ar: جورجيا
+    en: Georgia
+    aliases: [جورجيا, georgia, جورجي, georgian]
+    cities: [{ar: تبليسي, en: Tbilisi}]
+  - code: AM
+    ar: أرمينيا
+    en: Armenia
+    aliases: [أرمينيا, armenia, أرميني, armenian]
+    cities: [{ar: يريفان, en: Yerevan}]
+  - code: AZ
+    ar: أذربيجان
+    en: Azerbaijan
+    aliases: [أذربيجان, azerbaijan, أذربيجاني, azerbaijani]
+    cities: [{ar: باكو, en: Baku}]

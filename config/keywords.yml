@@ -1,0 +1,414 @@
+# ============================================================
+# قواميس الفلترة والاستخراج
+# كل القوائم عربي + إنجليزي. عدّل براحتك: زوّد أو شيل كلمات.
+# ============================================================
+
+# 1) كلمات الأسلحة المتفجرة — لازم واحدة منها على الأقل
+weapons:
+  - غارة
+  - غارات
+  - غارة جوية
+  - قصف
+  - قصف جوي
+  - قصف مدفعي
+  - قصف صاروخي
+  - قصف بالمدفعية
+  - صاروخ
+  - صواريخ
+  - مدفعية
+  - قذيفة
+  - قذائف
+  - هاون
+  - مسيرة
+  - مسيّرة
+  - طائرة مسيرة
+  - طائرة مسيّرة
+  - درون
+  - ذخيرة متسكعة
+  - ذخائر متسكعة
+  - قنبلة
+  - قنابل
+  - قنبلة عنقودية
+  - ذخيرة عنقودية
+  - لغم
+  - ألغام
+  - عبوة ناسفة
+  - عبوة
+  - تفجير
+  - ضربة جوية
+  - ضربات جوية
+  - سلاح ثقيل
+  - فوسفور أبيض
+  - قنبلة فسفورية
+  - قنبلة برميلية
+  - آر بي جي
+  - rpg
+  - airstrike
+  - air strike
+  - air strikes
+  - airstrikes
+  - air raid
+  - air raids
+  - shelling
+  - shelled
+  - artillery
+  - missile
+  - missiles
+  - rocket
+  - rockets
+  - drone
+  - drones
+  - uav
+  - loitering munition
+  - bomb
+  - bombing
+  - bombed
+  - bombardment
+  - cluster munition
+  - cluster bomb
+  - landmine
+  - land mine
+  - ied
+  - improvised explosive device
+  - explosive weapon
+  - explosive weapons
+  - explosive ordnance
+  - mortar
+  - grenade
+  - barrel bomb
+  - thermobaric
+  - white phosphorus
+  - glide bomb
+  - kamikaze drone
+  - fpv drone
+  - himars
+  - atacms
+  - jdam
+  - mk-84
+  - kalibr
+  - iskander
+  - shahed
+  - lancet
+  - storm shadow
+  - mlrs
+  - grad
+  - smerch
+  - unexploded ordnance
+  - uxo
+
+# 2) كلمات الأثر المدني / المنطقة المأهولة — لازم واحدة منها كمان
+impact:
+  - سوق
+  - مستشفى
+  - مشفى
+  - مستوصف
+  - عيادة
+  - مركز صحي
+  - مدرسة
+  - جامعة
+  - روضة
+  - مخيم
+  - مخيمات
+  - حي سكني
+  - أحياء سكنية
+  - منطقة سكنية
+  - قرية
+  - مدينة
+  - بلدة
+  - بلد
+  - منزل
+  - منازل
+  - شقة
+  - مبنى سكني
+  - بناية
+  - مسجد
+  - كنيسة
+  - مدنيين
+  - مدني
+  - المدنيين
+  - نساء
+  - أطفال
+  - عائلة
+  - عائلات
+  - نازحين
+  - نازح
+  - نزوح
+  - مياه
+  - محطة كهرباء
+  - كهرباء
+  - مخبز
+  - مصنع
+  - مزارع
+  - حقل
+  - ميناء
+  - مرفأ
+  - مطار
+  - جسر
+  - طريق
+  - إسعاف
+  - دفاع مدني
+  - صحفيين
+  - صحفي
+  - عمال
+  - سيارات
+  - سيارة
+  - حافلة
+  - بازار
+  - market
+  - hospital
+  - clinic
+  - health centre
+  - health center
+  - school
+  - university
+  - camp
+  - camps
+  - residential
+  - neighbourhood
+  - neighborhood
+  - village
+  - town
+  - city
+  - civilian
+  - civilians
+  - women
+  - children
+  - family
+  - families
+  - mosque
+  - church
+  - shelter
+  - idp
+  - displaced
+  - water
+  - power plant
+  - power station
+  - bakery
+  - factory
+  - farm
+  - ambulance
+  - paramedic
+  - paramedics
+  - journalists
+  - aid workers
+  - apartment
+  - building
+  - bus
+  - car
+  - playground
+  - stadium
+  - port
+  - airport
+  - bridge
+  - road
+
+# 3) الأطراف المنسوبة إليها الوقائع (من الأقل عمومية للأكثر، عشان الأدق يكسب)
+parties:
+  - {pattern: "قوات الدعم السريع", name_ar: "قوات الدعم السريع (السودان)"}
+  - {pattern: "الدعم السريع", name_ar: "قوات الدعم السريع (السودان)"}
+  - {pattern: "rapid support forces", name_ar: "قوات الدعم السريع (السودان)"}
+  - {pattern: "rsf", name_ar: "قوات الدعم السريع (السودان)"}
+  - {pattern: "القوات المسلحة السودانية", name_ar: "الجيش السوداني"}
+  - {pattern: "الجيش السوداني", name_ar: "الجيش السوداني"}
+  - {pattern: "sudanese army", name_ar: "الجيش السوداني"}
+  - {pattern: "sudanese armed forces", name_ar: "الجيش السوداني"}
+  - {pattern: "الطيران الإسرائيلي", name_ar: "إسرائيل (الطيران/الجيش الإسرائيلي)"}
+  - {pattern: "الجيش الإسرائيلي", name_ar: "إسرائيل (الطيران/الجيش الإسرائيلي)"}
+  - {pattern: "الاحتلال الإسرائيلي", name_ar: "إسرائيل (الطيران/الجيش الإسرائيلي)"}
+  - {pattern: "إسرائيل", name_ar: "إسرائيل (الطيران/الجيش الإسرائيلي)"}
+  - {pattern: "israeli military", name_ar: "إسرائيل (الطيران/الجيش الإسرائيلي)"}
+  - {pattern: "israeli forces", name_ar: "إسرائيل (الطيران/الجيش الإسرائيلي)"}
+  - {pattern: "israeli strike", name_ar: "إسرائيل (الطيران/الجيش الإسرائيلي)"}
+  - {pattern: "idf", name_ar: "إسرائيل (الطيران/الجيش الإسرائيلي)"}
+  - {pattern: "israel", name_ar: "إسرائيل (الطيران/الجيش الإسرائيلي)"}
+  - {pattern: "الحوثيين", name_ar: "الحوثيون (أنصار الله)"}
+  - {pattern: "الحوثي", name_ar: "الحوثيون (أنصار الله)"}
+  - {pattern: "أنصار الله", name_ar: "الحوثيون (أنصار الله)"}
+  - {pattern: "houthi", name_ar: "الحوثيون (أنصار الله)"}
+  - {pattern: "الطيران الروسي", name_ar: "روسيا"}
+  - {pattern: "القوات الروسية", name_ar: "روسيا"}
+  - {pattern: "روسيا", name_ar: "روسيا"}
+  - {pattern: "russian forces", name_ar: "روسيا"}
+  - {pattern: "russian army", name_ar: "روسيا"}
+  - {pattern: "russia", name_ar: "روسيا"}
+  - {pattern: "القوات الأوكرانية", name_ar: "أوكرانيا"}
+  - {pattern: "الجيش الأوكراني", name_ar: "أوكرانيا"}
+  - {pattern: "أوكرانيا", name_ar: "أوكرانيا"}
+  - {pattern: "ukrainian forces", name_ar: "أوكرانيا"}
+  - {pattern: "ukrainian army", name_ar: "أوكرانيا"}
+  - {pattern: "ukraine", name_ar: "أوكرانيا"}
+  - {pattern: "قوات سوريا الديمقراطية", name_ar: "قسد (سوريا)"}
+  - {pattern: "قسد", name_ar: "قسد (سوريا)"}
+  - {pattern: "sdf", name_ar: "قسد (سوريا)"}
+  - {pattern: "الجيش السوري", name_ar: "الجيش السوري"}
+  - {pattern: "القوات السورية", name_ar: "الجيش السوري"}
+  - {pattern: "syrian army", name_ar: "الجيش السوري"}
+  - {pattern: "تنظيم الدولة", name_ar: "تنظيم الدولة (داعش)"}
+  - {pattern: "داعش", name_ar: "تنظيم الدولة (داعش)"}
+  - {pattern: "isis", name_ar: "تنظيم الدولة (داعش)"}
+  - {pattern: "islamic state", name_ar: "تنظيم الدولة (داعش)"}
+  - {pattern: "حزب الله", name_ar: "حزب الله"}
+  - {pattern: "hezbollah", name_ar: "حزب الله"}
+  - {pattern: "حزب العمال الكردستاني", name_ar: "حزب العمال الكردستاني (PKK)"}
+  - {pattern: "pkk", name_ar: "حزب العمال الكردستاني (PKK)"}
+  - {pattern: "الجيش التركي", name_ar: "تركيا"}
+  - {pattern: "الطيران التركي", name_ar: "تركيا"}
+  - {pattern: "turkish military", name_ar: "تركيا"}
+  - {pattern: "turkish forces", name_ar: "تركيا"}
+  - {pattern: "الجيش المصري", name_ar: "مصر"}
+  - {pattern: "الطيران المصري", name_ar: "مصر"}
+  - {pattern: "egyptian military", name_ar: "مصر"}
+  - {pattern: "egyptian army", name_ar: "مصر"}
+  - {pattern: "الجيش الليبي", name_ar: "الجيش الليبي"}
+  - {pattern: "حفتر", name_ar: "القوات الموالية لحفتر"}
+  - {pattern: "libyan national army", name_ar: "القوات الموالية لحفتر"}
+  - {pattern: "lna", name_ar: "القوات الموالية لحفتر"}
+  - {pattern: "الحشد الشعبي", name_ar: "الحشد الشعبي"}
+  - {pattern: "الجيش العراقي", name_ar: "الجيش العراقي"}
+  - {pattern: "iraqi army", name_ar: "الجيش العراقي"}
+  - {pattern: "التحالف العربي", name_ar: "التحالف بقيادة السعودية"}
+  - {pattern: "تحالف دعم الشرعية", name_ar: "التحالف بقيادة السعودية"}
+  - {pattern: "saudi-led coalition", name_ar: "التحالف بقيادة السعودية"}
+  - {pattern: "التحالف الدولي", name_ar: "التحالف الدولي (أمريكا)"}
+  - {pattern: "القوات الأمريكية", name_ar: "التحالف الدولي (أمريكا)"}
+  - {pattern: "us-led coalition", name_ar: "التحالف الدولي (أمريكا)"}
+  - {pattern: "us military", name_ar: "التحالف الدولي (أمريكا)"}
+  - {pattern: "الجيش الباكستاني", name_ar: "باكستان"}
+  - {pattern: "pakistani army", name_ar: "باكستان"}
+  - {pattern: "حركة الشباب", name_ar: "حركة الشباب (الصومال)"}
+  - {pattern: "al-shabaab", name_ar: "حركة الشباب (الصومال)"}
+  - {pattern: "الجيش الصومالي", name_ar: "الجيش الصومالي"}
+  - {pattern: "الجيش الإثيوبي", name_ar: "إثيوبيا"}
+  - {pattern: "ethiopian army", name_ar: "إثيوبيا"}
+  - {pattern: "الجيش النيجيري", name_ar: "نيجيريا"}
+  - {pattern: "بوكو حرام", name_ar: "بوكو حرام"}
+  - {pattern: "boko haram", name_ar: "بوكو حرام"}
+  - {pattern: "إيران", name_ar: "إيران"}
+  - {pattern: "iran", name_ar: "إيران"}
+  - {pattern: "المجلس الانتقالي", name_ar: "المجلس الانتقالي الجنوبي (اليمن)"}
+  - {pattern: "stc", name_ar: "المجلس الانتقالي الجنوبي (اليمن)"}
+
+# 4) نوع الذخيرة
+munitions:
+  - {pattern: "قنبلة عنقودية", name: "قنبلة عنقودية"}
+  - {pattern: "ذخيرة عنقودية", name: "ذخيرة عنقودية"}
+  - {pattern: "cluster munition", name: "ذخيرة عنقودية"}
+  - {pattern: "cluster bomb", name: "قنبلة عنقودية"}
+  - {pattern: "قنبلة برميلية", name: "قنبلة برميلية"}
+  - {pattern: "barrel bomb", name: "قنبلة برميلية"}
+  - {pattern: "فوسفور أبيض", name: "قذائف فوسفور أبيض"}
+  - {pattern: "قنبلة فسفورية", name: "قذائف فوسفور أبيض"}
+  - {pattern: "white phosphorus", name: "قذائف فوسفور أبيض"}
+  - {pattern: "صاروخ باليستي", name: "صاروخ باليستي"}
+  - {pattern: "ballistic missile", name: "صاروخ باليستي"}
+  - {pattern: "صاروخ كروز", name: "صاروخ كروز"}
+  - {pattern: "cruise missile", name: "صاروخ كروز"}
+  - {pattern: "فرط صوتي", name: "صاروخ فرط صوتي"}
+  - {pattern: "hypersonic", name: "صاروخ فرط صوتي"}
+  - {pattern: "قذيفة مدفعية", name: "قذيفة مدفعية"}
+  - {pattern: "قذائف مدفعية", name: "قذيفة مدفعية"}
+  - {pattern: "artillery shell", name: "قذيفة مدفعية"}
+  - {pattern: "artillery shelling", name: "قذيفة مدفعية"}
+  - {pattern: "قذيفة هاون", name: "قذيفة هاون"}
+  - {pattern: "mortar shell", name: "قذيفة هاون"}
+  - {pattern: "mortar", name: "قذيفة هاون"}
+  - {pattern: "ذخيرة متسكعة", name: "ذخيرة متسكعة"}
+  - {pattern: "loitering munition", name: "ذخيرة متسكعة"}
+  - {pattern: "kamikaze drone", name: "طائرة مسيّرة انتحارية"}
+  - {pattern: "طائرة مسيّرة", name: "طائرة مسيّرة"}
+  - {pattern: "مسيّرة", name: "طائرة مسيّرة"}
+  - {pattern: "drone", name: "طائرة مسيّرة"}
+  - {pattern: "uav", name: "طائرة مسيّرة"}
+  - {pattern: "لغم أرضي", name: "لغم أرضي"}
+  - {pattern: "landmine", name: "لغم أرضي"}
+  - {pattern: "عبوة ناسفة", name: "عبوة ناسفة"}
+  - {pattern: "ied", name: "عبوة ناسفة"}
+  - {pattern: "قنبلة موجهة", name: "قنبلة موجهة"}
+  - {pattern: "guided bomb", name: "قنبلة موجهة"}
+  - {pattern: "mk-84", name: "قنبلة Mk-84 (2000 رطل)"}
+  - {pattern: "jdam", name: "قنبلة JDAM"}
+  - {pattern: "himars", name: "صاروخ HIMARS"}
+  - {pattern: "atacms", name: "صاروخ ATACMS"}
+  - {pattern: "mlrs", name: "صاروخ MLRS"}
+  - {pattern: "غراد", name: "صاروخ غراد"}
+  - {pattern: "grad", name: "صاروخ غراد"}
+  - {pattern: "سميرتش", name: "صاروخ سميرتش"}
+  - {pattern: "smerch", name: "صاروخ سميرتش"}
+  - {pattern: "إسكندر", name: "صاروخ إسكندر"}
+  - {pattern: "iskander", name: "صاروخ إسكندر"}
+  - {pattern: "شاهد", name: "طائرة شاهد الانتحارية"}
+  - {pattern: "shahed", name: "طائرة شاهد الانتحارية"}
+  - {pattern: "لانسيت", name: "ذخيرة لانسيت المتسكعة"}
+  - {pattern: "lancet", name: "ذخيرة لانسيت المتسكعة"}
+  - {pattern: "ستورم شادو", name: "صاروخ Storm Shadow"}
+  - {pattern: "storm shadow", name: "صاروخ Storm Shadow"}
+  - {pattern: "كاليبر", name: "صاروخ كاليبر"}
+  - {pattern: "kalibr", name: "صاروخ كاليبر"}
+  - {pattern: "كينجال", name: "صاروخ كينجال"}
+  - {pattern: "kinzhal", name: "صاروخ كينجال"}
+  - {pattern: "صاروخ", name: "صاروخ (غير محدد النوع)"}
+  - {pattern: "missile", name: "صاروخ (غير محدد النوع)"}
+  - {pattern: "قنبلة", name: "قنبلة (غير محدد النوع)"}
+  - {pattern: "bomb", name: "قنبلة (غير محدد النوع)"}
+
+# 5) طريقة الإطلاق
+delivery:
+  - {pattern: "غارة جوية", name: "غارة جوية"}
+  - {pattern: "غارات جوية", name: "غارة جوية"}
+  - {pattern: "ضربة جوية", name: "ضربة جوية"}
+  - {pattern: "airstrike", name: "غارة جوية"}
+  - {pattern: "air strike", name: "غارة جوية"}
+  - {pattern: "air raid", name: "غارة جوية"}
+  - {pattern: "قصف مدفعي", name: "قصف مدفعي"}
+  - {pattern: "بالقصف المدفعي", name: "قصف مدفعي"}
+  - {pattern: "artillery", name: "قصف مدفعي"}
+  - {pattern: "shelling", name: "قصف مدفعي"}
+  - {pattern: "قصف صاروخي", name: "قصف صاروخي"}
+  - {pattern: "missile strike", name: "قصف صاروخي"}
+  - {pattern: "قصف بالمسيّرات", name: "هجوم بطائرة مسيّرة"}
+  - {pattern: "طائرة مسيّرة", name: "هجوم بطائرة مسيّرة"}
+  - {pattern: "drone strike", name: "هجوم بطائرة مسيّرة"}
+  - {pattern: "هاون", name: "قذائف هاون"}
+  - {pattern: "mortar", name: "قذائف هاون"}
+  - {pattern: "عبوة ناسفة", name: "تفجير عبوة ناسفة"}
+  - {pattern: "ied", name: "تفجير عبوة ناسفة"}
+  - {pattern: "عملية أرضية", name: "عملية أرضية"}
+  - {pattern: "ground operation", name: "عملية أرضية"}
+  - {pattern: "قصف بحري", name: "قصف بحري"}
+  - {pattern: "من البحر", name: "قصف بحري"}
+  - {pattern: "from the sea", name: "قصف بحري"}
+  - {pattern: "اشتباكات", name: "اشتباكات بالأسلحة الثقيلة"}
+  - {pattern: "غارات", name: "غارة جوية"}
+  - {pattern: "غارة", name: "غارة جوية"}
+  - {pattern: "قصف جوي", name: "قصف جوي"}
+  - {pattern: "airstrikes", name: "غارة جوية"}
+  - {pattern: "air raids", name: "غارة جوية"}
+  - {pattern: "قصف", name: "قصف (غير محدد النوع)"}
+  - {pattern: "shelled", name: "قصف مدفعي"}
+
+# 6) «اللي اتضرر» — تصنيف الأثر لكل واقعة (قائمة محمد بالحرف)
+# بيتجمع كله لو الكلمات موجودة؛ أول تطابق مش بس.
+impact_categories:
+  - {name: "مساكن", patterns: ["منزل", "منازل", "سكني", "سكنية", "شقة", "بناية", "أحياء", "حي", "residential", "apartment", "houses", "homes", "housing", "neighbourhood", "neighborhood"]}
+  - {name: "صحة", patterns: ["مستشفى", "مشفى", "مستوصف", "عيادة", "مركز صحي", "إسعاف", "طقم طبي", "كادر طبي", "أطباء", "طبيب", "دفاع مدني", "hospital", "clinic", "health centre", "health center", "ambulance", "paramedic", "medical", "health facility"]}
+  - {name: "تعليم", patterns: ["مدرسة", "مدارس", "جامعة", "روضة", "طلاب", "تعليم", "school", "university", "students", "education"]}
+  - {name: "مياه", patterns: ["مياه", "شبكة المياه", "محطة مياه", "خزان", "بئر", "صرف صحي", "water", "sewage", "water station"]}
+  - {name: "سبل عيش", patterns: ["سوق", "مزارع", "حقل", "مصنع", "مخبز", "متجر", "محل", "ميناء", "مرفأ", "طريق", "مزرعة", "market", "farm", "factory", "bakery", "shop", "port", "road", "livelihood"]}
+  - {name: "مخيمات ونازحين", patterns: ["مخيم", "مخيمات", "نازحين", "نازح", "نزوح", "إيواء", "خيام", "camp", "idp", "displaced", "shelter"]}
+  - {name: "ذخائر غير منفجرة", patterns: ["ذخائر غير منفجرة", "مخلفات حرب", "لغم", "ألغام", "uxo", "unexploded", "landmine", "cluster munition remnant"]}
+  - {name: "بنية تحتية", patterns: ["كهرباء", "محطة كهرباء", "اتصالات", "جسر", "مطار", "سد", "شبكة", "power plant", "power station", "bridge", "airport", "dam", "telecom", "infrastructure"]}
+  - {name: "غير ذلك", patterns: ["مسجد", "كنيسة", "حسينية", "سيارة", "سيارات", "حافلة", "ملعب", "mosque", "church", "car", "bus", "playground", "stadium", "vehicle"]}
+
+# 7) كلمات بتوسم الخبر كـ"ليس واقعة" (تحليلات، تصريحات، رياضة…)
+exclude:
+  - "تحليل:"
+  - "رأي:"
+  - "opinion:"
+  - "analysis:"
+  - "مباراة"
+  - "الدوري"
+  - "أسعار"
+  - "بورصة"
+  - "زلزال"
+  - "فيلم"
+  - "مسلسل"

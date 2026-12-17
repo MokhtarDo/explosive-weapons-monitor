@@ -1,0 +1,99 @@
+# ============================================================
+# الدورة اليومية: بتشتغل لوحدها كل يوم 18:00 UTC (08:00 مساءً بتوقيت القاهرة)
+# بتجمع، بتحدّث البيانات، بتعمل commit، بترفع المخرجات كـartifacts، وبتنشر Pages.
+# ============================================================
+name: daily-monitor
+
+on:
+  schedule:
+    - cron: "0 18 * * *"     # 18:00 UTC = 08:00 مساءً بتوقيت القاهرة — عدّل السطر ده لتغيير وقت التسليم
+  workflow_dispatch:          # تشغيل يدوي من تبويب Actions
+    inputs:
+      date:
+        description: "تاريخ التقرير YYYY-MM-DD (سيبه فاضي = النهاردة)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write     # عشان يعمل commit للبيانات والمخرجات
+  pages: write        # عشان ينشر GitHub Pages
+  id-token: write
+
+concurrency:
+  group: daily-monitor
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - name: تنزيل الريبو
+        uses: actions/checkout@v4
+
+      - name: تركيب Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: تركيب المكتبات
+        run: pip install -r requirements.txt
+
+      - name: تحديد رابط صفحة GitHub Pages
+        run: |
+          REPO="${{ github.repository }}"
+          OWNER="${REPO%%/*}"
+          NAME="${REPO##*/}"
+          OWNER_LC=$(echo "$OWNER" | tr '[:upper:]' '[:lower:]')
+          if [ "$NAME" = "${OWNER_LC}.github.io" ]; then
+            URL="https://${OWNER_LC}.github.io"
+          else
+            URL="https://${OWNER_LC}.github.io/${NAME}"
+          fi
+          echo "PAGES_URL=$URL" >> "$GITHUB_ENV"
+
+      - name: تشغيل الدورة اليومية
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          RELIEFWEB_APPNAME: ${{ secrets.RELIEFWEB_APPNAME }}
+        run: python main.py --pages-url "$PAGES_URL" ${{ github.event.inputs.date && format('--date {0}', github.event.inputs.date) || '' }}
+
+      - name: حفظ التغييرات في الريبو
+        run: |
+          git config user.name "explosive-monitor-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data reports docs
+          if git diff --staged --quiet; then
+            echo "مفيش تغييرات النهاردة"
+          else
+            git commit -m "تحديث يومي $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: رفع المخرجات كـartifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-output-${{ github.run_id }}
+          path: |
+            reports/
+            data/daily/
+            data/yearly/
+            docs/
+          retention-days: 90
+
+      - name: تجهيز ملفات الصفحة
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: collect
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: نشر GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

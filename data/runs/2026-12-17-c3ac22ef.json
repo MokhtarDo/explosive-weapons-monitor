@@ -1,0 +1,419 @@
+{
+ "run_id": "2026-12-17-c3ac22ef",
+ "date": "2026-12-17",
+ "raw_articles": 1265,
+ "after_filter": 122,
+ "new_incidents": 114,
+ "duplicates_removed": 8,
+ "link_check": {
+  "checked": 114,
+  "ok": 109,
+  "failed": 5
+ },
+ "filter_stats": {
+  "total": 1265,
+  "no_weapon": 886,
+  "no_impact": 207,
+  "short": 1,
+  "excluded": 48,
+  "no_url": 0
+ },
+ "sources": [
+  {
+   "source": "الجزيرة نت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "بي بي سي عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 11
+  },
+  {
+   "source": "DW عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 13
+  },
+  {
+   "source": "فرانس 24 عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 24
+  },
+  {
+   "source": "سكاي نيوز عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 94
+  },
+  {
+   "source": "الأناضول عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "الشرق الأوسط",
+   "type": "rss",
+   "status": "تمام",
+   "count": 300
+  },
+  {
+   "source": "مصراوي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "مدى مصر",
+   "type": "rss",
+   "status": "تمام",
+   "count": 4
+  },
+  {
+   "source": "إيجبت إندبندنت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 10
+  },
+  {
+   "source": "الأناضول English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "العربية",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "سودان تريبيون",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "العربي الجديد",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "الوطن",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "راديو تمازج",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "دبنقا سودان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "Sudan War Monitor",
+   "type": "rss",
+   "status": "تمام",
+   "count": 3
+  },
+  {
+   "source": "الجزيرة English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "ميدل إيست آي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ميدل إيست مونيتور",
+   "type": "rss",
+   "status": "تمام",
+   "count": 46
+  },
+  {
+   "source": "الغارديان - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 35
+  },
+  {
+   "source": "نيويورك تايمز - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 38
+  },
+  {
+   "source": "أخبار الأمم المتحدة - عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 6
+  },
+  {
+   "source": "هيومان رايتس ووتش",
+   "type": "rss",
+   "status": "فشل الطلب (محجوب/غير متاح)",
+   "count": 0
+  },
+  {
+   "source": "أوكرينفورم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "أوريكس (تحليل مفتوح)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "إن بي إيه سوريا",
+   "type": "rss",
+   "status": "تمام",
+   "count": 9
+  },
+  {
+   "source": "غاروي أونلاين (الصومال)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 17
+  },
+  {
+   "source": "سومالي غارديان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 2
+  },
+  {
+   "source": "ريبورتس: رويترز",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (airstrike OR \"air strike\" OR \"air raids",
+   "type": "gdelt",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "GDELT: (missile OR drone OR UAV) (killed OR inj",
+   "type": "gdelt",
+   "status": "فشل/تجاوز حد (429) — اتخطّى باقي استعلامات GDELT",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (cluster munition OR \"explosive weapons\"",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (قصف OR غارة OR صاروخ OR مدفعية) (مستشفى",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (Gaza OR Lebanon OR Sudan OR Yemen OR Sy",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "جوجل: غارات وقصف عربي",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: ضحايا مدنيين",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 76
+  },
+  {
+   "source": "جوجل: airstrike casualties",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: explosive weapons",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 99
+  },
+  {
+   "source": "العربية (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ريبار Rybar",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 16
+  },
+  {
+   "source": "أوكرافسكا",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 8
+  },
+  {
+   "source": "سودان تريبيون (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "الجزيرة (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "سكاي نيوز عربية (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "ReliefWeb",
+   "type": "reliefweb",
+   "status": "محتاج appname (مش موجود في الأسرار) — اتخطّى",
+   "count": 0
+  },
+  {
+   "source": "Reddit",
+   "type": "reddit",
+   "status": "403 من IP سحابي — اشتغل محليًا لو حبيت",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: airstrike hospital",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: shelling civilians",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: غارة مستشفى",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  }
+ ],
+ "day_totals": {
+  "day_incidents": 108,
+  "day_killed": 716,
+  "day_injured": 110,
+  "day_countries": 16,
+  "year_incidents": 114,
+  "year_killed": 723,
+  "year_injured": 122,
+  "year_countries": 17,
+  "with_source": 114
+ },
+ "files": {
+  "docx": "reports/report-2026-12-17.docx",
+  "xlsx": "reports/report-2026-12-17.xlsx",
+  "csv_day": "data/daily/2026-12-17.csv",
+  "json_day": "data/daily/2026-12-17.json",
+  "html": "docs/index.html"
+ },
+ "samples": [
+  {
+   "date": "2026-12-17",
+   "country": "نيجيريا",
+   "location": "غير محدد",
+   "party": "غير محدد",
+   "munition": "ذخيرة جوية غير محددة (مستنتجة من طريقة الإطلاق)",
+   "delivery": "غارة جوية",
+   "killed": 200,
+   "injured": null,
+   "impact": "سبل عيش",
+   "title": "مقتل 200 مدني في غارة جوية نيجيرية على سوق جيلي",
+   "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE8xVGlpTk9rUDJSNTBOejlHWENQdTZJMEFibGh2YUF6ZjVuZXpMaXRHNTBhaDBuekd6bjFBdlJZODFveGg0Mm1vdEln?oc=5",
+   "source_name": "جريدة القدس"
+  },
+  {
+   "date": "2026-12-17",
+   "country": "اليمن",
+   "location": "حجة",
+   "party": "غير محدد",
+   "munition": "ذخيرة جوية غير محددة (مستنتجة من طريقة الإطلاق)",
+   "delivery": "غارة جوية",
+   "killed": 100,
+   "injured": null,
+   "impact": "سبل عيش",
+   "title": "اليمن: أكثر من 100 قتيل في غارات للتحالف استهدفت سوقا شعبيا في حجة",
+   "url": "https://news.google.com/rss/articles/CBMilwNBVV95cUxOWlBpX2VXZUhvZ1B4LTJ1bE9TZGgyT3MtQnFrMDlrd2xuRWFHRWNMS2hEWUJ6azZrWVJab3Z4MDZPU1ktSm1qeTZTRm4yTXJreEhraThkVHFxTXN2ZDVWR1hmY1pydDZLX1RveGx3NGtRQV95ZElXY0N5eTNVdG1GdGxWZWJTVnpVelVUMmc4ZV9uYkR1OVp4Q2JNQ3MwWUJMMmp0d1o5MTdkV2tpRS1NaVR5MThrbk9UTnpEc0RyVG5VY3d0VHh0aVo1amFRUk5IbEdqOWppbVJ5WEVyUW9vRGtrbEQyM19ob1I4R1IzUzllWFM3MFpaX2xVR3ktUHNwNjVjY2pRWXBSRV82ZHlzQU9uQ1BxUE95cHpodElYdDRNYVNCcmU4aVFVRmhBRGtpSVBENFc4M2FRWGYtUGRoU2xtQnRGS3JHb3RfTTNLUmRhMVdEdUZ4bzR0b3pUb2lMVC12YW42SlZxREFEVEdBWFlZeUJxU2VEbERpOHJMdXBPZW5nZm9KSnU1dlRJSUtlVWRIRFNBMA?oc=5",
+   "source_name": "France 24"
+  },
+  {
+   "date": "2026-12-17",
+   "country": "ميانمار",
+   "location": "غير محدد",
+   "party": "غير محدد",
+   "munition": "ذخيرة جوية غير محددة (مستنتجة من طريقة الإطلاق)",
+   "delivery": "غارة جوية",
+   "killed": 60,
+   "injured": null,
+   "impact": "سبل عيش",
+   "title": "مقتل 60 مدنياً في غارات جوية لجيش ميانمار استهدفت حفل زفاف وسوقاً شعبية",
+   "url": "https://news.google.com/rss/articles/CBMi_ANBVV95cUxOXy1XZnJzdTU4X1Fod29SQ1pRbDVZbThXcVB5Ul9kV2ZZSVQtNnRURXVhX0NHYUNRcXAtQ1pSWXp6VmhmRnNNNVNmaUtGaEdvektNSE5hclZXSFBqRWRoSGxuMi1fXzRWYTRLaG1BdkZ3dWVxY01uODdOeVo0bjk0aWV1UzhEWmoxVV9qc2NBVFAtd0d6T2RPMm5uYVVsTlU4akYwa2ZfdjJFblc4QjVrR2VFWnBETl94YzZVNTZ5LVdsZWxKeGVTOFpzUUNMWG4zZ0hVc3dweTltUXdrdS0yVXRHaU9QdVpKQXd5X1VfMC1CRmwzQm0wOXNvWDBYUTR3TThVMktkVUV5akQ5LWJQYmJ5Wlh5RVpzcU5OSDlkZ2lacWJCemFqYk9jaE1aVHdYelJoMl81aWp0cFEtY3huTW5rc0ZFX2ZIeHZTU2MyaHFuN3pQRFZBU3gtWkY3WnhvRlV6OEV1aFUtdnk1Y0hqYkdDb3BBSGtBQ1JqZTdPLUVsV0tSMnJtN20zeDgxdm9lbG0tWlBqeGpscld5N1VhS3R5U0xXSThQUGdyTVZCOWVxcGtMVFVwQzhJVVdrLUlGUTV2eWQ3dDV3WWQ2RWl5azhEMDRadlZWTkxlV3QteUJzNVgzUjNVby13dkhkUC1GUnp0ejhSWmQ1YldH?oc=5",
+   "source_name": "فلسطين أون لاين"
+  },
+  {
+   "date": "2026-12-17",
+   "country": "سوريا",
+   "location": "معرة النعمان",
+   "party": "غير محدد",
+   "munition": "ذخيرة جوية غير محددة (مستنتجة من طريقة الإطلاق)",
+   "delivery": "غارة جوية",
+   "killed": 43,
+   "injured": null,
+   "impact": "سبل عيش",
+   "title": "43 قتيلا في قصف سوق شعبي بـ«معرة النعمان» وموسكو تنفي شن غارات جوية",
+   "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE0yVXFUdEFoTGo0Zy1WbG1ZUFVMV1pZRERNaVFMTURlMjY5QnViaHlxb3o0SkFicWJJeU5ETG1EcFZ2OGxQY3ZNRjFDOTROVDVlakNN0gFTQVVfeXFMTTJVcVR0QWhMajRnLVZsbVlQVUxXWllERE1pUUxNRGUyNjlCdWJoeXFvejRKQWJxYkl5TkRMbURwVnY4bFBjdk1GMUM5NE5UNWVqQ00?oc=5",
+   "source_name": "جريدة عمان"
+  },
+  {
+   "date": "2026-12-17",
+   "country": "السودان",
+   "location": "الخرطوم",
+   "party": "غير محدد",
+   "munition": "غير محدد",
+   "delivery": "اشتباكات بالأسلحة الثقيلة",
+   "killed": 43,
+   "injured": null,
+   "impact": "سبل عيش",
+   "title": "مع تصاعد الاشتباكات.. مقتل 43 شخصاً بقصف سوق شعبي في الخرطوم | تلفزيون سوريا",
+   "url": "https://news.google.com/rss/articles/CBMiuANBVV95cUxPVjF4UThTSmMtcXE0OTdQTURvNF8zZlhuTVVETWdXZldQaldxVlN1LWctTlJQU0FzM1M0QjlkSWpsLUhZYS1LTF9nR0dPdzlmbGI2OVdQYUV5dWMweGtQZzRwLWJTb3h5bFJqQ0d2VHU5UGlXTURMMXVTSTJzY2dMNmZpcFJtZzVCN0tpMVhYVXVFcFVBZTh5X1o2cm5BS25HbG1menJ2UVFsNVRfYnNlN3JQT0ZNdjZQVU1RSUxjdmw4QVlwSXFNZHpFOFdENVpnVlJvQVE2NXhDalE5MHdUMTU5YWN0VG5uSko0MjZ4MENtNW8tLXNlOUpGZVlBWGV3VkpTOUktd29OMU1OV3Q1ZzltbjBra01yNEhtMlpNZUpmVzVvb0xoUUE1ZjRhLVhheXFUNlBYUlZDTkxOOWU2RWRkRU1scnJCb0dSNkluU2JhTmxFNWtDdzNtbTBEb0p1UEtLWThTa0RuelZOb2JCT2ZWRklvSXBhQk43SzJaazdzSExIM002Um9CUVBiZzk2S2NLVXBmNHBsYTdoMWVwYlgzTms4Z081TFdJNU8wUmNYQ3V4ZWVfZNIBvgNBVV95cUxNZEtJbXlkUmZHem93aEI4a1JCcHZSVFZEWkFBSWUzZ1pHVUFpcV9PQUc2aUtDc1JYQS1XZkVlN2tJRFMxN3dDbllSQ2xqZFI2clFmX2FQc3VQa3VWRXNrLXRrS0R3eTVHN3ZhUjMzMHU3WWphMTdDU1FFUW5Yb2FkYzJOdjlHcVF5UHMzQklzQUQ1S3kxUlRJMjNaRVZrN284c0ZOVEtJX3dSSVJOTGwyZU9mRl9NN0pJUnF6RkVxb2xXUjRJZWZaOGNBY3pMYTctRnZtbDBXY1pOVDNZZTdIUUViZnVFQTJoMVF2WFpmTFpSMWZCWHNZaDZPMmR3WEpzR3JHZ3Q3eWU0dlBaNjhYVU9nb25QUHo2LUg5NVlTaXBfLWpzUm41NTR1UUNsLUtrbmFQdWw4US1peWZScHI0Vzlfc3JqYThjbHdUYnEwRHVCeW93QmY5RFl4Sm1EZmhlWG5HYU1OMXI4N2lDY1h6NHRxR01zS0w2MVgzTzN6WkhSSFlGbVhSek9UZlZXNGVNU3VZZ0JlZEMyNTRDSUVMZllZclpQemxUOGNmR0RUWElrMWNaTDQ2NXlRU0tCQQ?oc=5",
+   "source_name": "تلفزيون سوريا"
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+"""قاعدة البيانات: SQLite بسيطة، ملف واحد بيتحفظ في الريبو (data/incidents.db)."""
+from __future__ import annotations
+
+import csv
+import json
+import os
+import sqlite3
+from datetime import datetime
+
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS incidents (
+    id                INTEGER PRIMARY KEY AUTOINCREMENT,
+    url_hash          TEXT UNIQUE NOT NULL,
+    date              TEXT NOT NULL,
+    published_at      TEXT,
+    country           TEXT,
+    country_code      TEXT,
+    location          TEXT,
+    party             TEXT,
+    munition          TEXT,
+    munition_inferred INTEGER DEFAULT 0,
+    delivery          TEXT,
+    killed            INTEGER,
+    injured           INTEGER,
+    casualties_note   TEXT,
+    impact            TEXT,
+    link_status       INTEGER,
+    title             TEXT,
+    description       TEXT,
+    source_name       TEXT,
+    source_type       TEXT,
+    lang              TEXT,
+    url               TEXT,
+    first_seen        TEXT,
+    last_seen         TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_incidents_date ON incidents(date);
+CREATE INDEX IF NOT EXISTS idx_incidents_country ON incidents(country_code);
+
+CREATE TABLE IF NOT EXISTS runs (
+    run_id      TEXT PRIMARY KEY,
+    started_at  TEXT,
+    finished_at TEXT,
+    raw_articles INTEGER,
+    filtered    INTEGER,
+    new_incidents INTEGER,
+    report_json TEXT
+);
+"""
+
+COLUMNS = [
+    "url_hash", "date", "published_at", "country", "country_code", "location", "party",
+    "munition", "munition_inferred", "delivery", "killed", "injured", "casualties_note",
+    "impact", "link_status", "title", "description", "source_name", "source_type", "lang", "url",
+    "first_seen", "last_seen",
+]
+
+
+def connect(path: str) -> sqlite3.Connection:
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    conn = sqlite3.connect(path)
+    conn.row_factory = sqlite3.Row
+    conn.executescript(SCHEMA)
+    return conn
+
+
+def existing_for_date(conn: sqlite3.Connection, date: str) -> list[dict]:
+    rows = conn.execute(
+        "SELECT url_hash, date, country_code, killed, title FROM incidents WHERE date = ?", (date,)
+    ).fetchall()
+    return [dict(r) for r in rows]
+
+
+def insert_incident(conn: sqlite3.Connection, rec: dict) -> None:
+    cols = ", ".join(COLUMNS)
+    marks = ", ".join("?" for _ in COLUMNS)
+    conn.execute(
+        f"INSERT OR IGNORE INTO incidents ({cols}) VALUES ({marks})",
+        [rec.get(c) for c in COLUMNS],
+    )
+    conn.commit()
+
+
+def log_run(conn: sqlite3.Connection, run: dict) -> None:
+    conn.execute(
+        "INSERT OR REPLACE INTO runs (run_id, started_at, finished_at, raw_articles, filtered, new_incidents, report_json)"
+        " VALUES (?, ?, ?, ?, ?, ?, ?)",
+        (
+            run["run_id"], run["started_at"], run["finished_at"], run["raw_articles"],
+            run["filtered"], run["new_incidents"], json.dumps(run.get("sources", []), ensure_ascii=False),
+        ),
+    )
+    conn.commit()
+
+
+def _rows(conn: sqlite3.Connection, where: str, params: tuple) -> list[dict]:
+    cur = conn.execute(
+        f"SELECT * FROM incidents WHERE {where} ORDER BY date DESC, killed DESC, id DESC", params
+    )
+    return [dict(r) for r in cur.fetchall()]
+
+
+def day_rows(conn: sqlite3.Connection, date: str) -> list[dict]:
+    return _rows(conn, "date = ?", (date,))
+
+
+def year_rows(conn: sqlite3.Connection, year: str) -> list[dict]:
+    return _rows(conn, "substr(date,1,4) = ?", (year,))
+
+
+def totals(conn: sqlite3.Connection, year: str) -> dict:
+    row = conn.execute(
+        """SELECT COUNT(*) AS incidents,
+                  COALESCE(SUM(killed),0) AS killed,
+                  COALESCE(SUM(injured),0) AS injured,
+                  COUNT(DISTINCT country_code) AS countries,
+                  COALESCE(SUM(CASE WHEN url IS NOT NULL AND url <> '' THEN 1 ELSE 0 END),0) AS with_source
+           FROM incidents WHERE substr(date,1,4) = ?""",
+        (year,),
+    ).fetchone()
+    return dict(row)
+
+
+def totals_for_day(conn: sqlite3.Connection, date: str) -> dict:
+    row = conn.execute(
+        """SELECT COUNT(*) AS incidents,
+                  COALESCE(SUM(killed),0) AS killed,
+                  COALESCE(SUM(injured),0) AS injured,
+                  COUNT(DISTINCT country_code) AS countries
+           FROM incidents WHERE date = ?""",
+        (date,),
+    ).fetchone()
+    return dict(row)
+
+
+def by_country_for_day(conn: sqlite3.Connection, date: str) -> list[dict]:
+    cur = conn.execute(
+        """SELECT country, country_code, COUNT(*) AS incidents,
+                  COALESCE(SUM(killed),0) AS killed, COALESCE(SUM(injured),0) AS injured
+           FROM incidents WHERE date = ?
+           GROUP BY country_code, country ORDER BY incidents DESC""",
+        (date,),
+    )
+    return [dict(r) for r in cur.fetchall()]
+
+
+def by_country(conn: sqlite3.Connection, year: str) -> list[dict]:
+    cur = conn.execute(
+        """SELECT country, country_code, COUNT(*) AS incidents,
+                  COALESCE(SUM(killed),0) AS killed, COALESCE(SUM(injured),0) AS injured
+           FROM incidents WHERE substr(date,1,4) = ?
+           GROUP BY country_code, country ORDER BY incidents DESC""",
+        (year,),
+    )
+    return [dict(r) for r in cur.fetchall()]
+
+
+def by_day(conn: sqlite3.Connection, year: str) -> list[dict]:
+    cur = conn.execute(
+        """SELECT date, COUNT(*) AS incidents, COALESCE(SUM(killed),0) AS killed
+           FROM incidents WHERE substr(date,1,4) = ? GROUP BY date ORDER BY date""",
+        (year,),
+    )
+    return [dict(r) for r in cur.fetchall()]
+
+
+def by_month(conn: sqlite3.Connection, year: str) -> list[dict]:
+    """عداد شهري للسنة: عدد الوقائع والقتلى والمصابين في كل شهر."""
+    cur = conn.execute(
+        """SELECT substr(date,6,2) AS month, COUNT(*) AS incidents,
+                  COALESCE(SUM(killed),0) AS killed, COALESCE(SUM(injured),0) AS injured
+           FROM incidents WHERE substr(date,1,4) = ?
+           GROUP BY month ORDER BY month""",
+        (year,),
+    )
+    return [dict(r) for r in cur.fetchall()]
+
+
+def export_csv(rows: list[dict], path: str) -> None:
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    fields = ["date", "country", "location", "party", "munition", "delivery", "killed", "injured",
+              "impact", "link_status", "title", "description", "source_name", "url", "published_at"]
+    with open(path, "w", newline="", encoding="utf-8-sig") as fh:
+        writer = csv.DictWriter(fh, fieldnames=fields, extrasaction="ignore")
+        writer.writeheader()
+        for row in rows:
+            writer.writerow(row)
+
+
+def export_json(rows: list[dict], path: str) -> None:
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(rows, fh, ensure_ascii=False, indent=1, default=str)
+
+
+def stamp() -> str:
+    return datetime.utcnow().replace(microsecond=0).isoformat() + "Z"

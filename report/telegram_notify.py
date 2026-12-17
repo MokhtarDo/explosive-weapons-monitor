@@ -1,0 +1,126 @@
+"""إشعار تليجرام يومي عبر بوت مجاني (اختياري).
+محتاج سرّين في الريبو: TELEGRAM_BOT_TOKEN و TELEGRAM_CHAT_ID.
+لو مش موجودين، التطبيق بيكمّل عادي من غير إشعار.
+
+الرسالة: عدد وقائع اليوم + كل واقعة ببياناتها ولينك مصدرها + لينك ملف الورد والإكسل.
+تليجرام بيحدد الرسالة بـ4096 حرف، فالرسالة بتتقسم لعدة رسائل لو لازم.
+"""
+from __future__ import annotations
+
+import html
+import logging
+import os
+
+import requests
+
+log = logging.getLogger(__name__)
+
+MAX_LEN = 3800          # أقل من حد تليجرام (4096) عشان الأمان
+# مفيش حد أقصى لعدد الرسائل: كل وقائع اليوم بتتبعت، لو طالت بتتقسم على رسائل متتالية
+
+
+def _esc(text) -> str:
+    return html.escape(str(text if text is not None else ""), quote=False)
+
+
+def _incident_line(index: int, row: dict) -> str:
+    """سطر واحد لكل واقعة: الدولة | المكان | التاريخ | القتلى | المصابين | نوع الذخيرة | اللي اتضرر | اللينك."""
+    country = _esc(row.get("country") or "غير محدد")
+    place = _esc(row.get("location") or "غير محدد")
+    date = _esc(row.get("date") or "")
+    killed = f"{row['killed']}" if row.get("killed") is not None else "-"
+    injured = f"{row['injured']}" if row.get("injured") is not None else "-"
+    munition = _esc(row.get("munition") or "غير محدد")
+    impact = _esc(row.get("impact") or "غير محدد")
+    source = _esc(row.get("source_name") or "المصدر")
+    link = f"<a href=\"{_esc(row.get('url',''))}\">{source}</a>" if row.get("url") else "بدون لينك"
+    return f"<b>{index})</b> {country} | {place} | {date} | {killed} قتيل | {injured} مصاب | {munition} | {impact} | {link}"
+
+
+def build_messages(date: str, day_rows: list[dict], totals: dict, links: dict,
+                   by_country: list[dict] | None = None) -> list[str]:
+    """رسالة أولى بعدد اليوم وروابط الملفات، وبعدها كل الوقائع موزّعة على رسائل متتالية."""
+    head = [
+        f"<b>رصد الأسلحة المتفجرة — {_esc(date)}</b>",
+        f"النهارده <b>{totals.get('day_incidents', 0)}</b> واقعة موثّقة.",
+        f"قتلى (مسجّل): <b>{totals.get('day_killed', 0)}</b> | مصابين: <b>{totals.get('day_injured', 0)}</b>",
+        f"عداد {date[:4]}: {totals.get('year_incidents', 0)} واقعة، {totals.get('year_killed', 0)} قتيل، "
+        f"{totals.get('year_countries', 0)} دولة",
+    ]
+    if links.get("page"):
+        head.append(f"صفحة اليوم: {_esc(links['page'])}")
+    files = []
+    if links.get("docx"):
+        files.append(f"<a href=\"{_esc(links['docx'])}\">ملف Word</a>")
+    if links.get("xlsx"):
+        files.append(f"<a href=\"{_esc(links['xlsx'])}\">ملف Excel</a>")
+    if files:
+        head.append(" | ".join(files))
+    if by_country:
+        head.append("")
+        head.append(f"<b>العداد التراكمي لكل دولة من 1 يناير {_esc(date[:4])} لحد النهاردة:</b>")
+        parts = [f"{_esc(c.get('country') or 'غير محدد')} {c.get('incidents', 0)}" for c in by_country if c.get("incidents")]
+        line = " | ".join(parts)
+        while len(line) > 700:
+            cut = line.rfind(" | ", 0, 700)
+            if cut <= 0:
+                break
+            head.append(line[:cut])
+            line = line[cut + 3:]
+        if line:
+            head.append(line)
+    head.append("")
+    head.append("<b>كل الوقائع بسطر لكل واحدة:</b>")
+
+    messages: list[str] = []
+    current = "\n".join(head)
+    for i, row in enumerate(day_rows, start=1):
+        block = "\n" + _incident_line(i, row)
+        if len(current) + len(block) > MAX_LEN:
+            messages.append(current)
+            current = f"<b>تكملة وقائع {_esc(date)} ({i}–)</b>"
+        current += block
+    if not day_rows:
+        current += "\nمفيش وقائع مطابقة للمعايير النهاردة."
+    messages.append(current)
+    return messages
+
+
+def send_text(message: str) -> bool:
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        return False
+    try:
+        resp = requests.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            json={
+                "chat_id": chat_id,
+                "text": message,
+                "parse_mode": "HTML",
+                "disable_web_page_preview": True,
+            },
+            timeout=30,
+        )
+        if resp.status_code != 200:
+            log.error("تليجرام رفض الإشعار: %s %s", resp.status_code, resp.text[:300])
+            return False
+        return True
+    except requests.RequestException as exc:
+        log.error("فشل إرسال تليجرام: %s", exc)
+        return False
+
+
+def send(messages: list[str]) -> int:
+    """بيبعت الرسائل بالترتيب ويرجع عدد اللي اتبعت فعلًا."""
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        log.info("إشعار تليجرام متخطّى: التوكن أو chat id مش موجودين في الأسرار")
+        return 0
+    sent = 0
+    for msg in messages:
+        if send_text(msg):
+            sent += 1
+    log.info("تم إرسال %s رسالة تليجرام", sent)
+    return sent

@@ -1,0 +1,51 @@
+# ============================================================
+# إعدادات عامة لتطبيق رصد الأسلحة المتفجرة
+# عدّل هذا الملف لو عايز تغيّر التوقيت أو المسارات أو قواعد الفلترة
+# ============================================================
+
+# التوقيت اللي بتتحسب بيه "الأيام" في التقارير
+timezone: Africa/Cairo
+
+# وقت التسليم اليومي: 18:00 UTC = 08:00 مساءً بتوقيت القاهرة.
+# الوقت الفعلي بيتحدد في سطر cron جوه .github/workflows/daily.yml:
+#       - cron: "0 18 * * *"
+# غيّره هناك (القاهرة شتاءً = UTC+2، صيفًا = UTC+3).
+schedule_utc: "18:00"
+
+# مدة نافذة الجمع (بالساعات) في كل دورة تشغيل
+report_window_hours: 24
+
+# حد أقصى لعدد الأخبار المسحوبة من كل مصدر في الدورة
+max_articles_per_source: 500
+
+http:
+  timeout: 30
+  retries: 3
+  backoff_seconds: 4          # بين كل محاولة والتانية (بتتضاعف)
+  min_interval_per_host: 2.0  # أقل مدة بين طلبين لنفس الموقع (ثانية) - مهم لـ GDELT
+  user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 ExplosiveMonitor/1.0"
+
+paths:
+  data_dir: data
+  reports_dir: reports
+  site_dir: docs
+
+site:
+  title_ar: "مرصد الأسلحة المتفجرة — رصد يومي عالمي"
+  subtitle_ar: "وقائع استخدام الأسلحة المتفجرة وأثرها على المدنيين، من مصادر مفتوحة"
+  max_rows_today: 300
+  max_rows_xlsx: 20000
+
+filters:
+  # لازم كلمة سلاح متفجر + كلمة أثر مدني/منطقة مأهولة (زي ما محمد طلب)
+  require_weapon: true
+  require_impact: true
+  min_title_len: 12
+  max_per_source_per_day: 120
+
+report:
+  main_title_ar: "رصد يومي لوقائع الأسلحة المتفجرة"
+  org_line_ar: "إعداد آلي من مصادر مفتوحة — مرصد محمد مختار"
+  font_name: Arial
+  heading_size: 16
+  body_size: 14

@@ -1,0 +1,359 @@
+#!/usr/bin/env python3
+"""الدورة الكاملة: سحب → فلترة → استخراج → دمج مكرر → تخزين → تقارير → إشعار.
+
+التشغيل:
+    python main.py                  # دورة اليوم (توقيت القاهرة) + كل المخرجات
+    python main.py --date 2026-12-17 --no-notify
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import logging
+import os
+import sys
+import uuid
+from datetime import datetime, timedelta, timezone
+
+import yaml
+
+from collectors import gdelt, googlenews, reliefweb, rss, social, telegram
+from collectors.base import HttpClient
+from extract.dedupe import find_duplicate, url_hash
+from extract.fields import Extractor, description, iso_date
+from extract.filters import Filters
+from extract.normalize import normalize
+from extract.verify import check_links
+from report import docx_report, html_report, telegram_notify, xlsx_report
+from store import db as store
+
+ROOT = os.path.dirname(os.path.abspath(__file__))
+log = logging.getLogger("monitor")
+
+
+def load_yaml(rel_path: str) -> dict:
+    with open(os.path.join(ROOT, rel_path), encoding="utf-8") as fh:
+        return yaml.safe_load(fh) or {}
+
+
+def local_tz(name: str):
+    try:
+        from zoneinfo import ZoneInfo
+        return ZoneInfo(name)
+    except Exception:  # احتياطي لو مفيش بيانات مناطق زمنية
+        return timezone(timedelta(hours=2))
+
+
+def setup_logging(verbose: bool) -> None:
+    logging.basicConfig(
+        level=logging.DEBUG if verbose else logging.INFO,
+        format="%(asctime)s | %(levelname)-7s | %(name)s | %(message)s",
+        datefmt="%H:%M:%S",
+    )
+
+
+def collect_all(client: HttpClient, cfg: dict) -> tuple[list[dict], list[dict]]:
+    """بيشغّل كل المصادر، ولو مصدر وقع التطبيق بيكمّل."""
+    articles: list[dict] = []
+    reports: list[dict] = []
+    jobs = [
+        ("rss", lambda: rss.collect(client, cfg)),
+        ("gdelt", lambda: gdelt.collect(client, cfg)),
+        ("google_news", lambda: googlenews.collect(client, cfg)),
+        ("telegram", lambda: telegram.collect(client, cfg)),
+        ("reliefweb", lambda: reliefweb.collect(client, cfg)),
+        ("reddit", lambda: social.collect_reddit(client, cfg)),
+        ("bluesky", lambda: social.collect_bluesky(client, cfg)),
+    ]
+    for name, job in jobs:
+        try:
+            arts, rep = job()
+            articles.extend(arts)
+            reports.extend(rep)
+            log.info("مصدر %s: %s خبر", name, len(arts))
+        except Exception as exc:  # أي مصدر يفشل مش يوقف الدورة
+            log.exception("مصدر %s وقع: %s", name, exc)
+            reports.append({"source": name, "type": name, "status": f"خطأ: {exc}", "count": 0})
+    return articles, reports
+
+
+def build_records(articles: list[dict], filters: Filters, extractor: Extractor,
+                  cfg: dict, tz) -> tuple[list[dict], dict]:
+    """فلترة + استخراج حقول. بيرجع (سجلات مقبولة, إحصاءات الفلترة)."""
+    accepted: list[dict] = []
+    stats = {"total": len(articles), "no_weapon": 0, "no_impact": 0, "short": 0, "excluded": 0, "no_url": 0}
+    seen_urls: set[str] = set()
+
+    for art in articles:
+        url = (art.get("url") or "").strip()
+        if not url or not url.startswith("http"):
+            stats["no_url"] += 1
+            continue
+        uh = url_hash(url)
+        if uh in seen_urls:
+            continue
+        seen_urls.add(uh)
+
+        check = filters.check(art["title"], art.get("summary", ""))
+        if not check["ok"]:
+            reason = check["reason"]
+            if "سلاح" in reason:
+                stats["no_weapon"] += 1
+            elif "أثر" in reason:
+                stats["no_impact"] += 1
+            elif "قصير" in reason:
+                stats["short"] += 1
+            else:
+                stats["excluded"] += 1
+            continue
+
+        text = normalize(f"{art['title']} {art.get('summary', '')}")
+        country, code = extractor.country(text, art.get("country_hint", ""), normalize(art["title"]))
+        munition, inferred = extractor.munition(text)
+        killed, injured, note = extractor.casualties(text)
+        published = art.get("published")
+        try:
+            pub_dt = datetime.fromisoformat(published) if published else datetime.now(timezone.utc)
+        except ValueError:
+            pub_dt = datetime.now(timezone.utc)
+        if pub_dt.tzinfo is None:
+            pub_dt = pub_dt.replace(tzinfo=timezone.utc)
+
+        accepted.append(
+            {
+                "url_hash": uh,
+                "date": iso_date(pub_dt.astimezone(tz)),
+                "published_at": pub_dt.astimezone(timezone.utc).isoformat(),
+                "country": country or "غير محدد",
+                "country_code": code,
+                "location": extractor.place(text, code),
+                "party": extractor.party(text),
+                "munition": munition,
+                "munition_inferred": 1 if inferred else 0,
+                "delivery": extractor.delivery_method(text),
+                "killed": killed,
+                "injured": injured,
+                "casualties_note": note,
+                "impact": extractor.impact(text),
+                "title": art["title"],
+                "description": description(art["title"], art.get("summary", "")),
+                "source_name": art.get("source_name", ""),
+                "source_type": art.get("source_type", ""),
+                "lang": art.get("lang", ""),
+                "url": url,
+                "first_seen": store.stamp(),
+                "last_seen": store.stamp(),
+            }
+        )
+    return accepted, stats
+
+
+def dedupe(records: list[dict], conn) -> tuple[list[dict], int]:
+    """بيشيل المكرر جوه الدورة وجوه قاعدة البيانات."""
+    fresh: list[dict] = []
+    dup_count = 0
+    buckets: dict[str, list[dict]] = {}
+
+    def bucket_for(date: str) -> list[dict]:
+        if date not in buckets:
+            buckets[date] = store.existing_for_date(conn, date)
+        return buckets[date]
+
+    for rec in records:
+        bucket = bucket_for(rec["date"])
+        if find_duplicate(rec, bucket) is not None:
+            dup_count += 1
+            continue
+        bucket.append(rec)
+        fresh.append(rec)
+    return fresh, dup_count
+
+
+def summarize_totals(day_rows: list[dict], year_totals: dict) -> dict:
+    return {
+        "day_incidents": len(day_rows),
+        "day_killed": sum(r.get("killed") or 0 for r in day_rows),
+        "day_injured": sum(r.get("injured") or 0 for r in day_rows),
+        "day_countries": len({r.get("country_code") for r in day_rows if r.get("country_code")}),
+        "year_incidents": year_totals.get("incidents", 0),
+        "year_killed": year_totals.get("killed", 0),
+        "year_injured": year_totals.get("injured", 0),
+        "year_countries": year_totals.get("countries", 0),
+    }
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description="مرصد الأسلحة المتفجرة — دورة يومية")
+    ap.add_argument("--config", default="config/config.yml")
+    ap.add_argument("--date", default="", help="تاريخ التقرير YYYY-MM-DD (افتراضي: النهاردة بتوقيت القاهرة)")
+    ap.add_argument("--no-notify", action="store_true", help="متبعتش إشعار تليجرام")
+    ap.add_argument("--reports-only", action="store_true",
+                    help="من غير سحب: أعد بناء التقارير والصفحة من قاعدة البيانات الموجودة")
+    ap.add_argument("--pages-url", default=os.environ.get("PAGES_URL", ""), help="رابط GitHub Pages للينكات")
+    ap.add_argument("--verbose", action="store_true")
+    args = ap.parse_args()
+
+    setup_logging(args.verbose)
+    cfg = load_yaml(args.config)
+    cfg["sources_rss"] = load_yaml("config/sources.yml").get("rss", [])
+    src = load_yaml("config/sources.yml")
+    cfg["sources_gdelt"] = src.get("gdelt", {})
+    cfg["sources_googlenews"] = src.get("google_news", {})
+    cfg["sources_telegram"] = src.get("telegram", {})
+    cfg["sources_reliefweb"] = src.get("reliefweb", {})
+    cfg["sources_reddit"] = src.get("reddit", {})
+    cfg["sources_bluesky"] = src.get("bluesky", {})
+    keywords = load_yaml("config/keywords.yml")
+    gazetteer = load_yaml("config/gazetteer.yml")
+
+    tz = local_tz(cfg.get("timezone", "Africa/Cairo"))
+    now_local = datetime.now(tz)
+    report_date = args.date or iso_date(now_local)
+    run_id = f"{report_date}-{uuid.uuid4().hex[:8]}"
+    started = store.stamp()
+
+    paths = cfg.get("paths", {})
+    data_dir = os.path.join(ROOT, paths.get("data_dir", "data"))
+    reports_dir = os.path.join(ROOT, paths.get("reports_dir", "reports"))
+    site_dir = os.path.join(ROOT, paths.get("site_dir", "docs"))
+    db_path = os.path.join(data_dir, "incidents.db")
+
+    conn = store.connect(db_path)
+    if args.reports_only:
+        log.info("إعادة بناء التقارير فقط من قاعدة البيانات (%s)", report_date)
+        articles, source_reports, records = [], [], []
+        stats = {"total": 0, "no_weapon": 0, "no_impact": 0, "short": 0, "excluded": 0, "no_url": 0}
+        fresh, dup_count, link_check = [], 0, {"checked": 0, "ok": 0, "failed": 0}
+    else:
+        log.info("بدء دورة %s (توقيت %s)", report_date, cfg.get("timezone"))
+        client = HttpClient(cfg)
+        articles, source_reports = collect_all(client, cfg)
+        log.info("إجمالي الأخبار المسحوبة: %s", len(articles))
+
+        filters = Filters(keywords, cfg)
+        extractor = Extractor(keywords, gazetteer)
+        records, stats = build_records(articles, filters, extractor, cfg, tz)
+        log.info("عدّت الفلترة: %s من %s", len(records), stats["total"])
+
+        fresh, dup_count = dedupe(records, conn)
+        link_check = check_links(fresh) if fresh else {"checked": 0, "ok": 0, "failed": 0}
+        for rec in fresh:
+            store.insert_incident(conn, rec)
+        log.info("وقائع جديدة: %s (مكرر متشال: %s)", len(fresh), dup_count)
+
+    # ---------- المخرجات ----------
+    day_rows = store.day_rows(conn, report_date)
+    year_rows = store.year_rows(conn, report_date[:4])
+    year_totals = store.totals(conn, report_date[:4])
+    by_country_day = store.by_country_for_day(conn, report_date)
+    by_country_year = store.by_country(conn, report_date[:4])
+    by_month_year = store.by_month(conn, report_date[:4])
+    totals = summarize_totals(day_rows, year_totals)
+    totals["with_source"] = year_totals.get("with_source", 0)
+
+    docx_path = os.path.join(reports_dir, f"report-{report_date}.docx")
+    xlsx_path = os.path.join(reports_dir, f"report-{report_date}.xlsx")
+    docx_report.build(report_date, day_rows, totals, by_country_day or by_country_year,
+                      source_reports, cfg, docx_path)
+    xlsx_report.build(report_date, day_rows, year_rows, year_totals, by_country_year, xlsx_path)
+
+    # نسخ الملفات لمجلد الصفحة عشان تتحمّل من GitHub Pages
+    site_reports = os.path.join(site_dir, "reports")
+    os.makedirs(site_reports, exist_ok=True)
+    import shutil
+    for src_path in (docx_path, xlsx_path):
+        shutil.copy2(src_path, os.path.join(site_reports, os.path.basename(src_path)))
+
+    csv_day = os.path.join(data_dir, "daily", f"{report_date}.csv")
+    json_day = os.path.join(data_dir, "daily", f"{report_date}.json")
+    csv_year = os.path.join(data_dir, "yearly", f"{report_date[:4]}.csv")
+    store.export_csv(day_rows, csv_day)
+    store.export_json(day_rows, json_day)
+    store.export_csv(year_rows, csv_year)
+    html_report.write_year_json(year_rows, os.path.join(site_dir, "data", f"{report_date[:4]}.json"))
+
+    # صفحات الأيام
+    days_dir = os.path.join(site_dir, "days")
+    os.makedirs(days_dir, exist_ok=True)
+    day_list = []
+    for d in store.by_day(conn, report_date[:4]):
+        href = f"days/{d['date']}.html"
+        day_list.append({"date": d["date"], "incidents": d["incidents"], "href": href})
+        if d["date"] != report_date:
+            rows_for_day = store.day_rows(conn, d["date"])
+            html_report.build(
+                d["date"], rows_for_day, [], totals, by_country_year, [], cfg,
+                os.path.join(days_dir, f"{d['date']}.html"),
+                files={"docx": f"../reports/report-{d['date']}.docx",
+                       "xlsx": f"../reports/report-{d['date']}.xlsx"},
+            )
+
+    base = args.pages_url.rstrip("/")
+    links = {
+        "page": f"{base}/" if base else "",
+        "docx": f"{base}/reports/report-{report_date}.docx" if base else "",
+        "xlsx": f"{base}/reports/report-{report_date}.xlsx" if base else "",
+        "csv": f"{base}/data/{report_date[:4]}.json" if base else "",
+    }
+    html_report.build(
+        report_date, day_rows, year_rows, totals, by_country_year, day_list[-30:], cfg,
+        os.path.join(site_dir, "index.html"), by_month=by_month_year,
+        files={"docx": f"reports/report-{report_date}.docx",
+               "xlsx": f"reports/report-{report_date}.xlsx",
+               "csv": f"data/{report_date[:4]}.json"},
+    )
+    html_report.build_index(day_list, totals, cfg, os.path.join(site_dir, "archive.html"), report_date)
+
+    store.log_run(
+        conn,
+        {
+            "run_id": run_id,
+            "started_at": started,
+            "finished_at": store.stamp(),
+            "raw_articles": len(articles),
+            "filtered": len(records),
+            "new_incidents": len(fresh),
+            "sources": source_reports,
+        },
+    )
+
+    run_summary = {
+        "run_id": run_id,
+        "date": report_date,
+        "raw_articles": len(articles),
+        "after_filter": len(records),
+        "new_incidents": len(fresh),
+        "duplicates_removed": dup_count,
+        "link_check": link_check,
+        "filter_stats": stats,
+        "sources": source_reports,
+        "day_totals": totals,
+        "files": {
+            "docx": os.path.relpath(docx_path, ROOT),
+            "xlsx": os.path.relpath(xlsx_path, ROOT),
+            "csv_day": os.path.relpath(csv_day, ROOT),
+            "json_day": os.path.relpath(json_day, ROOT),
+            "html": os.path.relpath(os.path.join(site_dir, "index.html"), ROOT),
+        },
+        "samples": [
+            {k: r.get(k) for k in ("date", "country", "location", "party", "munition", "delivery",
+                                   "killed", "injured", "impact", "title", "url", "source_name")}
+            for r in sorted(fresh, key=lambda r: (r.get("killed") or 0), reverse=True)[:5]
+        ],
+    }
+    os.makedirs(os.path.join(data_dir, "runs"), exist_ok=True)
+    with open(os.path.join(data_dir, "runs", f"{run_id}.json"), "w", encoding="utf-8") as fh:
+        json.dump(run_summary, fh, ensure_ascii=False, indent=1)
+
+    if not args.no_notify:
+        messages = telegram_notify.build_messages(report_date, day_rows, totals, links, by_country_year)
+        run_summary["telegram_messages"] = len(messages)
+        run_summary["telegram_sent"] = telegram_notify.send(messages)
+
+    print(json.dumps(run_summary, ensure_ascii=False, indent=1))
+    conn.close()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} — {{ date }}</title>
+<style>
+  :root { --ink:#16233a; --muted:#5b6b82; --line:#dfe6ef; --bg:#f5f7fa; --accent:#8a1c1c; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: "Segoe UI", Tahoma, Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  header { background:var(--ink); color:#fff; padding:18px 16px; }
+  header h1 { margin:0 0 6px; font-size:20px; }
+  header p { margin:0; font-size:13px; opacity:.85; }
+  .wrap { max-width:1180px; margin:0 auto; padding:16px; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; margin:16px 0; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px; text-align:center; }
+  .card b { display:block; font-size:22px; color:var(--accent); }
+  .card span { font-size:12px; color:var(--muted); }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin:12px 0; }
+  select, input[type=search] { padding:9px 10px; border:1px solid var(--line); border-radius:8px; font-size:14px; background:#fff; min-width:150px; }
+  .count { font-size:13px; color:var(--muted); }
+  h2.sec { font-size:15px; margin:22px 0 8px; }
+  table { width:100%; border-collapse:collapse; background:#fff; font-size:13px; }
+  th[data-k] { cursor:pointer; user-select:none; }
+  th, td { border:1px solid var(--line); padding:7px 8px; text-align:right; vertical-align:top; }
+  th { background:#e8eef7; position:sticky; top:0; font-size:12px; }
+  tr:nth-child(even) td { background:#fbfcfe; }
+  a { color:#0b57a4; }
+  .badge { display:inline-block; background:#f1e7e7; color:var(--accent); border-radius:6px; padding:1px 6px; font-size:11px; }
+  details { margin:18px 0; background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px 14px; }
+  summary { cursor:pointer; font-weight:600; padding:4px 0; }
+  .days { display:flex; flex-wrap:wrap; gap:6px; }
+  .days a { background:#fff; border:1px solid var(--line); border-radius:6px; padding:4px 8px; font-size:12px; text-decoration:none; }
+  footer { color:var(--muted); font-size:12px; padding:18px 0 40px; line-height:1.7; }
+  @media (max-width:720px) {
+    header h1 { font-size:17px; }
+    table { font-size:12px; }
+    th, td { padding:5px 6px; }
+    .hide-sm { display:none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>{{ title }}</h1>
+  <p>{{ subtitle }} — تقرير يوم {{ date }} · آخر تحديث: {{ generated_at }}</p>
+</header>
+<div class="wrap">
+
+  <div class="cards">
+    <div class="card"><b id="c-count">{{ day_incidents }}</b><span>وقائع اليوم</span></div>
+    <div class="card"><b>{{ day_killed }}</b><span>قتلى اليوم (المسجّل)</span></div>
+    <div class="card"><b>{{ day_injured }}</b><span>مصابين اليوم (المسجّل)</span></div>
+    <div class="card"><b>{{ year_incidents }}</b><span>عداد السنة {{ year }}: وقائع</span></div>
+    <div class="card"><b>{{ year_killed }}</b><span>قتلى السنة</span></div>
+    <div class="card"><b>{{ year_countries }}</b><span>دول السنة</span></div>
+  </div>
+
+  <h2 class="sec">العداد التراكمي لكل دولة — من 1 يناير {{ year }} لحد النهاردة ({{ year_incidents }} واقعة)</h2>
+  <table class="sortable" id="ct">
+    <thead><tr>
+      <th data-k="0">الدولة</th><th data-k="1">عدد الوقائع</th><th data-k="2">القتلى</th><th data-k="3">المصابين</th>
+    </tr></thead>
+    <tbody>
+      {% for c in countries %}
+      <tr><td>{{ c.country }}</td><td>{{ c.incidents }}</td><td>{{ c.killed }}</td><td>{{ c.injured }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if months %}
+  <h2 class="sec">العداد الشهري — {{ year }}</h2>
+  <table>
+    <thead><tr><th>الشهر</th><th>عدد الوقائع</th><th>القتلى</th><th>المصابين</th></tr></thead>
+    <tbody>
+      {% for m in months %}
+      <tr><td>{{ m.label }}</td><td>{{ m.incidents }}</td><td>{{ m.killed }}</td><td>{{ m.injured }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+  <h2 class="sec">وقائع {{ date }} ({{ day_incidents }})</h2>
+  <div class="bar">
+    <select id="country"><option value="">كل الدول</option>
+      {% for c in countries %}<option value="{{ c.country }}">{{ c.country }} ({{ c.incidents }})</option>{% endfor %}
+    </select>
+    <input type="search" id="q" placeholder="دوّر في العناوين أو الأماكن">
+    <span class="count" id="shown">المعروض: {{ rows|length }}</span>
+    {% if files %}<a href="{{ files.docx }}">تقرير Word</a> · <a href="{{ files.xlsx }}">ملف Excel</a> · <a href="{{ files.csv }}">CSV</a>{% endif %}
+  </div>
+
+  <table id="tbl">
+    <thead>
+      <tr>
+        <th>الدولة</th><th>التاريخ</th><th class="hide-sm">المكان</th><th class="hide-sm">الطرف</th>
+        <th class="hide-sm">نوع الذخيرة</th><th class="hide-sm">طريقة الإطلاق</th>
+        <th>قتلى</th><th>مصابين</th><th class="hide-sm">اللي اتضرر</th><th>المصدر</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr data-country="{{ r.country }}">
+        <td>{{ r.country }}</td>
+        <td>{{ r.date }}</td>
+        <td class="hide-sm">{{ r.location }}</td>
+        <td class="hide-sm">{{ r.party }}</td>
+        <td class="hide-sm">{{ r.munition }}</td>
+        <td class="hide-sm">{{ r.delivery }}</td>
+        <td>{{ r.killed if r.killed is not none else '-' }}</td>
+        <td>{{ r.injured if r.injured is not none else '-' }}</td>
+        <td class="hide-sm">{{ r.impact }}</td>
+        <td><a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.source_name }}</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  {% if year_rows %}
+  <details>
+    <summary>كل وقائع سنة {{ year }} ({{ year_incidents }})</summary>
+    <table>
+      <thead><tr><th>التاريخ</th><th>الدولة</th><th class="hide-sm">المكان</th><th>قتلى</th><th>مصابين</th><th>المصدر</th></tr></thead>
+      <tbody>
+        {% for r in year_rows %}
+        <tr><td>{{ r.date }}</td><td>{{ r.country }}</td><td class="hide-sm">{{ r.location }}</td>
+            <td>{{ r.killed if r.killed is not none else '-' }}</td>
+            <td>{{ r.injured if r.injured is not none else '-' }}</td>
+            <td><a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.source_name }}</a></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </details>
+  {% endif %}
+
+  {% if days %}
+  <details open>
+    <summary>أرشيف الأيام</summary>
+    <div class="days">
+      {% for d in days %}<a href="{{ d.href }}">{{ d.date }} ({{ d.incidents }})</a>{% endfor %}
+    </div>
+  </details>
+  {% endif %}
+
+  <footer>
+    <div>كل واقعة ليها لينك مصدر ظاهر. مفيش أرقام مقدّرة: الخانة الفاضية معناها إن المصدر مذكرش الرقم.</div>
+    <div>مصادر مفتوحة مجانية: GDELT، ReliefWeb، RSS وكالات، قنوات تليجرام عامة. تحديث آلي يوميًا.</div>
+    <div>آخر تحديث: {{ generated_at }}</div>
+  </footer>
+</div>
+<script>
+  const sel = document.getElementById('country');
+  const q = document.getElementById('q');
+  const rows = Array.from(document.querySelectorAll('#tbl tbody tr'));
+  const shown = document.getElementById('shown');
+  const cCount = document.getElementById('c-count');
+  function apply() {
+    const c = sel.value, term = q.value.trim().toLowerCase();
+    let n = 0;
+    rows.forEach(tr => {
+      const okC = !c || tr.dataset.country === c;
+      const okQ = !term || tr.textContent.toLowerCase().includes(term);
+      const ok = okC && okQ;
+      tr.style.display = ok ? '' : 'none';
+      if (ok) n++;
+    });
+    shown.textContent = 'المعروض: ' + n;
+    cCount.textContent = n;
+  }
+  sel.addEventListener('change', apply);
+  q.addEventListener('input', apply);
+
+  const ct = document.getElementById('ct');
+  if (ct) {
+    ct.querySelectorAll('th[data-k]').forEach((th) => {
+      let asc = false;
+      th.addEventListener('click', () => {
+        asc = !asc;
+        const k = parseInt(th.dataset.k, 10);
+        const rows = Array.from(ct.tBodies[0].rows);
+        rows.sort((a, b) => {
+          const va = a.cells[k].textContent.trim(), vb = b.cells[k].textContent.trim();
+          const na = parseFloat(va), nb = parseFloat(vb);
+          const cmp = (!isNaN(na) && !isNaN(nb)) ? na - nb : va.localeCompare(vb, 'ar');
+          return asc ? cmp : -cmp;
+        });
+        rows.forEach(r => ct.tBodies[0].appendChild(r));
+      });
+    });
+  }
+</script>
+</body>
+</html>

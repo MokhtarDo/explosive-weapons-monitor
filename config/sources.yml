@@ -1,0 +1,104 @@
+# ============================================================
+# المصادر المفتوحة المجانية
+# كل مصدر اتجرّب فعليًا يوم 17 ديسمبر 2026 ومسجّل حالته هنا.
+# enabled: false معناه اتجرّب ورجع محجوب/مقفول من السيرفرات السحابية،
+#            فسبناه مقفول لحد ما يشتغل. جرّبه بنفسك بتشغيل محلي.
+# ممنوع أي مصدر بفلوس أو بمفتاح API مدفوع.
+# ============================================================
+
+rss:
+  # ---- وكالات/صحف عربية ----
+  - {name: "الجزيرة نت", url: "https://www.aljazeera.net/rss", lang: ar, enabled: true}
+  - {name: "بي بي سي عربي", url: "https://feeds.bbci.co.uk/arabic/rss.xml", lang: ar, enabled: true}
+  - {name: "DW عربية", url: "https://rss.dw.com/rdf/rss-ar-all", lang: ar, enabled: true}
+  - {name: "فرانس 24 عربي", url: "https://www.france24.com/ar/rss", lang: ar, enabled: true}
+  - {name: "سكاي نيوز عربية", url: "https://www.skynewsarabia.com/rss", lang: ar, enabled: true}
+  - {name: "الأناضول عربي", url: "https://www.aa.com.tr/ar/rss/default?cat=guncel", lang: ar, enabled: true}
+  - {name: "الشرق الأوسط", url: "https://aawsat.com/feed", lang: ar, enabled: true}
+  - {name: "مصراوي", url: "https://www.youm7.com/rss/SectionRss?SectionID=65", lang: ar, enabled: true}
+  - {name: "مدى مصر", url: "https://www.madamasr.com/ar/feed/", lang: ar, enabled: true}
+  - {name: "إيجبت إندبندنت", url: "https://www.egyptindependent.com/feed/", lang: ar, enabled: true}
+  - {name: "الأناضول English", url: "https://www.aa.com.tr/en/rss/default?cat=world", lang: en, enabled: true}
+  - {name: "العربية", url: "https://english.alarabiya.net/.mrss/ar.xml", lang: ar, enabled: false, note: "403 من IP سحابي"}
+  - {name: "سودان تريبيون", url: "https://sudantribune.com/feed/", lang: en, enabled: false, note: "403 من IP سحابي"}
+  - {name: "العربي الجديد", url: "https://www.newarab.com/rss", lang: en, enabled: false, note: "403 من IP سحابي"}
+  - {name: "الوطن", url: "https://www.elwatannews.com/rss", lang: ar, enabled: false, note: "403 من IP سحابي"}
+
+  # ---- سودان ----
+  - {name: "راديو تمازج", url: "https://radiotamazuj.org/en/feed", lang: en, enabled: true}
+  - {name: "دبنقا سودان", url: "https://www.dabangasudan.org/ar/rss", lang: ar, enabled: true}
+  - {name: "Sudan War Monitor", url: "https://sudanwarmonitor.com/feed", lang: en, enabled: true}
+
+  # ---- عالمي/حقوقي ----
+  - {name: "الجزيرة English", url: "https://www.aljazeera.com/xml/rss/all.xml", lang: en, enabled: true}
+  - {name: "ميدل إيست آي", url: "https://www.middleeasteye.net/rss", lang: en, enabled: true}
+  - {name: "ميدل إيست مونيتور", url: "https://www.middleeastmonitor.com/feed/", lang: en, enabled: true}
+  - {name: "الغارديان - العالم", url: "https://www.theguardian.com/world/rss", lang: en, enabled: true}
+  - {name: "نيويورك تايمز - العالم", url: "https://rss.nytimes.com/services/xml/rss/nyt/World.xml", lang: en, enabled: true}
+  - {name: "أخبار الأمم المتحدة - عربي", url: "https://news.un.org/feed/subscribe/ar/news/all/rss.xml", lang: ar, enabled: true}
+  - {name: "هيومان رايتس ووتش", url: "https://www.hrw.org/rss/news", lang: en, enabled: true}
+  - {name: "أوكرينفورم", url: "https://www.ukrinform.net/rss/block-lastnews", lang: en, enabled: true}
+  - {name: "أوريكس (تحليل مفتوح)", url: "https://www.oryxspioenkop.com/feeds/posts/default", lang: en, enabled: true}
+  - {name: "إن بي إيه سوريا", url: "https://npasyria.com/en/feed/", lang: en, enabled: true}
+  - {name: "غاروي أونلاين (الصومال)", url: "https://www.garoweonline.com/en/rss", lang: en, enabled: true}
+  - {name: "سومالي غارديان", url: "https://www.somaliguardian.com/feed/", lang: en, enabled: true}
+  - {name: "ريبورتس: رويترز", url: "https://www.reuters.com/rssFeed/worldNews", lang: en, enabled: false, note: "رويترز أوقفت RSS (401)"}
+
+# أخبار جوجل المجانية: بتجمع عناوين من مئات المواقع حسب كلمة البحث
+# لو ظهر خطأ 429 (تجاوز الحد) التطبيق بيتخطاها ويكمّل
+google_news:
+  enabled: true
+  hl: ar
+  gl: EG
+  ceid: "EG:ar"
+  queries:
+    - {name: "غارات وقصف عربي", q: "غارة جوية OR قصف مدفعي OR صواريخ OR مسيّرة"}
+    - {name: "ضحايا مدنيين", q: "مقتل مدنيين OR سقوط ضحايا OR مستشفى OR سوق شعبي"}
+    - {name: "airstrike casualties", q: "airstrike OR shelling OR missile strike killed civilians", hl: en, gl: US, ceid: "US:en"}
+    - {name: "explosive weapons", q: "explosive weapons OR cluster munition OR artillery strike civilians", hl: en, gl: US, ceid: "US:en"}
+
+# GDELT DOC 2.0 API — مجاني بدون مفتاح. لازم فاصل زمني بين الطلبات (بيتظبط في config.yml)
+gdelt:
+  enabled: true
+  timespan_hours: 24
+  max_records: 250
+  queries:
+    - '(airstrike OR "air strike" OR "air raids" OR shelling OR artillery) (killed OR injured OR market OR hospital OR school OR "residential" OR camp)'
+    - '(missile OR drone OR UAV) (killed OR injured OR civilians OR hospital OR market)'
+    - '(cluster munition OR "explosive weapons" OR IED OR "unexploded ordnance") (civilians OR killed OR injured)'
+    - '(قصف OR غارة OR صاروخ OR مدفعية) (مستشفى OR سوق OR مدنيين)'
+    - '(Gaza OR Lebanon OR Sudan OR Yemen OR Syria OR Ukraine OR Somalia) (airstrike OR shelling OR artillery OR missile)'
+
+# قنوات تليجرام العامة عبر t.me/s/<channel> — مجاني وبدون حساب
+telegram:
+  enabled: true
+  channels:
+    - {name: "العربية (تليجرام)", handle: alarabiya, lang: ar}
+    - {name: "ريبار Rybar", handle: rybar, lang: ru}
+    - {name: "أوكرافسكا", handle: ukrpravda_news, lang: uk}
+    - {name: "سودان تريبيون (تليجرام)", handle: SudanTribune, lang: en}
+    # القنوات دي مفيهاش معاينة ويب عامة (t.me/s بترجع صفحة فاضية)
+    - {name: "الجزيرة (تليجرام)", handle: AljazeeraChannel, lang: ar, enabled: false}
+    - {name: "سكاي نيوز عربية (تليجرام)", handle: skynewsarabia, lang: ar, enabled: false}
+
+# ReliefWeb API v2 — مجاني لكن لازم appname موافَق عليه من ReliefWeb (مجاني كمان)
+# اطلبه من https://apidoc.reliefweb.int/#appname وحطه في سر الريبو باسم RELIEFWEB_APPNAME
+reliefweb:
+  enabled: true
+  requires_appname: true
+  appname_env: RELIEFWEB_APPNAME
+  limit: 100
+  queries:
+    - '"explosive weapons" OR airstrike OR shelling'
+    - 'protection civilians bombardment'
+
+# Reddit — مجاني بدون مفتاح، بس Reddit بيحجب سيرفرات الاستضافة (403)
+reddit:
+  enabled: false
+  note: "403 من IP سحابي — اشتغل محليًا لو حبيت"
+  subreddits: [syriancivilwar, CombatFootage, sudan, ukraine]
+
+# Bluesky — API عام مجاني بدون مفتاح
+bluesky:
+  enabled: true
+  queries: ["airstrike hospital", "shelling civilians", "غارة مستشفى"]
