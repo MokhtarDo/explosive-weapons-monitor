@@ -94,3 +94,50 @@ class TestTelegramChatId(unittest.TestCase):
 
         with patch.object(tn.requests, "get", return_value=self._Resp({"ok": True, "result": []})):
             self.assertEqual(tn._chat_id_from_updates("x:y"), "")
+
+
+class TestTelegramSend(unittest.TestCase):
+    """اختبار مسار الإرسال كامل (getUpdates + sendMessage) من غير شبكة."""
+
+    class _Resp:
+        def __init__(self, payload, status=200):
+            self._p = payload
+            self.status_code = status
+            self.text = "ok"
+
+        def json(self):
+            return self._p
+
+    def test_send_uses_resolved_chat_and_posts_each_message(self):
+        from unittest.mock import patch
+        import report.telegram_notify as tn
+
+        tn._CHAT_ID_CACHE = None
+        posted = []
+
+        def fake_post(url, **kwargs):
+            posted.append((url, kwargs))
+            return self._Resp({"ok": True})
+
+        def fake_get(url, **kwargs):
+            return self._Resp({"ok": True, "result": [{"update_id": 9, "message": {"chat": {"id": 4242}}}]})
+
+        with patch.dict("os.environ", {"TELEGRAM_BOT_TOKEN": "123:abc"}, clear=False), \
+             patch.object(tn.requests, "get", side_effect=fake_get), \
+             patch.object(tn.requests, "post", side_effect=fake_post):
+            os.environ.pop("TELEGRAM_CHAT_ID", None)
+            sent = tn.send(["رسالة أولى", "رسالة تانية"])
+
+        self.assertEqual(sent, 2)
+        self.assertEqual(len(posted), 2)
+        self.assertIn("sendMessage", posted[0][0])
+        self.assertEqual(posted[0][1]["json"]["chat_id"], "4242")
+
+    def test_send_without_token_is_skipped(self):
+        import report.telegram_notify as tn
+
+        from unittest.mock import patch
+
+        with patch.dict("os.environ", {}, clear=False):
+            os.environ.pop("TELEGRAM_BOT_TOKEN", None)
+            self.assertEqual(tn.send(["x"]), 0)

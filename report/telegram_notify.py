@@ -19,7 +19,7 @@ log = logging.getLogger(__name__)
 
 MAX_LEN = 3800
 MAX_URL_LEN = 120   # فوق كده الرابط بيعطّل الرسالة، فبنستخدم رابط صفحة اليوم
-_CHAT_ID_CACHE: str | None = None          # أقل من حد تليجرام (4096) عشان الأمان
+_CHAT_ID_CACHE: str | None = None
 # مفيش حد أقصى لعدد الرسائل: كل وقائع اليوم بتتبعت، لو طالت بتتقسم على رسائل متتالية
 
 
@@ -146,6 +146,68 @@ def build_messages(date: str, day_rows: list[dict], totals: dict, links: dict,
         messages[-1] += (f"\n… باقي الوقائع ({dropped} واقعة) في ملف الورد المرفق — "
                          f"الإجمالي {len(day_rows)} واقعة.")
     return messages
+
+
+def _chat_id_from_updates(token: str) -> str:
+    """لو TELEGRAM_CHAT_ID مش موجود: بنجيب آخر شات بعت /start للبوت من getUpdates."""
+    try:
+        resp = requests.get(f"https://api.telegram.org/bot{token}/getUpdates", timeout=25)
+        data = resp.json()
+    except (requests.RequestException, ValueError) as exc:
+        log.warning("تعذّر جلب chat id من getUpdates: %s", exc)
+        return ""
+    found = []
+    for upd in data.get("result", []) or []:
+        msg = upd.get("message") or upd.get("edited_message") or upd.get("channel_post") or {}
+        chat = msg.get("chat") or {}
+        if chat.get("id") is not None:
+            found.append((int(upd.get("update_id", 0)), str(chat["id"])))
+    if not found:
+        return ""
+    return max(found)[1]
+
+
+def resolve_chat_id(token: str) -> str:
+    """ترتيب الاختيار: السر TELEGRAM_CHAT_ID، وبعده آخر شات في getUpdates."""
+    global _CHAT_ID_CACHE
+    explicit = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if explicit:
+        return explicit
+    if _CHAT_ID_CACHE is None:
+        _CHAT_ID_CACHE = _chat_id_from_updates(token)
+        if _CHAT_ID_CACHE:
+            log.info("chat id اتحدد أوتوماتيك من getUpdates (آخر شات بعت /start)")
+        else:
+            log.warning("مفيش chat id: مفيش سر TELEGRAM_CHAT_ID ومفيش رسائل في getUpdates "
+                        "(لازم حد يفتح البوت ويبعت /start مرة واحدة)")
+    return _CHAT_ID_CACHE
+
+
+def send_text(message: str) -> bool:
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    if not token:
+        return False
+    chat_id = resolve_chat_id(token)
+    if not chat_id:
+        return False
+    try:
+        resp = requests.post(
+            f"https://api.telegram.org/bot{token}/sendMessage",
+            json={
+                "chat_id": chat_id,
+                "text": message,
+                "parse_mode": "HTML",
+                "disable_web_page_preview": True,
+            },
+            timeout=30,
+        )
+        if resp.status_code != 200:
+            log.error("تليجرام رفض الإشعار: %s %s", resp.status_code, resp.text[:300])
+            return False
+        return True
+    except requests.RequestException as exc:
+        log.error("فشل إرسال تليجرام: %s", exc)
+        return False
 
 
 def send_document(path: str, caption: str = "") -> bool:
