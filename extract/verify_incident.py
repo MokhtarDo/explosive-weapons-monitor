@@ -260,6 +260,11 @@ def _mention_any(text: str, value: str) -> bool:
     return False
 
 
+def _dates_str(text: str, year: int) -> set:
+    """نفس _dates_in_text بس بترجع نصوص ISO للمقارنة."""
+    return {f"{t[0]}-{t[1]:02d}-{t[2]:02d}" for t in _dates_in_text(text, year)}
+
+
 def _dates_in_text(text: str, year: int) -> set:
     """كل التواريخ المذكورة في النص."""
     t = _digits(text)
@@ -320,6 +325,22 @@ def verify(rec: dict, text: str, status: int, gaz: dict, published: str = "",
     date_note = ""
     date_ok = True
     cand = ""
+    # تاريخ الواقعة من نص الخبر: أقرب تاريخ كامل لتاريخ النشر (مش أقدم تاريخ)
+    if dates and rec_date:
+        from datetime import date as _d
+
+        def _dist(t):
+            try:
+                return abs((_d(t[0], t[1], t[2]) - _d(y, mo, d)).days)
+            except ValueError:
+                return 99999
+        near = min(dates, key=_dist)
+        near_s = f"{near[0]}-{near[1]:02d}-{near[2]:02d}"
+        if near_s != rec_date and _dist(near) <= 120 and near_s[:4] == rec_date[:4]:
+            # لازم التاريخ يبقى مذكور في أول النص (متن الخبر) مش في الفوتر
+            head_txt = text[:1500]
+            if near_s in _dates_str(head_txt, y):
+                cand = near_s
     if (y, mo, d) in dates:
         cand = ""
     elif page_date and rec_date and page_date != rec_date:
