@@ -31,7 +31,6 @@ ALWAYS_REJECT = [
     "http", "t.co/", "www.", "&#", "Executive Director", "Key Findings", "Editor", "Director",
     "Conflicts ", "Advertisement", "Photo:", "Video:", "Reuters", "AFP", "dpa", "with AFP",
     "September 2026", "::", "--", "—", "..",
-]
     "اقرأ", "أقرأ", "إقرأ", "اقرا", "بيان", "وزارة", "تعازي", "أعرب عن", "اعرب عن",
     "ندد", "شجب", "رحب", "وللتوضيح", "متابعة", "تتابع",
 ]
