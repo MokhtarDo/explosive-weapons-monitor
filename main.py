@@ -377,6 +377,13 @@ def main() -> int:
                    "xlsx": f"../reports/report-{d['date']}.xlsx"},
         )
 
+    # تنظيف صفحات أيام قديمة مبقاش فيها وقائع محسوبة
+    keep = {d["date"] + ".html" for d in day_list}
+    for old in os.listdir(days_dir):
+        if old.endswith(".html") and old not in keep:
+            os.remove(os.path.join(days_dir, old))
+            log.info("اتشالت صفحة يوم قديمة: %s", old)
+
     # صفحات الشهور
     months_dir = os.path.join(site_dir, "months")
     os.makedirs(months_dir, exist_ok=True)
