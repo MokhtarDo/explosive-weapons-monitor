@@ -133,6 +133,35 @@
   </details>
   {% endif %}
 
+  {% if restored_rows %}
+  <h2 class="sec">اللي رجع النهاردة — وقائع قديمة دخلت أو اترجعت بتاريخها الأصلي ({{ restored_rows|length }})</h2>
+  <table>
+    <thead><tr><th>التاريخ</th><th>الدولة</th><th class="hide-sm">المكان</th><th>قتلى</th><th>مصابين</th><th>المصدر</th></tr></thead>
+    <tbody>
+      {% for r in restored_rows %}
+      <tr><td>{{ r.date }}</td><td>{{ r.country }}</td><td class="hide-sm">{{ r.location }}</td>
+          <td>{{ r.killed if r.killed is not none else '-' }}</td>
+          <td>{{ r.injured if r.injured is not none else '-' }}</td>
+          <td><a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.source_name }}</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
+  {% if pending_rows %}
+  <h2 class="sec">وقائع محتاجة مراجعة ({{ pending_rows|length }}) — مش محسوبة في العدادات</h2>
+  <table>
+    <thead><tr><th>التاريخ</th><th>الدولة</th><th class="hide-sm">سبب المراجعة</th><th>المصدر</th></tr></thead>
+    <tbody>
+      {% for r in pending_rows %}
+      <tr><td>{{ r.date }}</td><td>{{ r.country }}</td>
+          <td class="hide-sm">{{ r.verify_note or '' }}</td>
+          <td><a href="{{ r.url }}" target="_blank" rel="noopener">{{ r.source_name }}</a></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% endif %}
+
   {% if month_pages %}
   <details open>
     <summary>أرشيف الشهور</summary>

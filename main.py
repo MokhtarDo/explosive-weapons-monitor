@@ -409,6 +409,7 @@ def main() -> int:
     html_report.build(
         report_date, day_rows, year_rows, totals, by_country_year, day_list[-30:], cfg,
         os.path.join(site_dir, "index.html"), by_month=by_month_year, month_pages=month_list,
+        pending_rows=pending_rows, restored_rows=restored_rows,
         files={"docx": f"reports/report-{report_date}.docx",
                "xlsx": f"reports/report-{report_date}.xlsx",
                "csv": f"data/{report_date[:4]}.json"},
