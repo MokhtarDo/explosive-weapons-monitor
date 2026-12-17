@@ -24,7 +24,7 @@ from extract.fields import Extractor, description, iso_date
 from extract.filters import Filters
 from extract.normalize import normalize
 from extract.verify import check_links
-from report import docx_report, html_report, telegram_notify, xlsx_report
+from report import docx_cards, docx_report, html_report, telegram_notify, xlsx_report
 from store import db as store
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -255,13 +255,34 @@ def main() -> int:
     xlsx_path = os.path.join(reports_dir, f"report-{report_date}.xlsx")
     docx_report.build(report_date, day_rows, totals, by_country_day or by_country_year,
                       source_reports, cfg, docx_path)
+
+    # ملفين ورد بالبطاقات الكاملة: العالم كله + الدول العربية الـ٢٢
+    from bot.commands import ARAB_STATES
+    arab_day_rows = [r for r in day_rows if r.get("country_code") in ARAB_STATES]
+    arab_day_by_country = [c for c in (by_country_day or by_country_year) if c.get("country_code") in ARAB_STATES]
+    arab_day_totals = {
+        "day_incidents": len(arab_day_rows),
+        "day_killed": sum(r.get("killed") or 0 for r in arab_day_rows),
+        "day_injured": sum(r.get("injured") or 0 for r in arab_day_rows),
+        "day_countries": len({r.get("country_code") for r in arab_day_rows if r.get("country_code")}),
+        "year_incidents": totals.get("year_incidents", 0),
+        "year_killed": totals.get("year_killed", 0),
+        "year_injured": totals.get("year_injured", 0),
+        "year_countries": totals.get("year_countries", 0),
+    }
+    cards_world_path = os.path.join(reports_dir, f"cards-world-{report_date}.docx")
+    cards_arab_path = os.path.join(reports_dir, f"cards-arab-{report_date}.docx")
+    docx_cards.build(report_date, day_rows, totals, by_country_day or by_country_year, cfg,
+                     cards_world_path, "رصد يومي لوقائع الأسلحة المتفجرة — العالم")
+    docx_cards.build(report_date, arab_day_rows, arab_day_totals, arab_day_by_country, cfg,
+                     cards_arab_path, "رصد يومي لوقائع الأسلحة المتفجرة — الدول العربية الـ٢٢")
     xlsx_report.build(report_date, day_rows, year_rows, year_totals, by_country_year, xlsx_path)
 
     # نسخ الملفات لمجلد الصفحة عشان تتحمّل من GitHub Pages
     site_reports = os.path.join(site_dir, "reports")
     os.makedirs(site_reports, exist_ok=True)
     import shutil
-    for src_path in (docx_path, xlsx_path):
+    for src_path in (docx_path, xlsx_path, cards_world_path, cards_arab_path):
         shutil.copy2(src_path, os.path.join(site_reports, os.path.basename(src_path)))
 
     csv_day = os.path.join(data_dir, "daily", f"{report_date}.csv")
@@ -354,12 +375,18 @@ def main() -> int:
         # الملفات الأول عشان تبقى فوق الرسائل (مع أول رسالة)
         if tg_cfg.get("send_documents", True):
             sent_docs = 0
-            if os.path.exists(docx_path):
-                sent_docs += 1 if telegram_notify.send_document(
-                    docx_path, f"تقرير {report_date} — كل الوقائع ببياناتها ولينك مصدرها") else 0
-            if os.path.exists(xlsx_path):
-                sent_docs += 1 if telegram_notify.send_document(
-                    xlsx_path, f"بيانات {report_date} — Excel") else 0
+            caption_world = (
+                f"تقرير {report_date} — العالم: {totals.get('day_incidents', 0)} واقعة اليوم، "
+                f"والعداد التراكمي {totals.get('year_incidents', 0)} واقعة في "
+                f"{totals.get('year_countries', 0)} دولة"
+            )
+            for path, caption in (
+                (cards_world_path, caption_world),
+                (cards_arab_path, f"تقرير {report_date} — الدول العربية الـ٢٢: {len(arab_day_rows)} واقعة اليوم"),
+                (xlsx_path, f"بيانات {report_date} — Excel (وقائع اليوم + كل السنة)"),
+            ):
+                if os.path.exists(path):
+                    sent_docs += 1 if telegram_notify.send_document(path, caption) else 0
             run_summary["telegram_documents"] = sent_docs
         run_summary["telegram_sent"] = telegram_notify.send(messages)
 

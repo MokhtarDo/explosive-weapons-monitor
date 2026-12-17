@@ -2,6 +2,7 @@
 القتلى، المصابين، الأثر/التصنيف، والوصف."""
 from __future__ import annotations
 
+import html
 import re
 from datetime import datetime
 
@@ -195,6 +196,8 @@ class Extractor:
 
 def description(title: str, summary: str, limit: int = 420) -> str:
     """وصف مختصر من غير تكرار العنوان."""
+    title = " ".join(html.unescape(title or "").split())
+    summary = " ".join(html.unescape(summary or "").split())
     body = clip(summary, limit)
     if not body or normalize(body) == normalize(title):
         return clip(title, limit)

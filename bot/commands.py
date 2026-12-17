@@ -10,7 +10,7 @@ import os
 import re
 from datetime import datetime
 
-from report import docx_report, telegram_notify, xlsx_report
+from report import docx_cards, telegram_notify, xlsx_report
 from store import db as store
 
 log = logging.getLogger(__name__)
@@ -95,9 +95,10 @@ def _arab(conn, cfg, date: str, out_dir: str) -> tuple[list[str], list[str]]:
         "year_countries": len({r.get("country_code") for r in rows if r.get("country_code")}),
     }
     os.makedirs(out_dir, exist_ok=True)
-    docx_path = os.path.join(out_dir, f"arab-states-{date}.docx")
+    docx_path = os.path.join(out_dir, f"arab-states-cards-{date}.docx")
     xlsx_path = os.path.join(out_dir, f"arab-states-{date}.xlsx")
-    docx_report.build(date, rows, totals, by_country, [], cfg, docx_path)
+    docx_cards.build(date, rows, totals, by_country, cfg, docx_path,
+                     "وقائع الأسلحة المتفجرة — الدول العربية الـ٢٢ (تراكمي)")
     xlsx_report.build(date, rows, rows, totals, by_country, xlsx_path)
 
     top = " | ".join(f"{c['country']} {c['incidents']}" for c in by_country[:10])

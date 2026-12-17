@@ -1,6 +1,7 @@
 """أدوات مشتركة للسحب: طلبات HTTP بسيطة مع إعادة محاولة وفاصل زمني لكل موقع."""
 from __future__ import annotations
 
+import html
 import logging
 import time
 import urllib.parse
@@ -79,10 +80,10 @@ def article(
     return {
         "source_name": source_name,
         "source_type": source_type,
-        "title": (title or "").strip(),
+        "title": " ".join(html.unescape(title or "").split()),
         "url": (url or "").strip(),
         "published": (published or datetime.now(timezone.utc)).isoformat(),
-        "summary": (summary or "").strip(),
+        "summary": " ".join(html.unescape(summary or "").split()),
         "lang": lang,
         "country_hint": country_hint,
     }

@@ -13,6 +13,10 @@ on:
         description: "تاريخ التقرير YYYY-MM-DD (سيبه فاضي = النهاردة)"
         required: false
         default: ""
+      notify:
+        description: "true = يبعت تليجرام، false = تشغيل صامت للاختبار"
+        required: false
+        default: "true"
 
 permissions:
   contents: write     # عشان يعمل commit للبيانات والمخرجات
@@ -77,7 +81,11 @@ jobs:
           PY
 
       - name: تشغيل الدورة اليومية
-        run: python main.py --pages-url "$PAGES_URL" ${{ github.event.inputs.date && format('--date {0}', github.event.inputs.date) || '' }}
+        run: |
+          EXTRA=""
+          if [ -n "${{ github.event.inputs.date }}" ]; then EXTRA="$EXTRA --date ${{ github.event.inputs.date }}"; fi
+          if [ "${{ github.event.inputs.notify }}" = "false" ]; then EXTRA="$EXTRA --no-notify"; fi
+          python main.py --pages-url "$PAGES_URL" $EXTRA
 
       - name: حفظ التغييرات في الريبو
         run: |
