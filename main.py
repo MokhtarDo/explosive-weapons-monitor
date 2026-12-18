@@ -187,6 +187,14 @@ def dedupe(records: list[dict], conn) -> tuple[list[dict], int]:
     return fresh, dup_count
 
 
+def _in_delivery_window(now=None) -> bool:
+    """هل إحنا جوه نافذة التسليم بتوقيت القاهرة (19:45–20:30)؟ مستقل عن التوقيت الصيفي."""
+    from zoneinfo import ZoneInfo
+    now = now or datetime.now(ZoneInfo("Africa/Cairo"))
+    minutes = now.hour * 60 + now.minute
+    return 19 * 60 + 45 <= minutes <= 20 * 60 + 30
+
+
 def summarize_totals(day_rows: list[dict], year_totals: dict) -> dict:
     return {
         "day_incidents": len(day_rows),
@@ -556,9 +564,8 @@ def main() -> int:
         if run_summary.get("telegram_sent"):
             try:
                 os.makedirs(os.path.join(ROOT, "state"), exist_ok=True)
-                utc_hour = datetime.now(timezone.utc).hour
                 json.dump({"date": report_date, "at": store.stamp(),
-                           "in_window": 17 <= utc_hour < 21,
+                           "in_window": _in_delivery_window(),
                            "messages": run_summary.get("telegram_sent"),
                            "documents": run_summary.get("telegram_documents", 0)},
                           open(os.path.join(ROOT, "state", "last_sent.json"), "w", encoding="utf-8"),

@@ -7,10 +7,10 @@ name: daily-monitor
 
 on:
   schedule:
-    - cron: "45 17 * * *"    # 17:45Z = 7:45م القاهرة شتاءً (الأساسي — الـcron بيتأخر ~30-40 دقيقة)
-    - cron: "0 18 * * *"     # احتياطي 1
-    - cron: "20 18 * * *"    # احتياطي 2
-    - cron: "45 18 * * *"    # احتياطي 3
+    - cron: "0 17 * * *"     # صيفًا (UTC+3) = 8:00م القاهرة
+    - cron: "45 17 * * *"    # شتاءً (UTC+2) = 7:45م القاهرة (الأساسي)
+    - cron: "20 18 * * *"    # احتياطي شتاءً = 8:20م
+    - cron: "45 18 * * *"    # احتياطي
   workflow_dispatch:          # تشغيل يدوي من تبويب Actions
     inputs:
       date:
@@ -55,14 +55,9 @@ jobs:
           else
             echo "need_build=true" >> "$GITHUB_OUTPUT"
           fi
-          HOUR=$(date -u +%H)
-          if [ "$HOUR" -ge 17 ] && [ "$HOUR" -lt 21 ]; then
-            echo "in_window=true" >> "$GITHUB_OUTPUT"
-            echo "داخل نافذة التسليم (17:00Z–21:00Z)"
-          else
-            echo "in_window=false" >> "$GITHUB_OUTPUT"
-            echo "برّه نافذة التسليم — مفيش إرسال"
-          fi
+          IN_WINDOW=$(python -c "from datetime import datetime;from zoneinfo import ZoneInfo;n=datetime.now(ZoneInfo('Africa/Cairo'));m=n.hour*60+n.minute;print('true' if 19*60+45 <= m <= 20*60+30 else 'false')")
+          echo "ساعة القاهرة: $(TZ=Africa/Cairo date +%H:%M) | داخل النافذة: $IN_WINDOW"
+          echo "in_window=$IN_WINDOW" >> "$GITHUB_OUTPUT"
           SENT_DATE=""
           SENT_IN_WINDOW="false"
           if [ -f "state/last_sent.json" ]; then

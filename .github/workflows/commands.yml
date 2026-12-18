@@ -31,10 +31,11 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           TODAY=$(TZ=Africa/Cairo date +%F)
-          HOUR=$(date -u +%H)
-          echo "تاريخ القاهرة: $TODAY | الساعة UTC: $HOUR"
-          if [ "$HOUR" -lt 17 ] || [ "$HOUR" -ge 21 ]; then
-            echo "برّه نافذة التسليم (17:00Z–21:00Z) — مفيش حاجة"; exit 0
+          CAIRO_TIME=$(TZ=Africa/Cairo date +%H:%M)
+          echo "تاريخ القاهرة: $TODAY | ساعة القاهرة: $CAIRO_TIME"
+          IN_WINDOW=$(python -c "from datetime import datetime;from zoneinfo import ZoneInfo;n=datetime.now(ZoneInfo('Africa/Cairo'));m=n.hour*60+n.minute;print('true' if 19*60+45 <= m <= 20*60+30 else 'false')")
+          if [ "$IN_WINDOW" != "true" ]; then
+            echo "برّه نافذة التسليم (19:45–20:30 القاهرة) — مفيش حاجة"; exit 0
           fi
           SENT_DATE=""
           SENT_IN_WINDOW="false"
