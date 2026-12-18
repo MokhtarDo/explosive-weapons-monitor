@@ -37,11 +37,13 @@ jobs:
             echo "برّه نافذة التسليم (17:00Z–21:00Z) — مفيش حاجة"; exit 0
           fi
           SENT_DATE=""
+          SENT_IN_WINDOW="false"
           if [ -f "state/last_sent.json" ]; then
             SENT_DATE=$(python -c "import json;print(json.load(open('state/last_sent.json')).get('date',''))" 2>/dev/null || echo "")
+            SENT_IN_WINDOW=$(python -c "import json;print(str(json.load(open('state/last_sent.json')).get('in_window',False)).lower())" 2>/dev/null || echo "false")
           fi
-          if [ "$SENT_DATE" = "$TODAY" ]; then
-            echo "اتبعث لمحمد النهاردة ($TODAY) — مفيش حاجة"; exit 0
+          if [ "$SENT_DATE" = "$TODAY" ] && [ "$SENT_IN_WINDOW" = "true" ]; then
+            echo "اتبعث لمحمد النهاردة ($TODAY) جوه النافذة — مفيش حاجة"; exit 0
           fi
           echo "لسه ما اتبعتش النهاردة — بطلب تشغيل daily-monitor"
           gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/daily.yml/dispatches" \
