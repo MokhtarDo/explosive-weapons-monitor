@@ -98,7 +98,7 @@ git push -u origin main
 
 ```yaml
 schedule:
-  - cron: "0 18 * * *"    # 18:00 UTC = 08:00 مساءً بتوقيت القاهرة
+  - cron: "45 17 * * *"   # 17:45Z = 7:45 مساءً بتوقيت القاهرة شتاءً (UTC+2)
 ```
 
 لو عايز تغيّر الوقت: افتح `.github/workflows/daily.yml` وعدّل السطر ده.

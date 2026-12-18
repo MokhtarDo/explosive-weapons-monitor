@@ -558,7 +558,7 @@ def main() -> int:
                 os.makedirs(os.path.join(ROOT, "state"), exist_ok=True)
                 utc_hour = datetime.now(timezone.utc).hour
                 json.dump({"date": report_date, "at": store.stamp(),
-                           "in_window": 17 <= utc_hour < 20,
+                           "in_window": 17 <= utc_hour < 21,
                            "messages": run_summary.get("telegram_sent"),
                            "documents": run_summary.get("telegram_documents", 0)},
                           open(os.path.join(ROOT, "state", "last_sent.json"), "w", encoding="utf-8"),
