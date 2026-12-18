@@ -26,34 +26,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: حارس الدورة اليومية (لو الـcron بتاع daily-monitor نام)
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          TODAY=$(TZ=Africa/Cairo date +%F)
-          CAIRO_TIME=$(TZ=Africa/Cairo date +%H:%M)
-          echo "تاريخ القاهرة: $TODAY | ساعة القاهرة: $CAIRO_TIME"
-          IN_WINDOW=$(python -c "from datetime import datetime;from zoneinfo import ZoneInfo;n=datetime.now(ZoneInfo('Africa/Cairo'));m=n.hour*60+n.minute;print('true' if 19*60+45 <= m <= 20*60+30 else 'false')")
-          if [ "$IN_WINDOW" != "true" ]; then
-            echo "برّه نافذة التسليم (19:45–20:30 القاهرة) — مفيش حاجة"; exit 0
-          fi
-          SENT_DATE=""
-          SENT_IN_WINDOW="false"
-          if [ -f "state/last_sent.json" ]; then
-            SENT_DATE=$(python -c "import json;print(json.load(open('state/last_sent.json')).get('date',''))" 2>/dev/null || echo "")
-            SENT_IN_WINDOW=$(python -c "import json;print(str(json.load(open('state/last_sent.json')).get('in_window',False)).lower())" 2>/dev/null || echo "false")
-          fi
-          if [ "$SENT_DATE" = "$TODAY" ] && [ "$SENT_IN_WINDOW" = "true" ]; then
-            echo "اتبعث لمحمد النهاردة ($TODAY) جوه النافذة — مفيش حاجة"; exit 0
-          fi
-          echo "لسه ما اتبعتش النهاردة — بطلب تشغيل daily-monitor"
-          gh api -X POST "repos/${GITHUB_REPOSITORY}/actions/workflows/daily.yml/dispatches" \
-            -f ref=main || echo "طلب التشغيل فشل"
-
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
+
+      - name: حارس التسليم اليومي (الأساس)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python delivery_watchdog.py
+
 
       - run: pip install -r requirements.txt
 
