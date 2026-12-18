@@ -123,6 +123,7 @@ class TestTelegramSend(unittest.TestCase):
             return self._Resp({"ok": True, "result": [{"update_id": 9, "message": {"chat": {"id": 4242}}}]})
 
         with patch.dict("os.environ", {"TELEGRAM_BOT_TOKEN": "123:abc"}, clear=False), \
+             patch.object(tn, "_saved_chat_id", return_value=""), \
              patch.object(tn.requests, "get", side_effect=fake_get), \
              patch.object(tn.requests, "post", side_effect=fake_post):
             os.environ.pop("TELEGRAM_CHAT_ID", None)
@@ -132,6 +133,26 @@ class TestTelegramSend(unittest.TestCase):
         self.assertEqual(len(posted), 2)
         self.assertIn("sendMessage", posted[0][0])
         self.assertEqual(posted[0][1]["json"]["chat_id"], "4242")
+
+    def test_saved_chat_id_beats_getupdates(self):
+        """الـchat id المحفوظ في state له الأولوية على getUpdates (عشان التشغيل الآلي)."""
+        from unittest.mock import patch
+        import report.telegram_notify as tn
+
+        tn._CHAT_ID_CACHE = None
+        posted = []
+
+        def fake_post(url, **kwargs):
+            posted.append((url, kwargs))
+            return self._Resp({"ok": True})
+
+        with patch.dict("os.environ", {"TELEGRAM_BOT_TOKEN": "123:abc"}, clear=False), \
+             patch.object(tn, "_saved_chat_id", return_value="9999"), \
+             patch.object(tn.requests, "post", side_effect=fake_post):
+            os.environ.pop("TELEGRAM_CHAT_ID", None)
+            tn.send(["رسالة"])
+
+        self.assertEqual(posted[0][1]["json"]["chat_id"], "9999")
 
     def test_send_without_token_is_skipped(self):
         import report.telegram_notify as tn
