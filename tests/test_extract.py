@@ -124,6 +124,7 @@ class TestTelegramSend(unittest.TestCase):
 
         with patch.dict("os.environ", {"TELEGRAM_BOT_TOKEN": "123:abc"}, clear=False), \
              patch.object(tn, "_saved_chat_id", return_value=""), \
+             patch.object(tn, "save_chat_id", return_value=None), \
              patch.object(tn.requests, "get", side_effect=fake_get), \
              patch.object(tn.requests, "post", side_effect=fake_post):
             os.environ.pop("TELEGRAM_CHAT_ID", None)
@@ -148,6 +149,7 @@ class TestTelegramSend(unittest.TestCase):
 
         with patch.dict("os.environ", {"TELEGRAM_BOT_TOKEN": "123:abc"}, clear=False), \
              patch.object(tn, "_saved_chat_id", return_value="9999"), \
+             patch.object(tn, "save_chat_id", return_value=None), \
              patch.object(tn.requests, "post", side_effect=fake_post):
             os.environ.pop("TELEGRAM_CHAT_ID", None)
             tn.send(["رسالة"])

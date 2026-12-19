@@ -174,9 +174,15 @@ def _chat_id_from_updates(token: str) -> str:
     return max(found)[1]
 
 
+def _state_dir() -> str:
+    """مجلد الحالة (قابل للتغيير في الاختبارات عبر TELEGRAM_STATE_DIR)."""
+    return os.environ.get("TELEGRAM_STATE_DIR") or os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "state")
+
+
 def _saved_chat_id() -> str:
     """chat id محفوظ من تشغيل سابق (state/telegram_chat_id.json أو offset بتاع الأوامر)."""
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    root = os.path.dirname(_state_dir())
     for rel, key in (("state/telegram_chat_id.json", "chat_id"),
                      ("state/telegram_offset.json", "allowed_chat_id")):
         path = os.path.join(root, rel)
@@ -194,10 +200,9 @@ def save_chat_id(chat_id: str) -> None:
     """نحفظ الـchat id عشان المرات الجاية ما نحتاجش getUpdates."""
     if not chat_id:
         return
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     try:
-        os.makedirs(os.path.join(root, "state"), exist_ok=True)
-        json.dump({"chat_id": chat_id}, open(os.path.join(root, "state", "telegram_chat_id.json"),
+        os.makedirs(_state_dir(), exist_ok=True)
+        json.dump({"chat_id": chat_id}, open(os.path.join(_state_dir(), "telegram_chat_id.json"),
                                              "w", encoding="utf-8"))
     except OSError:
         pass
