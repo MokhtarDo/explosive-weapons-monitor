@@ -1,0 +1,56 @@
+{
+ "run_id": "2026-12-19-9b1d8568",
+ "date": "2026-12-19",
+ "raw_articles": 0,
+ "after_filter": 0,
+ "new_incidents": 0,
+ "duplicates_removed": 0,
+ "link_check": {
+  "checked": 0,
+  "ok": 0,
+  "failed": 0
+ },
+ "filter_stats": {
+  "total": 0,
+  "no_weapon": 0,
+  "no_impact": 0,
+  "short": 0,
+  "excluded": 0,
+  "no_url": 0
+ },
+ "sources": [],
+ "day_totals": {
+  "day_incidents": 11,
+  "day_killed": 42,
+  "day_injured": 0,
+  "day_countries": 4,
+  "year_incidents": 102,
+  "year_killed": 392,
+  "year_injured": 108,
+  "year_countries": 10,
+  "with_source": 102
+ },
+ "files": {
+  "docx": "reports/report-2026-12-19.docx",
+  "xlsx": "reports/report-2026-12-19.xlsx",
+  "csv_day": "data/daily/2026-12-19.csv",
+  "json_day": "data/daily/2026-12-19.json",
+  "html": "docs/index.html"
+ },
+ "samples": [],
+ "telegram_messages": 1,
+ "telegram_documents": 0,
+ "telegram_document_results": [
+  {
+   "file": "cards-world-2026-12-19-cumulative.docx",
+   "ok": false,
+   "error": "HTTP 400: {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: chat not found\"}"
+  },
+  {
+   "file": "cards-arab-2026-12-19-cumulative.docx",
+   "ok": false,
+   "error": "HTTP 400: {\"ok\":false,\"error_code\":400,\"description\":\"Bad Request: chat not found\"}"
+  }
+ ],
+ "telegram_sent": 0
+}
