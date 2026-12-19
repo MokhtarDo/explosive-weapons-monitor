@@ -259,7 +259,7 @@ def send_text(message: str) -> bool:
 
 
 def send_document_detail(path: str, caption: str = "") -> dict:
-    """بيبعت ملف ويرجّع تفاصيل: اسم الملف + ok/failed + رسالة الخطأ."""
+    """بيبعت ملف ويرجّع تفاصيل: اسم الملف + ok/failed + رسالة الخطأ. بيحاول مرتين عند أخطاء الشبكة."""
     info = {"file": os.path.basename(path), "ok": False, "error": ""}
     token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
     if not token:
@@ -272,25 +272,29 @@ def send_document_detail(path: str, caption: str = "") -> dict:
     if not chat_id:
         info["error"] = "مش لاقي chat_id"
         return info
-    try:
-        with open(path, "rb") as fh:
-            resp = requests.post(
-                f"https://api.telegram.org/bot{token}/sendDocument",
-                data={"chat_id": chat_id, "caption": caption[:900]},
-                files={"document": (os.path.basename(path), fh)},
-                timeout=120,
-            )
-        if resp.status_code != 200:
-            log.error("تليجرام رفض الملف %s: %s %s", os.path.basename(path), resp.status_code, resp.text[:200])
-            info["error"] = f"HTTP {resp.status_code}: {resp.text[:200]}"
+    for attempt in (1, 2):
+        try:
+            with open(path, "rb") as fh:
+                resp = requests.post(
+                    f"https://api.telegram.org/bot{token}/sendDocument",
+                    data={"chat_id": chat_id, "caption": caption[:900]},
+                    files={"document": (os.path.basename(path), fh)},
+                    timeout=180,
+                )
+        except requests.RequestException as exc:
+            info["error"] = str(exc)[:200]
+            log.warning("محاولة %s لإرسال %s فشلت: %s", attempt, os.path.basename(path), exc)
+            continue
+        if resp.status_code == 200:
+            log.info("تم إرسال الملف %s", os.path.basename(path))
+            info["ok"] = True
+            info["error"] = ""
             return info
-        log.info("تم إرسال الملف %s", os.path.basename(path))
-        info["ok"] = True
-        return info
-    except requests.RequestException as exc:
-        log.error("فشل إرسال الملف %s: %s", path, exc)
-        info["error"] = str(exc)[:200]
-        return info
+        info["error"] = f"HTTP {resp.status_code}: {resp.text[:200]}"
+        log.error("تليجرام رفض الملف %s: %s", os.path.basename(path), info["error"])
+        if resp.status_code != 429:
+            return info
+    return info
 
 
 def send_document(path: str, caption: str = "") -> bool:

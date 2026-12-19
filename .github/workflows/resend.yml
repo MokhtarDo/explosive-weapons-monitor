@@ -1,0 +1,25 @@
+name: resend-report
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "تاريخ التقرير YYYY-MM-DD (فاضي = حسب last_sent)"
+        required: false
+        default: ""
+permissions:
+  contents: write
+jobs:
+  resend:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: إعادة إرسال الملفات
+        run: python resend_missing.py "${{ github.event.inputs.date }}"
