@@ -1,0 +1,56 @@
+{
+ "run_id": "2026-12-21-8d2d58e5",
+ "date": "2026-12-21",
+ "raw_articles": 0,
+ "after_filter": 0,
+ "new_incidents": 0,
+ "duplicates_removed": 0,
+ "link_check": {
+  "checked": 0,
+  "ok": 0,
+  "failed": 0
+ },
+ "filter_stats": {
+  "total": 0,
+  "no_weapon": 0,
+  "no_impact": 0,
+  "short": 0,
+  "excluded": 0,
+  "no_url": 0
+ },
+ "sources": [],
+ "day_totals": {
+  "day_incidents": 16,
+  "day_killed": 314,
+  "day_injured": 2,
+  "day_countries": 7,
+  "year_incidents": 136,
+  "year_killed": 904,
+  "year_injured": 110,
+  "year_countries": 14,
+  "with_source": 136
+ },
+ "files": {
+  "docx": "reports/report-2026-12-21.docx",
+  "xlsx": "reports/report-2026-12-21.xlsx",
+  "csv_day": "data/daily/2026-12-21.csv",
+  "json_day": "data/daily/2026-12-21.json",
+  "html": "docs/index.html"
+ },
+ "samples": [],
+ "telegram_messages": 1,
+ "telegram_documents": 2,
+ "telegram_document_results": [
+  {
+   "file": "cards-world-2026-12-21-cumulative.docx",
+   "ok": true,
+   "error": ""
+  },
+  {
+   "file": "cards-arab-2026-12-21-cumulative.docx",
+   "ok": true,
+   "error": ""
+  }
+ ],
+ "telegram_sent": 1
+}
