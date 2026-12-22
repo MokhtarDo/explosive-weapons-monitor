@@ -50,7 +50,14 @@ jobs:
         run: |
           TODAY=$(TZ=Africa/Cairo date +%F)
           echo "تاريخ القاهرة: $TODAY"
-          if [ -f "data/daily/$TODAY.json" ] && [ -f "reports/report-$TODAY.docx" ]; then
+          # البناء يتحسب خلص بس لو حصل من الوركفلو النهاردة (state/last_build.json).
+          # إعادة بناء يدوية من بره (مراجعة) مش بتلغي بناء اليوم.
+          BUILD_DATE=""
+          if [ -f "state/last_build.json" ]; then
+            BUILD_DATE=$(python -c "import json;print(json.load(open('state/last_build.json')).get('date',''))" 2>/dev/null || echo "")
+          fi
+          echo "آخر بناء مسجّل: ${BUILD_DATE:-لا شيء}"
+          if [ -f "data/daily/$TODAY.json" ] && [ -f "reports/report-$TODAY.docx" ] && [ "$BUILD_DATE" = "$TODAY" ]; then
             echo "need_build=false" >> "$GITHUB_OUTPUT"
           else
             echo "need_build=true" >> "$GITHUB_OUTPUT"
@@ -121,6 +128,22 @@ jobs:
           EXTRA=""
           if [ -n "${{ github.event.inputs.date }}" ]; then EXTRA="$EXTRA --date ${{ github.event.inputs.date }}"; fi
           python main.py --pages-url "$PAGES_URL" --no-notify $EXTRA
+
+      - name: تسجيل وقت البناء
+        if: steps.guard.outputs.need_build == 'true'
+        run: |
+          python - <<'PY'
+          import json, os
+          from datetime import datetime, timezone
+          from zoneinfo import ZoneInfo
+          now = datetime.now(ZoneInfo("Africa/Cairo"))
+          os.makedirs("state", exist_ok=True)
+          stamp = {"date": now.strftime("%Y-%m-%d"),
+                   "at": now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+          with open("state/last_build.json", "w", encoding="utf-8") as fh:
+              json.dump(stamp, fh, ensure_ascii=False)
+          print("تم تسجيل البناء:", stamp)
+          PY
 
       - name: إرسال تليجرام (جوه نافذة التسليم ولو لسه ما اتبعتش)
         if: steps.guard.outputs.need_send == 'true' && steps.guard.outputs.in_window == 'true' && github.event.inputs.notify != 'false'
