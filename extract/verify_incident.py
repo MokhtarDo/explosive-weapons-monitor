@@ -210,6 +210,25 @@ def _munition_ok(rec: dict, text: str) -> tuple[bool, list[str]]:
     return False, [f"نوع الذخيرة «{mun}» مش مذكور في نص المصدر"]
 
 
+CUMULATIVE_MARKERS = ["منذ", "خلال", "إجمالي", "اجمالي", "الحصيلة", "حصيلة", "حصيله",
+                      "على مدار", "ضمن عملية", "عملية «", "تراكمي", "total", "since",
+                      "in the past", "over the past"]
+
+
+def _is_cumulative_toll(text: str, value) -> bool:
+    """هل الرقم ده حصيلة تراكمية (عملية/فترة) مش واقعة واحدة؟"""
+    if value in (None, "", "-"):
+        return False
+    num = str(int(value))
+    for sentence in re.split(r"[.!؟\n]+", _digits(text)):
+        if not re.search(rf"(?<!\d){num}(?!\d)", sentence):
+            continue
+        low = sentence.strip()
+        if any(m in low for m in CUMULATIVE_MARKERS):
+            return True
+    return False
+
+
 def _number_ok(value, text: str) -> bool:
     if value in (None, "", "-"):
         return True
@@ -383,7 +402,10 @@ def verify(rec: dict, text: str, status: int, gaz: dict, published: str = "",
     m_ok, m_iss = _munition_ok(rec, text)
 
     # 4) الأرقام: الرقم اللي مش في نص المصدر بيتشال
-    if rec.get("killed") is not None and not _number_ok(rec["killed"], text):
+    if rec.get("killed") is not None and _is_cumulative_toll(text, rec["killed"]):
+        corrections["killed"] = None
+        issues.append(f"عدد القتلى {rec['killed']} حصيلة تراكمية (عملية/فترة) مش واقعة واحدة — اتشال")
+    elif rec.get("killed") is not None and not _number_ok(rec["killed"], text):
         corrections["killed"] = None
         issues.append(f"عدد القتلى {rec['killed']} مش في نص المصدر — اتشال")
     if rec.get("injured") is not None and not _number_ok(rec["injured"], text):
