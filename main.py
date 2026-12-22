@@ -177,11 +177,18 @@ def dedupe(records: list[dict], conn) -> tuple[list[dict], int]:
             buckets[date] = store.existing_for_date(conn, date)
         return buckets[date]
 
+    # نفس اللينك في أي يوم = مكرر (الواقعة ممكن ترجع بتاريخ تاني)
+    seen_db_urls = {url_hash(row[0]) for row in conn.execute("SELECT url FROM incidents")}
     for rec in records:
+        rh = url_hash(rec.get("url", ""))
+        if rh in seen_db_urls:
+            dup_count += 1
+            continue
         bucket = bucket_for(rec["date"])
         if find_duplicate(rec, bucket) is not None:
             dup_count += 1
             continue
+        seen_db_urls.add(rh)
         bucket.append(rec)
         fresh.append(rec)
     return fresh, dup_count
@@ -245,6 +252,9 @@ def main() -> int:
     db_path = os.path.join(data_dir, "incidents.db")
 
     conn = store.connect(db_path)
+    repaired = store.refresh_url_hashes(conn)
+    if repaired:
+        log.info("تنضيف مكرر اللينك: %s صف", repaired)
     if args.reports_only:
         log.info("إعادة بناء التقارير فقط من قاعدة البيانات (%s)", report_date)
         articles, source_reports, records = [], [], []

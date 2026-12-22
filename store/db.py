@@ -64,6 +64,38 @@ def connect(path: str) -> sqlite3.Connection:
     return conn
 
 
+def refresh_url_hashes(conn: sqlite3.Connection) -> int:
+    """يظبط الهاش القديم اللي فضل من لينك جوجل قبل التحويل، ويدمج نفس اللينك في صف واحد."""
+    from extract.dedupe import url_hash
+
+    rank = {"verified": 0, "corrected": 1, "needs_review": 2, "removed": 3}
+    rows = [dict(r) for r in conn.execute(
+        "SELECT id, url, url_hash, verify_status FROM incidents").fetchall()]
+    groups = {}
+    for row in rows:
+        groups.setdefault(url_hash(row["url"] or ""), []).append(row)
+    removed = 0
+    for h, group in groups.items():
+        group.sort(key=lambda r: (rank.get(r["verify_status"], 9), r["id"]))
+        keep = group[0]
+        for other in group[1:]:
+            conn.execute("UPDATE incidents SET url_hash=? WHERE id=?",
+                         ("%s#dup%d" % (h, other["id"]), other["id"]))
+            if other["verify_status"] != "removed":
+                conn.execute(
+                    "UPDATE incidents SET verify_status='removed', "
+                    "verify_note=coalesce(verify_note,'') || ' | ' || ? WHERE id=?",
+                    ("مكرر: نفس اللينك متسجل في صف تاني (#%s)" % keep["id"], other["id"]))
+                removed += 1
+        if keep["url_hash"] != h:
+            conn.execute("UPDATE incidents SET url_hash=? WHERE id=?",
+                         ("%s#old%d" % (h, keep["id"]), keep["id"]))
+            conn.execute("UPDATE incidents SET url_hash=? WHERE id=?", (h, keep["id"]))
+    if removed:
+        conn.commit()
+    return removed
+
+
 def existing_for_date(conn: sqlite3.Connection, date: str) -> list[dict]:
     rows = conn.execute(
         "SELECT url_hash, date, country_code, killed, title FROM incidents WHERE date = ?", (date,)
