@@ -25,7 +25,8 @@
   "first_seen": "2026-12-22T17:45:46Z",
   "last_seen": "2026-12-22T17:45:46Z",
   "verify_status": "verified",
-  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)"
+  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)",
+  "link_get": null
  },
  {
   "id": 526,
@@ -53,7 +54,8 @@
   "first_seen": "2026-12-22T17:45:46Z",
   "last_seen": "2026-12-22T17:45:46Z",
   "verify_status": "verified",
-  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)"
+  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)",
+  "link_get": null
  },
  {
   "id": 555,
@@ -81,7 +83,8 @@
   "first_seen": "2026-12-22T17:45:48Z",
   "last_seen": "2026-12-22T17:45:48Z",
   "verify_status": "verified",
-  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)"
+  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)",
+  "link_get": null
  },
  {
   "id": 554,
@@ -109,7 +112,37 @@
   "first_seen": "2026-12-22T17:45:48Z",
   "last_seen": "2026-12-22T17:45:48Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
+ },
+ {
+  "id": 543,
+  "url_hash": "e399ffd5814f1fd1a27b69c42640327b96d26d48",
+  "date": "2026-12-22",
+  "published_at": "2026-12-22T14:59:00+00:00",
+  "country": "أوكرانيا",
+  "country_code": "UA",
+  "location": "دونيتسك",
+  "party": "غير محدد",
+  "munition": "قنبلة (غير محدد النوع)",
+  "munition_inferred": 0,
+  "delivery": "غير محدد",
+  "killed": null,
+  "injured": null,
+  "casualties_note": "",
+  "impact": "المصدر مذكرش",
+  "link_status": 200,
+  "title": "Russian aerial bomb attack on Sloviansk kills municipal worker and injures civilians",
+  "description": "Russian aerial bomb attack on Sloviansk kills municipal worker and injures civilians — In the Donetsk region, Russian invaders attacked Sloviansk with FAB-250 and FAB-500 aerial bombs, resulting in the death of a utility worker; there are also injured civilians.",
+  "source_name": "أوكرينفورم",
+  "source_type": "rss",
+  "lang": "en",
+  "url": "https://www.ukrinform.net/rubric-ato/4197940-russian-aerial-bomb-attack-on-sloviansk-kills-municipal-worker-and-injures-civilians.html",
+  "first_seen": "2026-12-22T17:45:48Z",
+  "last_seen": "2026-12-22T17:45:48Z",
+  "verify_status": "verified",
+  "verify_note": "المكان سلوفيانسك في إقليم دونيتسك الأوكراني؛ الدولة اتصلحت من روسيا لأوكرانيا",
+  "link_get": null
  },
  {
   "id": 538,
@@ -137,7 +170,37 @@
   "first_seen": "2026-12-22T17:45:47Z",
   "last_seen": "2026-12-22T17:45:47Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
+ },
+ {
+  "id": 532,
+  "url_hash": "ce8a5d0ebb4a06cc17465b65c93df2ea38664251",
+  "date": "2026-12-22",
+  "published_at": "2026-12-22T08:59:26+00:00",
+  "country": "العراق",
+  "country_code": "IQ",
+  "location": "البصرة",
+  "party": "غير محدد",
+  "munition": "طائرة مسيّرة",
+  "munition_inferred": 0,
+  "delivery": "غير محدد",
+  "killed": null,
+  "injured": null,
+  "casualties_note": "",
+  "impact": "المصدر مذكرش",
+  "link_status": 200,
+  "title": "Oil tanker hit by unidentified projectile at Iraq’s Basra port",
+  "description": "Oil tanker hit by unidentified projectile at Iraq’s Basra port — Incident comes 2 days after drone attack on SHT2 tanker in Iraqi territorial waters",
+  "source_name": "الأناضول English",
+  "source_type": "rss",
+  "lang": "en",
+  "url": "https://www.aa.com.tr/en/middle-east/oil-tanker-hit-by-unidentified-projectile-at-iraq-s-basra-port/4167021",
+  "first_seen": "2026-12-22T17:45:46Z",
+  "last_seen": "2026-12-22T17:45:46Z",
+  "verify_status": "verified",
+  "verify_note": "المكان «البصرة» مش مذكور في نص المصدر | اتأكدت بعد مطابقة اسم المكان اللاتيني في نص المصدر",
+  "link_get": null
  },
  {
   "id": 529,
@@ -165,7 +228,8 @@
   "first_seen": "2026-12-22T17:45:46Z",
   "last_seen": "2026-12-22T17:45:46Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 528,
@@ -193,7 +257,8 @@
   "first_seen": "2026-12-22T17:45:46Z",
   "last_seen": "2026-12-22T17:45:46Z",
   "verify_status": "corrected",
-  "verify_note": "التاريخ اتصحّح من المصدر: 2026-12-21 -> 2026-12-22"
+  "verify_note": "التاريخ اتصحّح من المصدر: 2026-12-21 -> 2026-12-22",
+  "link_get": null
  },
  {
   "id": 527,
@@ -221,7 +286,8 @@
   "first_seen": "2026-12-22T17:45:46Z",
   "last_seen": "2026-12-22T17:45:46Z",
   "verify_status": "verified",
-  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)"
+  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)",
+  "link_get": null
  },
  {
   "id": 524,
@@ -249,7 +315,8 @@
   "first_seen": "2026-12-22T17:45:46Z",
   "last_seen": "2026-12-22T17:45:46Z",
   "verify_status": "verified",
-  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)"
+  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)",
+  "link_get": null
  },
  {
   "id": 522,
@@ -277,35 +344,8 @@
   "first_seen": "2026-12-22T17:45:46Z",
   "last_seen": "2026-12-22T17:45:46Z",
   "verify_status": "verified",
-  "verify_note": ""
- },
- {
-  "id": 418,
-  "url_hash": "a36f58e6bd474745ebd07e3d3d92fc61fd9a0bad",
-  "date": "2026-12-21",
-  "published_at": "2026-12-21T13:52:02+00:00",
-  "country": "السودان",
-  "country_code": "SD",
-  "location": "نيالا",
-  "party": "غير محدد",
-  "munition": "غير محدد",
-  "munition_inferred": 0,
-  "delivery": "قصف (غير محدد النوع)",
-  "killed": 43,
-  "injured": null,
-  "casualties_note": "",
-  "impact": "أطباء بلا حدود: مقتل 43 شخصا بقصف على سوق وملعب في السودان بينهم 10 أطفال، وإصابة أكثر من 150 آخرين في الهجوم بمدينة نيالا بولاية جنوب دارفور",
-  "link_status": 200,
-  "title": "أطباء بلا حدود: مقتل 43 شخصا بقصف على سوق وملعب في السودان",
-  "description": "أطباء بلا حدود: مقتل 43 شخصا بقصف على سوق وملعب في السودان — بينهم 10 أطفال، وإصابة أكثر من 150 آخرين في الهجوم بمدينة نيالا بولاية جنوب دارفور",
-  "source_name": "الأناضول عربي",
-  "source_type": "rss",
-  "lang": "ar",
-  "url": "https://www.aa.com.tr/ar/%D8%AF%D9%88%D9%84%D9%8A/%D8%A3%D8%B7%D8%A8%D8%A7%D8%A1-%D8%A8%D9%84%D8%A7-%D8%AD%D8%AF%D9%88%D8%AF-%D9%85%D9%82%D8%AA%D9%84-43-%D8%B4%D8%AE%D8%B5%D8%A7-%D8%A8%D9%82%D8%B5%D9%81-%D8%B9%D9%84%D9%89-%D8%B3%D9%88%D9%82-%D9%88%D9%85%D9%84%D8%B9%D8%A8-%D9%81%D9%8A-%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86-/4166132",
-  "first_seen": "2026-12-21T17:33:11Z",
-  "last_seen": "2026-12-21T17:33:11Z",
-  "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 445,
@@ -333,7 +373,8 @@
   "first_seen": "2026-12-21T17:33:12Z",
   "last_seen": "2026-12-21T17:33:12Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 416,
@@ -361,7 +402,8 @@
   "first_seen": "2026-12-21T17:33:11Z",
   "last_seen": "2026-12-21T17:33:11Z",
   "verify_status": "verified",
-  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)"
+  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)",
+  "link_get": null
  },
  {
   "id": 443,
@@ -389,7 +431,8 @@
   "first_seen": "2026-12-21T17:33:12Z",
   "last_seen": "2026-12-21T17:33:12Z",
   "verify_status": "verified",
-  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)"
+  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)",
+  "link_get": null
  },
  {
   "id": 436,
@@ -417,7 +460,8 @@
   "first_seen": "2026-12-21T17:33:12Z",
   "last_seen": "2026-12-21T17:33:12Z",
   "verify_status": "verified",
-  "verify_note": " | الرقم 207 كان حصيلة تراكمية لعملية «فجر اليمن» (77 غارة) مش واقعة واحدة — اتصحح لرقم الواقعة: وفاة عامل وإصابة 2 بقصف رصيف جازان"
+  "verify_note": " | الرقم 207 كان حصيلة تراكمية لعملية «فجر اليمن» (77 غارة) مش واقعة واحدة — اتصحح لرقم الواقعة: وفاة عامل وإصابة 2 بقصف رصيف جازان",
+  "link_get": null
  },
  {
   "id": 558,
@@ -445,7 +489,8 @@
   "first_seen": "2026-12-22T17:45:48Z",
   "last_seen": "2026-12-22T17:45:48Z",
   "verify_status": "corrected",
-  "verify_note": "التاريخ اتصحّح من المصدر: 2026-12-22 -> 2026-12-21"
+  "verify_note": "التاريخ اتصحّح من المصدر: 2026-12-22 -> 2026-12-21",
+  "link_get": null
  },
  {
   "id": 534,
@@ -473,7 +518,8 @@
   "first_seen": "2026-12-22T17:45:46Z",
   "last_seen": "2026-12-22T17:45:46Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 531,
@@ -501,7 +547,8 @@
   "first_seen": "2026-12-22T17:45:46Z",
   "last_seen": "2026-12-22T17:45:46Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 530,
@@ -529,7 +576,8 @@
   "first_seen": "2026-12-22T17:45:46Z",
   "last_seen": "2026-12-22T17:45:46Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 438,
@@ -557,7 +605,8 @@
   "first_seen": "2026-12-21T17:33:12Z",
   "last_seen": "2026-12-21T17:33:12Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 437,
@@ -585,7 +634,8 @@
   "first_seen": "2026-12-21T17:33:12Z",
   "last_seen": "2026-12-21T17:33:12Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 432,
@@ -613,7 +663,37 @@
   "first_seen": "2026-12-21T17:33:12Z",
   "last_seen": "2026-12-21T17:33:12Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
+ },
+ {
+  "id": 431,
+  "url_hash": "b8cadac242e05dcc2f1427740e61d291e706c94a",
+  "date": "2026-12-21",
+  "published_at": "2026-12-21T11:58:00+00:00",
+  "country": "أوكرانيا",
+  "country_code": "UA",
+  "location": "سومي",
+  "party": "غير محدد",
+  "munition": "طائرة مسيّرة",
+  "munition_inferred": 0,
+  "delivery": "غير محدد",
+  "killed": null,
+  "injured": null,
+  "casualties_note": "",
+  "impact": "المصدر مذكرش",
+  "link_status": 200,
+  "title": "Russian attack destroys clinic building in Sumy region",
+  "description": "Russian attack destroys clinic building in Sumy region — In the Sumy region, a general practice family medicine clinic in the village of Rizdvo Presvjatoi Bohorodytsi, Mykolaiv rural community, Sumy district, was burnt down following an attack by an enemy ‘Shahed’ drone.",
+  "source_name": "أوكرينفورم",
+  "source_type": "rss",
+  "lang": "en",
+  "url": "https://www.ukrinform.net/rubric-ato/4197473-russian-attack-destroys-clinic-building-in-sumy-region.html",
+  "first_seen": "2026-12-21T17:33:12Z",
+  "last_seen": "2026-12-21T17:33:12Z",
+  "verify_status": "verified",
+  "verify_note": "المكان «سومي» مش مذكور في نص المصدر | اتأكدت بعد مطابقة اسم المكان اللاتيني في نص المصدر",
+  "link_get": null
  },
  {
   "id": 425,
@@ -641,7 +721,8 @@
   "first_seen": "2026-12-21T17:33:11Z",
   "last_seen": "2026-12-21T17:33:11Z",
   "verify_status": "verified",
-  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)"
+  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)",
+  "link_get": null
  },
  {
   "id": 423,
@@ -669,7 +750,8 @@
   "first_seen": "2026-12-21T17:33:11Z",
   "last_seen": "2026-12-21T17:33:11Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 421,
@@ -697,7 +779,8 @@
   "first_seen": "2026-12-21T17:33:11Z",
   "last_seen": "2026-12-21T17:33:11Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 420,
@@ -725,7 +808,8 @@
   "first_seen": "2026-12-21T17:33:11Z",
   "last_seen": "2026-12-21T17:33:11Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 419,
@@ -753,7 +837,8 @@
   "first_seen": "2026-12-21T17:33:11Z",
   "last_seen": "2026-12-21T17:33:11Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 415,
@@ -781,7 +866,8 @@
   "first_seen": "2026-12-21T17:33:11Z",
   "last_seen": "2026-12-21T17:33:11Z",
   "verify_status": "verified",
-  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)"
+  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)",
+  "link_get": null
  },
  {
   "id": 414,
@@ -809,35 +895,8 @@
   "first_seen": "2026-12-21T17:33:11Z",
   "last_seen": "2026-12-21T17:33:11Z",
   "verify_status": "verified",
-  "verify_note": ""
- },
- {
-  "id": 306,
-  "url_hash": "d694a65496c268a31ca7f067dc8dee24160c0d73",
-  "date": "2026-12-20",
-  "published_at": "2026-12-20T12:37:35+00:00",
-  "country": "السودان",
-  "country_code": "SD",
-  "location": "نيالا",
-  "party": "غير محدد",
-  "munition": "طائرة مسيّرة",
-  "munition_inferred": 0,
-  "delivery": "قصف جوي",
-  "killed": 13,
-  "injured": null,
-  "casualties_note": "",
-  "impact": "المصدر مذكرش",
-  "link_status": 200,
-  "title": "السودان: مقتل 13 شخصاً في قصف بمسيرة في دارفور، وفرض حظر للتجوال في القضارف",
-  "description": "السودان: مقتل 13 شخصاً في قصف بمسيرة في دارفور، وفرض حظر للتجوال في القضارف — مقتل 13 شخصاً، بينهم أطفال، في قصف جوي استهدف ملعباً لكرة القدم في مدينة نيالا بولاية جنوب دارفور غربي السودان، وفق حصيلة أولية.",
-  "source_name": "بي بي سي عربي",
-  "source_type": "rss",
-  "lang": "ar",
-  "url": "https://www.bbc.com/arabic/articles/crpddll5147xo?at_medium=RSS&at_campaign=rss",
-  "first_seen": "2026-12-20T17:45:24Z",
-  "last_seen": "2026-12-20T17:45:24Z",
-  "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 330,
@@ -865,7 +924,37 @@
   "first_seen": "2026-12-20T17:45:26Z",
   "last_seen": "2026-12-20T17:45:26Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
+ },
+ {
+  "id": 320,
+  "url_hash": "826aa2c40ce815217e6ac0d72ab333493e3129b9",
+  "date": "2026-12-20",
+  "published_at": "2026-12-20T06:20:41+00:00",
+  "country": "فلسطين",
+  "country_code": "PS",
+  "location": "غزة",
+  "party": "غير محدد",
+  "munition": "ذخيرة جوية (مستنتجة)",
+  "munition_inferred": 1,
+  "delivery": "غارة جوية",
+  "killed": 2,
+  "injured": null,
+  "casualties_note": "",
+  "impact": "المصدر مذكرش",
+  "link_status": 200,
+  "title": "Israeli air strike kills two, wounds several others in Gaza",
+  "description": "Israeli air strike kills two, wounds several others in Gaza — <article data-history-node-id=\"452604\" about=\"https://www.middleeasteye.net/live-blog/live-blog-update/israeli-airstrike-kills-two-wounds-several-others-gaza\" class=\"live-blog-update default clearfix\"> <h2> <a href=\"https://www.middleeasteye.net/live-blog/live-blog-update/israeli-airstrike-kills-two-wounds-several-others-gaza\" rel=\"bookmark\"> <span class=…",
+  "source_name": "ميدل إيست آي",
+  "source_type": "rss",
+  "lang": "en",
+  "url": "https://www.middleeasteye.net/live-blog/live-blog-update/israeli-airstrike-kills-two-wounds-several-others-gaza",
+  "first_seen": "2026-12-20T17:45:25Z",
+  "last_seen": "2026-12-20T17:45:25Z",
+  "verify_status": "corrected",
+  "verify_note": "نص المصدر: Two people have been killed … south of Deir al-Balah — الرقم 2 من نص المصدر",
+  "link_get": null
  },
  {
   "id": 369,
@@ -893,7 +982,8 @@
   "first_seen": "2026-12-20T17:45:26Z",
   "last_seen": "2026-12-20T17:45:26Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 362,
@@ -921,7 +1011,8 @@
   "first_seen": "2026-12-20T17:45:26Z",
   "last_seen": "2026-12-20T17:45:26Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 343,
@@ -949,7 +1040,8 @@
   "first_seen": "2026-12-20T17:45:26Z",
   "last_seen": "2026-12-20T17:45:26Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 342,
@@ -977,7 +1069,8 @@
   "first_seen": "2026-12-20T17:45:26Z",
   "last_seen": "2026-12-20T17:45:26Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 327,
@@ -1005,7 +1098,95 @@
   "first_seen": "2026-12-20T17:45:26Z",
   "last_seen": "2026-12-20T17:45:26Z",
   "verify_status": "verified",
-  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)"
+  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)",
+  "link_get": null
+ },
+ {
+  "id": 326,
+  "url_hash": "86c5be98c293fe33a8bc8cca203294ef666c544e",
+  "date": "2026-12-20",
+  "published_at": "2026-12-20T07:26:00+00:00",
+  "country": "أوكرانيا",
+  "country_code": "UA",
+  "location": "خاركيف",
+  "party": "غير محدد",
+  "munition": "طائرة مسيّرة",
+  "munition_inferred": 0,
+  "delivery": "غير محدد",
+  "killed": null,
+  "injured": 12,
+  "casualties_note": "",
+  "impact": "(المصدر بالإنجليزية) Russian drone attack on Kharkiv injures 12 people On the night of 20 December, a Russian drone struck the Osnovyanskyi district of Kharkiv – 12 people were injured, including five children.",
+  "link_status": 200,
+  "title": "Russian drone attack on Kharkiv injures 12 people",
+  "description": "Russian drone attack on Kharkiv injures 12 people — On the night of 20 December, a Russian drone struck the Osnovyanskyi district of Kharkiv – 12 people were injured, including five children.",
+  "source_name": "أوكرينفورم",
+  "source_type": "rss",
+  "lang": "en",
+  "url": "https://www.ukrinform.net/rubric-ato/4197156-russian-drone-attack-on-kharkiv-injures-12-people.html",
+  "first_seen": "2026-12-20T17:45:26Z",
+  "last_seen": "2026-12-20T17:45:26Z",
+  "verify_status": "verified",
+  "verify_note": "المكان «خاركيف» مش مذكور في نص المصدر | اتأكدت بعد مطابقة اسم المكان اللاتيني في نص المصدر",
+  "link_get": null
+ },
+ {
+  "id": 325,
+  "url_hash": "f72f61eb09e2b9f33ccf357d7b5528b559fa1895",
+  "date": "2026-12-20",
+  "published_at": "2026-12-20T09:41:00+00:00",
+  "country": "روسيا",
+  "country_code": "RU",
+  "location": "القرم",
+  "party": "غير محدد",
+  "munition": "غير محدد",
+  "munition_inferred": 0,
+  "delivery": "غير محدد",
+  "killed": null,
+  "injured": null,
+  "casualties_note": "",
+  "impact": "المصدر مذكرش",
+  "link_status": 200,
+  "title": "200+ drones and missiles target Kerch bridge, rail traffic halted",
+  "description": "200+ drones and missiles target Kerch bridge, rail traffic halted — Rail traffic across the Kerch Bridge has been suspended following an attack involving more than 200 drones and missiles, according to Russian-installed authorities in occupied Crimea.",
+  "source_name": "أوكرينفورم",
+  "source_type": "rss",
+  "lang": "en",
+  "url": "https://www.ukrinform.net/rubric-ato/4197195-200-drones-and-missiles-target-kerch-bridge-rail-traffic-halted.html",
+  "first_seen": "2026-12-20T17:45:26Z",
+  "last_seen": "2026-12-20T17:45:26Z",
+  "verify_status": "verified",
+  "verify_note": "المكان «القرم» مش مذكور في نص المصدر | اتأكدت بعد مطابقة اسم المكان اللاتيني في نص المصدر",
+  "link_get": null
+ },
+ {
+  "id": 318,
+  "url_hash": "b914451379c216d732615ee5b135643fcad03313",
+  "date": "2026-12-20",
+  "published_at": "2026-12-20T14:19:22+00:00",
+  "country": "فلسطين",
+  "country_code": "PS",
+  "location": "غزة",
+  "party": "غير محدد",
+  "munition": "ذخيرة جوية (مستنتجة)",
+  "munition_inferred": 1,
+  "delivery": "غارة جوية",
+  "killed": null,
+  "injured": null,
+  "casualties_note": "",
+  "impact": "المصدر مذكرش",
+  "link_status": 200,
+  "title": "No respite for Palestine under Eisenkot as Israeli tanks advance into Gaza displacement areas",
+  "description": "No respite for Palestine under Eisenkot as Israeli tanks advance into Gaza displacement areas — <article data-history-node-id=\"452613\" about=\"https://www.middleeasteye.net/news/israeli-forces-enter-palestinian-areas-deir-al-balah-aid-groups-accuse-eisenkot-no-change-gaza\" class=\"story default clearfix\"> <h2> <a href=\"https://www.middleeasteye.net/news/israeli-forces-enter-palestinian-areas-deir-al-balah-aid-groups-a…",
+  "source_name": "ميدل إيست آي",
+  "source_type": "rss",
+  "lang": "en",
+  "url": "https://www.middleeasteye.net/news/israeli-forces-enter-palestinian-areas-deir-al-balah-aid-groups-accuse-eisenkot-no-change-gaza",
+  "first_seen": "2026-12-20T17:45:25Z",
+  "last_seen": "2026-12-20T17:45:25Z",
+  "verify_status": "verified",
+  "verify_note": "المكان «غزة» مش مذكور في نص المصدر | اتأكدت بعد مطابقة اسم المكان اللاتيني في نص المصدر",
+  "link_get": null
  },
  {
   "id": 313,
@@ -1033,7 +1214,8 @@
   "first_seen": "2026-12-20T17:45:25Z",
   "last_seen": "2026-12-20T17:45:25Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 312,
@@ -1061,7 +1243,8 @@
   "first_seen": "2026-12-20T17:45:25Z",
   "last_seen": "2026-12-20T17:45:25Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 309,
@@ -1089,7 +1272,8 @@
   "first_seen": "2026-12-20T17:45:24Z",
   "last_seen": "2026-12-20T17:45:24Z",
   "verify_status": "verified",
-  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)"
+  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)",
+  "link_get": null
  },
  {
   "id": 417,
@@ -1117,7 +1301,37 @@
   "first_seen": "2026-12-21T17:33:11Z",
   "last_seen": "2026-12-21T17:33:11Z",
   "verify_status": "corrected",
-  "verify_note": "التاريخ اتصحّح من المصدر: 2026-12-21 -> 2026-12-19"
+  "verify_note": "التاريخ اتصحّح من المصدر: 2026-12-21 -> 2026-12-19",
+  "link_get": null
+ },
+ {
+  "id": 317,
+  "url_hash": "1dcc233ef5ba1c756e7db2924fdf029ae9e089ce",
+  "date": "2026-12-19",
+  "published_at": "2026-12-20T12:33:11+00:00",
+  "country": "السودان",
+  "country_code": "SD",
+  "location": "نيالا",
+  "party": "غير محدد",
+  "munition": "طائرة مسيّرة",
+  "munition_inferred": 0,
+  "delivery": "غير محدد",
+  "killed": 43,
+  "injured": null,
+  "casualties_note": "",
+  "impact": "المصدر مذكرش",
+  "link_status": 200,
+  "title": "Drone attack in Sudan kills 13 civilians, rights group says",
+  "description": "Drone attack in Sudan kills 13 civilians, rights group says — Emergency Lawyers blames Sudan’s army for deadly drone attack on displacement camp football field in Nyala.",
+  "source_name": "الجزيرة English",
+  "source_type": "rss",
+  "lang": "en",
+  "url": "https://www.aljazeera.com/news/2026/12/20/drone-attack-in-sudan-kills-13-civilians-rights-group-says?traffic_source=rss",
+  "first_seen": "2026-12-20T17:45:25Z",
+  "last_seen": "2026-12-20T17:45:25Z",
+  "verify_status": "corrected",
+  "verify_note": "الجزيرة (نشر 20 ديسمبر) نقلًا عن MSF: 43 قتيلًا على الأقل بينهم 10 أطفال، والهجوم السبت 19 ديسمبر؛ راديو تمازج: أكثر من 150 مصابًا (رقم «أكثر من» مش بيتحول لرقم)",
+  "link_get": null
  },
  {
   "id": 216,
@@ -1145,7 +1359,8 @@
   "first_seen": "2026-12-19T17:21:43Z",
   "last_seen": "2026-12-19T17:21:43Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 214,
@@ -1173,7 +1388,8 @@
   "first_seen": "2026-12-19T17:21:43Z",
   "last_seen": "2026-12-19T17:21:43Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 316,
@@ -1201,7 +1417,8 @@
   "first_seen": "2026-12-20T17:45:25Z",
   "last_seen": "2026-12-20T17:45:25Z",
   "verify_status": "corrected",
-  "verify_note": "التاريخ اتصحّح من المصدر: 2026-12-20 -> 2026-12-19"
+  "verify_note": "التاريخ اتصحّح من المصدر: 2026-12-20 -> 2026-12-19",
+  "link_get": null
  },
  {
   "id": 315,
@@ -1229,7 +1446,8 @@
   "first_seen": "2026-12-20T17:45:25Z",
   "last_seen": "2026-12-20T17:45:25Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 314,
@@ -1257,7 +1475,8 @@
   "first_seen": "2026-12-20T17:45:25Z",
   "last_seen": "2026-12-20T17:45:25Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 261,
@@ -1285,7 +1504,37 @@
   "first_seen": "2026-12-19T17:21:44Z",
   "last_seen": "2026-12-19T17:21:44Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
+ },
+ {
+  "id": 221,
+  "url_hash": "9c92b54304f42fee1d8442e1a518faf419d6031e",
+  "date": "2026-12-19",
+  "published_at": "2026-12-19T11:42:00+00:00",
+  "country": "أوكرانيا",
+  "country_code": "UA",
+  "location": "خاركيف",
+  "party": "غير محدد",
+  "munition": "ذخيرة جوية (مستنتجة)",
+  "munition_inferred": 1,
+  "delivery": "غارة جوية",
+  "killed": null,
+  "injured": null,
+  "casualties_note": "",
+  "impact": "المصدر مذكرش",
+  "link_status": 200,
+  "title": "Evacuation team comes under Russian airstrike in Kharkiv region",
+  "description": "Evacuation team comes under Russian airstrike in Kharkiv region — A crew from the Proliska humanitarian mission came under a Russian airstrike in the Kharkiv region while evacuating a family with children from Donetsk region.",
+  "source_name": "أوكرينفورم",
+  "source_type": "rss",
+  "lang": "en",
+  "url": "https://www.ukrinform.net/rubric-ato/4197024-evacuation-team-comes-under-russian-airstrike-in-kharkiv-region.html",
+  "first_seen": "2026-12-19T17:21:44Z",
+  "last_seen": "2026-12-19T17:21:44Z",
+  "verify_status": "verified",
+  "verify_note": "المكان «خاركيف» مش مذكور في نص المصدر | اتأكدت بعد مطابقة اسم المكان اللاتيني في نص المصدر",
+  "link_get": null
  },
  {
   "id": 220,
@@ -1313,7 +1562,8 @@
   "first_seen": "2026-12-19T17:21:43Z",
   "last_seen": "2026-12-19T17:21:43Z",
   "verify_status": "verified",
-  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)"
+  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)",
+  "link_get": null
  },
  {
   "id": 218,
@@ -1341,7 +1591,8 @@
   "first_seen": "2026-12-19T17:21:43Z",
   "last_seen": "2026-12-19T17:21:43Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 217,
@@ -1369,7 +1620,8 @@
   "first_seen": "2026-12-19T17:21:43Z",
   "last_seen": "2026-12-19T17:21:43Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 215,
@@ -1397,7 +1649,8 @@
   "first_seen": "2026-12-19T17:21:43Z",
   "last_seen": "2026-12-19T17:21:43Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 212,
@@ -1425,7 +1678,8 @@
   "first_seen": "2026-12-19T17:21:43Z",
   "last_seen": "2026-12-19T17:21:43Z",
   "verify_status": "verified",
-  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)"
+  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)",
+  "link_get": null
  },
  {
   "id": 211,
@@ -1453,7 +1707,8 @@
   "first_seen": "2026-12-19T17:21:43Z",
   "last_seen": "2026-12-19T17:21:43Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 210,
@@ -1481,7 +1736,8 @@
   "first_seen": "2026-12-19T17:21:43Z",
   "last_seen": "2026-12-19T17:21:43Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 228,
@@ -1509,7 +1765,8 @@
   "first_seen": "2026-12-19T17:21:44Z",
   "last_seen": "2026-12-19T17:21:44Z",
   "verify_status": "corrected",
-  "verify_note": "التاريخ اتصحّح من المصدر: 2026-12-19 -> 2026-12-18"
+  "verify_note": "التاريخ اتصحّح من المصدر: 2026-12-19 -> 2026-12-18",
+  "link_get": null
  },
  {
   "id": 219,
@@ -1537,7 +1794,8 @@
   "first_seen": "2026-12-19T17:21:43Z",
   "last_seen": "2026-12-19T17:21:43Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 153,
@@ -1565,7 +1823,8 @@
   "first_seen": "2026-12-17T22:33:53Z",
   "last_seen": "2026-12-17T22:33:53Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 152,
@@ -1593,7 +1852,8 @@
   "first_seen": "2026-12-17T22:33:53Z",
   "last_seen": "2026-12-17T22:33:53Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 150,
@@ -1621,7 +1881,8 @@
   "first_seen": "2026-12-17T22:33:53Z",
   "last_seen": "2026-12-17T22:33:53Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 142,
@@ -1649,7 +1910,8 @@
   "first_seen": "2026-12-17T22:33:53Z",
   "last_seen": "2026-12-17T22:33:53Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 139,
@@ -1677,7 +1939,8 @@
   "first_seen": "2026-12-17T22:33:53Z",
   "last_seen": "2026-12-17T22:33:53Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 137,
@@ -1705,7 +1968,8 @@
   "first_seen": "2026-12-17T22:33:53Z",
   "last_seen": "2026-12-17T22:33:53Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 135,
@@ -1733,7 +1997,8 @@
   "first_seen": "2026-12-17T22:33:53Z",
   "last_seen": "2026-12-17T22:33:53Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 134,
@@ -1761,7 +2026,8 @@
   "first_seen": "2026-12-17T22:33:53Z",
   "last_seen": "2026-12-17T22:33:53Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 131,
@@ -1789,7 +2055,8 @@
   "first_seen": "2026-12-17T22:33:53Z",
   "last_seen": "2026-12-17T22:33:53Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 129,
@@ -1817,7 +2084,8 @@
   "first_seen": "2026-12-17T22:33:53Z",
   "last_seen": "2026-12-17T22:33:53Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 128,
@@ -1845,7 +2113,8 @@
   "first_seen": "2026-12-17T22:33:53Z",
   "last_seen": "2026-12-17T22:33:53Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 127,
@@ -1873,7 +2142,8 @@
   "first_seen": "2026-12-17T22:33:53Z",
   "last_seen": "2026-12-17T22:33:53Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 122,
@@ -1901,7 +2171,8 @@
   "first_seen": "2026-12-17T16:13:20Z",
   "last_seen": "2026-12-17T16:13:20Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 10,
@@ -1929,7 +2200,8 @@
   "first_seen": "2026-12-17T15:54:12Z",
   "last_seen": "2026-12-17T15:54:12Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 65,
@@ -1957,7 +2229,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 88,
@@ -1985,7 +2258,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "الطرف «إيران» مش في المصدر — اتشال الطرف; الذخيرة «صاروخ (غير محدد النوع)» مش في المصدر — اتشالت"
+  "verify_note": "الطرف «إيران» مش في المصدر — اتشال الطرف; الذخيرة «صاروخ (غير محدد النوع)» مش في المصدر — اتشالت",
+  "link_get": null
  },
  {
   "id": 76,
@@ -2013,7 +2287,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "الطرف «روسيا» مش في المصدر — اتشال الطرف; المكان «كييف» مش في المصدر — اتشال المكان"
+  "verify_note": "الطرف «روسيا» مش في المصدر — اتشال الطرف; المكان «كييف» مش في المصدر — اتشال المكان",
+  "link_get": null
  },
  {
   "id": 64,
@@ -2041,7 +2316,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "المكان «مأرب» مش في المصدر — اتشال المكان; الذخيرة «صاروخ (غير محدد النوع)» مش في المصدر — اتشالت"
+  "verify_note": "المكان «مأرب» مش في المصدر — اتشال المكان; الذخيرة «صاروخ (غير محدد النوع)» مش في المصدر — اتشالت",
+  "link_get": null
  },
  {
   "id": 56,
@@ -2069,7 +2345,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "المكان «حجة» مش في المصدر — اتشال المكان; عدد القتلى 100 مش في المصدر — اتشال"
+  "verify_note": "المكان «حجة» مش في المصدر — اتشال المكان; عدد القتلى 100 مش في المصدر — اتشال",
+  "link_get": null
  },
  {
   "id": 53,
@@ -2097,7 +2374,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 31,
@@ -2125,7 +2403,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 27,
@@ -2153,7 +2432,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 21,
@@ -2181,7 +2461,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 18,
@@ -2209,7 +2490,8 @@
   "first_seen": "2026-12-17T15:54:14Z",
   "last_seen": "2026-12-17T15:54:14Z",
   "verify_status": "corrected",
-  "verify_note": "الطرف «روسيا» مش في المصدر — اتشال الطرف"
+  "verify_note": "الطرف «روسيا» مش في المصدر — اتشال الطرف",
+  "link_get": null
  },
  {
   "id": 17,
@@ -2237,7 +2519,8 @@
   "first_seen": "2026-12-17T15:54:14Z",
   "last_seen": "2026-12-17T15:54:14Z",
   "verify_status": "corrected",
-  "verify_note": "الطرف «روسيا» مش في المصدر — اتشال الطرف; المكان «دونيتسك» مش في المصدر — اتشال المكان"
+  "verify_note": "الطرف «روسيا» مش في المصدر — اتشال الطرف; المكان «دونيتسك» مش في المصدر — اتشال المكان",
+  "link_get": null
  },
  {
   "id": 12,
@@ -2265,7 +2548,8 @@
   "first_seen": "2026-12-17T15:54:13Z",
   "last_seen": "2026-12-17T15:54:13Z",
   "verify_status": "corrected",
-  "verify_note": "الطرف «إسرائيل (الطيران/الجيش الإسرائيلي)» مش في المصدر — اتشال الطرف; المكان «غزة» مش في المصدر — اتشال المكان"
+  "verify_note": "الطرف «إسرائيل (الطيران/الجيش الإسرائيلي)» مش في المصدر — اتشال الطرف; المكان «غزة» مش في المصدر — اتشال المكان",
+  "link_get": null
  },
  {
   "id": 11,
@@ -2293,7 +2577,8 @@
   "first_seen": "2026-12-17T15:54:13Z",
   "last_seen": "2026-12-17T15:54:13Z",
   "verify_status": "corrected",
-  "verify_note": "المكان «تعز» مش في المصدر — اتشال المكان"
+  "verify_note": "المكان «تعز» مش في المصدر — اتشال المكان",
+  "link_get": null
  },
  {
   "id": 7,
@@ -2321,7 +2606,8 @@
   "first_seen": "2026-12-17T15:54:12Z",
   "last_seen": "2026-12-17T15:54:12Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 1,
@@ -2349,7 +2635,8 @@
   "first_seen": "2026-12-17T15:54:12Z",
   "last_seen": "2026-12-17T15:54:12Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 22,
@@ -2377,7 +2664,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 9,
@@ -2405,7 +2693,8 @@
   "first_seen": "2026-12-17T15:54:12Z",
   "last_seen": "2026-12-17T15:54:12Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 8,
@@ -2433,7 +2722,8 @@
   "first_seen": "2026-12-17T15:54:12Z",
   "last_seen": "2026-12-17T15:54:12Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 5,
@@ -2461,7 +2751,8 @@
   "first_seen": "2026-12-17T15:54:12Z",
   "last_seen": "2026-12-17T15:54:12Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 81,
@@ -2489,7 +2780,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "الطرف «أوكرانيا» مش في المصدر — اتشال الطرف; المكان «زابوريجيا» مش في المصدر — اتشال المكان"
+  "verify_note": "الطرف «أوكرانيا» مش في المصدر — اتشال الطرف; المكان «زابوريجيا» مش في المصدر — اتشال المكان",
+  "link_get": null
  },
  {
   "id": 553,
@@ -2517,7 +2809,8 @@
   "first_seen": "2026-12-22T17:45:48Z",
   "last_seen": "2026-12-22T17:45:48Z",
   "verify_status": "corrected",
-  "verify_note": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-22 -> 2026-12-13"
+  "verify_note": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-22 -> 2026-12-13",
+  "link_get": null
  },
  {
   "id": 30,
@@ -2545,7 +2838,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 77,
@@ -2573,7 +2867,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "الطرف «روسيا» مش في المصدر — اتشال الطرف; المكان «كييف» مش في المصدر — اتشال المكان"
+  "verify_note": "الطرف «روسيا» مش في المصدر — اتشال الطرف; المكان «كييف» مش في المصدر — اتشال المكان",
+  "link_get": null
  },
  {
   "id": 34,
@@ -2601,7 +2896,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "التاريخ اتصحّح من ميتا المصدر: 2026-12-17 -> 2026-12-08"
+  "verify_note": "التاريخ اتصحّح من ميتا المصدر: 2026-12-17 -> 2026-12-08",
+  "link_get": null
  },
  {
   "id": 25,
@@ -2629,7 +2925,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 78,
@@ -2657,7 +2954,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "الطرف «أوكرانيا» مش في المصدر — اتشال الطرف"
+  "verify_note": "الطرف «أوكرانيا» مش في المصدر — اتشال الطرف",
+  "link_get": null
  },
  {
   "id": 84,
@@ -2685,7 +2983,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "المكان «خاركيف» مش في المصدر — اتشال المكان | تاريخ الواقعة من نص الخبر: 2026-12-13 | رجعنا التاريخ لأصله (تصحيح آلي غلط)"
+  "verify_note": "المكان «خاركيف» مش في المصدر — اتشال المكان | تاريخ الواقعة من نص الخبر: 2026-12-13 | رجعنا التاريخ لأصله (تصحيح آلي غلط)",
+  "link_get": null
  },
  {
   "id": 37,
@@ -2713,7 +3012,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 43,
@@ -2741,7 +3041,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "التاريخ اتصحّح للأقدم: 2026-12-17 -> 2026-11-29"
+  "verify_note": "التاريخ اتصحّح للأقدم: 2026-12-17 -> 2026-11-29",
+  "link_get": null
  },
  {
   "id": 80,
@@ -2769,7 +3070,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 38,
@@ -2797,7 +3099,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "التاريخ اتصحّح للأقدم: 2026-12-17 -> 2026-11-29"
+  "verify_note": "التاريخ اتصحّح للأقدم: 2026-12-17 -> 2026-11-29",
+  "link_get": null
  },
  {
   "id": 82,
@@ -2825,7 +3128,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "الطرف «الحوثيون (أنصار الله)» مش في المصدر — اتشال الطرف"
+  "verify_note": "الطرف «الحوثيون (أنصار الله)» مش في المصدر — اتشال الطرف",
+  "link_get": null
  },
  {
   "id": 24,
@@ -2853,7 +3157,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 145,
@@ -2881,7 +3186,8 @@
   "first_seen": "2026-12-17T22:33:53Z",
   "last_seen": "2026-12-17T22:33:53Z",
   "verify_status": "corrected",
-  "verify_note": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-18 -> 2026-11-26"
+  "verify_note": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-18 -> 2026-11-26",
+  "link_get": null
  },
  {
   "id": 90,
@@ -2909,7 +3215,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "المكان «كييف» مش في المصدر — اتشال المكان"
+  "verify_note": "المكان «كييف» مش في المصدر — اتشال المكان",
+  "link_get": null
  },
  {
   "id": 311,
@@ -2937,7 +3244,8 @@
   "first_seen": "2026-12-20T17:45:25Z",
   "last_seen": "2026-12-20T17:45:25Z",
   "verify_status": "corrected",
-  "verify_note": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-20 -> 2026-11-19"
+  "verify_note": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-20 -> 2026-11-19",
+  "link_get": null
  },
  {
   "id": 86,
@@ -2965,7 +3273,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 40,
@@ -2993,7 +3302,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 39,
@@ -3021,7 +3331,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "التاريخ اتصحّح من ميتا المصدر: 2026-12-17 -> 2026-11-06 | تاريخ الواقعة من نص الخبر: 2026-12-17 | رجعنا التاريخ لأصله (تصحيح آلي غلط)"
+  "verify_note": "التاريخ اتصحّح من ميتا المصدر: 2026-12-17 -> 2026-11-06 | تاريخ الواقعة من نص الخبر: 2026-12-17 | رجعنا التاريخ لأصله (تصحيح آلي غلط)",
+  "link_get": null
  },
  {
   "id": 36,
@@ -3049,7 +3360,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 89,
@@ -3077,7 +3389,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "الطرف «الحوثيون (أنصار الله)» مش في المصدر — اتشال الطرف"
+  "verify_note": "الطرف «الحوثيون (أنصار الله)» مش في المصدر — اتشال الطرف",
+  "link_get": null
  },
  {
   "id": 83,
@@ -3105,7 +3418,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "المكان «الرياض» مش في المصدر — اتشال المكان"
+  "verify_note": "المكان «الرياض» مش في المصدر — اتشال المكان",
+  "link_get": null
  },
  {
   "id": 85,
@@ -3133,7 +3447,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "الطرف «أوكرانيا» مش في المصدر — اتشال الطرف; المكان «موسكو» مش في المصدر — اتشال المكان"
+  "verify_note": "الطرف «أوكرانيا» مش في المصدر — اتشال الطرف; المكان «موسكو» مش في المصدر — اتشال المكان",
+  "link_get": null
  },
  {
   "id": 92,
@@ -3161,7 +3476,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "الطرف «روسيا» مش في المصدر — اتشال الطرف"
+  "verify_note": "الطرف «روسيا» مش في المصدر — اتشال الطرف",
+  "link_get": null
  },
  {
   "id": 4,
@@ -3189,7 +3505,8 @@
   "first_seen": "2026-12-17T15:54:12Z",
   "last_seen": "2026-12-17T15:54:12Z",
   "verify_status": "corrected",
-  "verify_note": "التاريخ اتصحّح للأقدم: 2026-12-16 -> 2026-10-07"
+  "verify_note": "التاريخ اتصحّح للأقدم: 2026-12-16 -> 2026-10-07",
+  "link_get": null
  },
  {
   "id": 91,
@@ -3217,7 +3534,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "verified",
-  "verify_note": " | تاريخ الواقعة من نص الخبر: 2026-10-08 | رجعنا التاريخ لأصله (تصحيح آلي غلط)"
+  "verify_note": " | تاريخ الواقعة من نص الخبر: 2026-10-08 | رجعنا التاريخ لأصله (تصحيح آلي غلط)",
+  "link_get": null
  },
  {
   "id": 303,
@@ -3245,7 +3563,8 @@
   "first_seen": "2026-12-19T17:21:44Z",
   "last_seen": "2026-12-19T17:21:44Z",
   "verify_status": "corrected",
-  "verify_note": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-19 -> 2026-09-17"
+  "verify_note": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-19 -> 2026-09-17",
+  "link_get": null
  },
  {
   "id": 87,
@@ -3273,7 +3592,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "الطرف «الحوثيون (أنصار الله)» مش في المصدر — اتشال الطرف; المكان «تعز» مش في المصدر — اتشال المكان"
+  "verify_note": "الطرف «الحوثيون (أنصار الله)» مش في المصدر — اتشال الطرف; المكان «تعز» مش في المصدر — اتشال المكان",
+  "link_get": null
  },
  {
   "id": 93,
@@ -3301,7 +3621,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 473,
@@ -3329,7 +3650,8 @@
   "first_seen": "2026-12-21T17:33:12Z",
   "last_seen": "2026-12-21T17:33:12Z",
   "verify_status": "corrected",
-  "verify_note": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-21 -> 2026-05-20"
+  "verify_note": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-21 -> 2026-05-20",
+  "link_get": null
  },
  {
   "id": 48,
@@ -3357,7 +3679,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "التاريخ اتصحّح للأقدم: 2026-12-17 -> 2026-05-01"
+  "verify_note": "التاريخ اتصحّح للأقدم: 2026-12-17 -> 2026-05-01",
+  "link_get": null
  },
  {
   "id": 95,
@@ -3385,7 +3708,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "التاريخ اتصحّح للأقدم: 2026-10-15 -> 2026-02-26; المكان «غزة» مش في المصدر — اتشال المكان"
+  "verify_note": "التاريخ اتصحّح للأقدم: 2026-10-15 -> 2026-02-26; المكان «غزة» مش في المصدر — اتشال المكان",
+  "link_get": null
  },
  {
   "id": 102,
@@ -3413,7 +3737,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "التاريخ اتصحّح للأقدم: 2026-03-24 -> 2026-02-01"
+  "verify_note": "التاريخ اتصحّح للأقدم: 2026-03-24 -> 2026-02-01",
+  "link_get": null
  },
  {
   "id": 113,
@@ -3441,7 +3766,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "التاريخ اتصحّح للأقدم: 2026-10-27 -> 2026-01-21; المكان «غزة» مش في المصدر — اتشال المكان"
+  "verify_note": "التاريخ اتصحّح للأقدم: 2026-10-27 -> 2026-01-21; المكان «غزة» مش في المصدر — اتشال المكان",
+  "link_get": null
  },
  {
   "id": 79,
@@ -3469,7 +3795,8 @@
   "first_seen": "2026-12-17T15:54:15Z",
   "last_seen": "2026-12-17T15:54:15Z",
   "verify_status": "corrected",
-  "verify_note": "التاريخ اتصحّح للأقدم: 2026-12-01 -> 2026-01-12; الطرف «روسيا» مش في المصدر — اتشال الطرف"
+  "verify_note": "التاريخ اتصحّح للأقدم: 2026-12-01 -> 2026-01-12; الطرف «روسيا» مش في المصدر — اتشال الطرف",
+  "link_get": null
  },
  {
   "id": 489,
@@ -3497,6 +3824,7 @@
   "first_seen": "2026-12-21T17:33:12Z",
   "last_seen": "2026-12-21T17:33:12Z",
   "verify_status": "corrected",
-  "verify_note": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-21 -> 2026-01-02"
+  "verify_note": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-21 -> 2026-01-02",
+  "link_get": null
  }
 ]

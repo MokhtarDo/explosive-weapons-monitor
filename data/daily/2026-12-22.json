@@ -25,7 +25,8 @@
   "first_seen": "2026-12-22T17:45:46Z",
   "last_seen": "2026-12-22T17:45:46Z",
   "verify_status": "verified",
-  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)"
+  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)",
+  "link_get": null
  },
  {
   "id": 526,
@@ -53,7 +54,8 @@
   "first_seen": "2026-12-22T17:45:46Z",
   "last_seen": "2026-12-22T17:45:46Z",
   "verify_status": "verified",
-  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)"
+  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)",
+  "link_get": null
  },
  {
   "id": 555,
@@ -81,7 +83,8 @@
   "first_seen": "2026-12-22T17:45:48Z",
   "last_seen": "2026-12-22T17:45:48Z",
   "verify_status": "verified",
-  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)"
+  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)",
+  "link_get": null
  },
  {
   "id": 554,
@@ -109,7 +112,37 @@
   "first_seen": "2026-12-22T17:45:48Z",
   "last_seen": "2026-12-22T17:45:48Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
+ },
+ {
+  "id": 543,
+  "url_hash": "e399ffd5814f1fd1a27b69c42640327b96d26d48",
+  "date": "2026-12-22",
+  "published_at": "2026-12-22T14:59:00+00:00",
+  "country": "أوكرانيا",
+  "country_code": "UA",
+  "location": "دونيتسك",
+  "party": "غير محدد",
+  "munition": "قنبلة (غير محدد النوع)",
+  "munition_inferred": 0,
+  "delivery": "غير محدد",
+  "killed": null,
+  "injured": null,
+  "casualties_note": "",
+  "impact": "المصدر مذكرش",
+  "link_status": 200,
+  "title": "Russian aerial bomb attack on Sloviansk kills municipal worker and injures civilians",
+  "description": "Russian aerial bomb attack on Sloviansk kills municipal worker and injures civilians — In the Donetsk region, Russian invaders attacked Sloviansk with FAB-250 and FAB-500 aerial bombs, resulting in the death of a utility worker; there are also injured civilians.",
+  "source_name": "أوكرينفورم",
+  "source_type": "rss",
+  "lang": "en",
+  "url": "https://www.ukrinform.net/rubric-ato/4197940-russian-aerial-bomb-attack-on-sloviansk-kills-municipal-worker-and-injures-civilians.html",
+  "first_seen": "2026-12-22T17:45:48Z",
+  "last_seen": "2026-12-22T17:45:48Z",
+  "verify_status": "verified",
+  "verify_note": "المكان سلوفيانسك في إقليم دونيتسك الأوكراني؛ الدولة اتصلحت من روسيا لأوكرانيا",
+  "link_get": null
  },
  {
   "id": 538,
@@ -137,7 +170,37 @@
   "first_seen": "2026-12-22T17:45:47Z",
   "last_seen": "2026-12-22T17:45:47Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
+ },
+ {
+  "id": 532,
+  "url_hash": "ce8a5d0ebb4a06cc17465b65c93df2ea38664251",
+  "date": "2026-12-22",
+  "published_at": "2026-12-22T08:59:26+00:00",
+  "country": "العراق",
+  "country_code": "IQ",
+  "location": "البصرة",
+  "party": "غير محدد",
+  "munition": "طائرة مسيّرة",
+  "munition_inferred": 0,
+  "delivery": "غير محدد",
+  "killed": null,
+  "injured": null,
+  "casualties_note": "",
+  "impact": "المصدر مذكرش",
+  "link_status": 200,
+  "title": "Oil tanker hit by unidentified projectile at Iraq’s Basra port",
+  "description": "Oil tanker hit by unidentified projectile at Iraq’s Basra port — Incident comes 2 days after drone attack on SHT2 tanker in Iraqi territorial waters",
+  "source_name": "الأناضول English",
+  "source_type": "rss",
+  "lang": "en",
+  "url": "https://www.aa.com.tr/en/middle-east/oil-tanker-hit-by-unidentified-projectile-at-iraq-s-basra-port/4167021",
+  "first_seen": "2026-12-22T17:45:46Z",
+  "last_seen": "2026-12-22T17:45:46Z",
+  "verify_status": "verified",
+  "verify_note": "المكان «البصرة» مش مذكور في نص المصدر | اتأكدت بعد مطابقة اسم المكان اللاتيني في نص المصدر",
+  "link_get": null
  },
  {
   "id": 529,
@@ -165,7 +228,8 @@
   "first_seen": "2026-12-22T17:45:46Z",
   "last_seen": "2026-12-22T17:45:46Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  },
  {
   "id": 528,
@@ -193,7 +257,8 @@
   "first_seen": "2026-12-22T17:45:46Z",
   "last_seen": "2026-12-22T17:45:46Z",
   "verify_status": "corrected",
-  "verify_note": "التاريخ اتصحّح من المصدر: 2026-12-21 -> 2026-12-22"
+  "verify_note": "التاريخ اتصحّح من المصدر: 2026-12-21 -> 2026-12-22",
+  "link_get": null
  },
  {
   "id": 527,
@@ -221,7 +286,8 @@
   "first_seen": "2026-12-22T17:45:46Z",
   "last_seen": "2026-12-22T17:45:46Z",
   "verify_status": "verified",
-  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)"
+  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)",
+  "link_get": null
  },
  {
   "id": 524,
@@ -249,7 +315,8 @@
   "first_seen": "2026-12-22T17:45:46Z",
   "last_seen": "2026-12-22T17:45:46Z",
   "verify_status": "verified",
-  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)"
+  "verify_note": "التاريخ من تاريخ نشر الخبر (المصدر مذكرش تاريخ الواقعة في النص)",
+  "link_get": null
  },
  {
   "id": 522,
@@ -277,6 +344,7 @@
   "first_seen": "2026-12-22T17:45:46Z",
   "last_seen": "2026-12-22T17:45:46Z",
   "verify_status": "verified",
-  "verify_note": ""
+  "verify_note": "",
+  "link_get": null
  }
 ]

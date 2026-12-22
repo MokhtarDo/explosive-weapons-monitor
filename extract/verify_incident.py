@@ -6,6 +6,7 @@
 """
 from __future__ import annotations
 
+import os
 import re
 from concurrent.futures import ThreadPoolExecutor
 
@@ -134,8 +135,8 @@ def _date_in_text(date: str, text: str, published_at: str = "") -> bool:
     ]
     for mp in month_ar:
         patterns += [rf"{d}\s+{mp}", rf"{mp}\s+{d}\b"]
-    for mp in [k for k, v in EN_MONTHS.items() if v == m and len(k) > 3]:
-        patterns += [rf"{d}\s+{mp}", rf"{mp}\s+{d}\b"]
+    for mp in [k for k, v in EN_MONTHS.items() if v == m]:
+        patterns += [rf"{d}\s+{mp}\.?(?![a-z])", rf"(?<![a-z]){mp}\.?\s+{d}(?!\d)"]
     if any(re.search(p, t, re.I) for p in patterns):
         return True
     # «أمس» أو «أول أمس» مع تاريخ نشر مطابق
@@ -167,12 +168,49 @@ def _country_ok(rec: dict, text: str, gaz: dict) -> tuple[bool, list[str]]:
     return False, [f"الدولة «{rec.get('country')}» مش مذكورة في نص المصدر"]
 
 
+_ALIAS_CACHE: dict | None = None
+
+
+def _place_aliases() -> dict:
+    """أسماء لاتينية للمدن من gazetteer (مدن + place_aliases) لمطابقة المصادر الإنجليزية."""
+    global _ALIAS_CACHE
+    if _ALIAS_CACHE is not None:
+        return _ALIAS_CACHE
+    out: dict = {}
+    path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+                        "config", "gazetteer.yml")
+    try:
+        import yaml
+        with open(path, encoding="utf-8") as fh:
+            data = yaml.safe_load(fh) or {}
+    except (OSError, ValueError):
+        data = {}
+    for country in data.get("countries") or []:
+        for city in country.get("cities") or []:
+            ar, en = (city or {}).get("ar"), (city or {}).get("en")
+            if ar and en:
+                bucket = out.setdefault(ar, [])
+                if en not in bucket:
+                    bucket.append(en)
+    for ar, names in (data.get("place_aliases") or {}).items():
+        bucket = out.setdefault(ar, [])
+        for name in names or []:
+            if name not in bucket:
+                bucket.append(name)
+    _ALIAS_CACHE = out
+    return out
+
+
 def _place_ok(rec: dict, text: str) -> tuple[bool, list[str]]:
     loc = (rec.get("location") or "").strip()
     if not loc or loc in ("غير محدد", "-"):
         return True, []
     if _mentions(text, loc):
         return True, []
+    # المصدر الإنجليزي بيكتب الاسم لاتيني — نجرّب الأسماء الموثقة في gazetteer
+    for alias in _place_aliases().get(loc, []):
+        if _mentions(text, alias):
+            return True, []
     # نجرب أطول كلمة في اسم المكان
     words = sorted([w for w in re.split(r"[\s/،,]+", loc) if len(w) > 3], key=len, reverse=True)
     for w in words:
@@ -308,6 +346,22 @@ def _dates_in_text(text: str, year: int) -> set:
             d = int(m.group(1))
             if 1 <= d <= 31:
                 found.add((year, mo, d))
+        for m in re.finditer(rf"(?<![a-z]){name}\.?\s+(\d{{1,2}})(?!\d)", t, re.I):
+            d = int(m.group(1))
+            if 1 <= d <= 31:
+                found.add((year, mo, d))
+    # الأشهر المختصرة (Dec / Dec. / Sep)
+    for name, mo in EN_MONTHS.items():
+        if len(name) >= 4:
+            continue
+        for m in re.finditer(rf"(?<![a-z])(\d{{1,2}})\s+{name}\.?(?![a-z])", t, re.I):
+            d = int(m.group(1))
+            if 1 <= d <= 31:
+                found.add((year, mo, d))
+        for m in re.finditer(rf"(?<![a-z]){name}\.?\s+(\d{{1,2}})(?!\d)", t, re.I):
+            d = int(m.group(1))
+            if 1 <= d <= 31:
+                found.add((year, mo, d))
     return found
 
 
@@ -320,6 +374,11 @@ def verify(rec: dict, text: str, status: int, gaz: dict, published: str = "",
         return {"status": "needs_review", "issues": [f"المصدر مش رادّ (كود {status})"], "corrections": {}}
     if status in (404, 410):
         return {"status": "removed", "issues": [f"صفحة المصدر مش موجودة (كود {status})"], "corrections": {}}
+    # لينك جوجل الوسيط ما ينفعش يبقى صف معتمد — لازم يتحوّل للينك الناشر الأول
+    if "news.google.com" in (rec.get("url") or ""):
+        return {"status": "needs_review",
+                "issues": ["لينك جوجل الوسيط ما اتحوّلش للينك الناشر — مش صف معتمد"],
+                "corrections": {}}
     low_head = text[:600].lower()
     blocked_markers = ("captcha", "are you a robot", "enable javascript", "javascript is disabled",
                        "access denied", "just a moment", "cloudflare", "cf-browser-verification",

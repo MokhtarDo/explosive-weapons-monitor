@@ -423,3 +423,30 @@ countries:
     en: Azerbaijan
     aliases: [أذربيجان, azerbaijan, أذربيجاني, azerbaijani]
     cities: [{ar: باكو, en: Baku}]
+
+# ============================================================
+# أسماء لاتينية موثقة للمدن: المصادر الإنجليزية بتكتب الاسم مختلف عن العربي،
+# فالمطابقة بتفشل لو دورنا على الاسم العربي بس. كل اسم هنا مأخوذ من الخبر نفسه.
+# ============================================================
+place_aliases:
+  خاركيف: [Kharkiv, Kharkov, Kharkiv region]
+  غزة: [Gaza, Gaza Strip, Gaza City]
+  القرم: [Crimea, Kerch, Kerch bridge, Sevastopol]
+  سومي: [Sumy, Sumy region]
+  البصرة: [Basra, Basrah]
+  نيالا: [Nyala]
+  دونيتسك: [Donetsk, Donetsk region, Sloviansk, Kramatorsk]
+  صنعاء: [Sanaa, Sana'a, Sana]
+  تعز: [Taiz, Taizz, Taiz city]
+  الحديدة: [Hodeidah, Hodeida, Al Hudaydah]
+  بيروت: [Beirut]
+  بغداد: [Baghdad]
+  دمشق: [Damascus]
+  حلب: [Aleppo]
+  إدلب: [Idlib]
+  كييف: [Kyiv, Kiev]
+  موسكو: [Moscow]
+  طهران: [Tehran]
+  الرياض: [Riyadh]
+  الدلنج: [Dilling, Al Dilling]
+  الوازعية: [Al Wazi'iyah, Al Waziyah]

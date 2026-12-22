@@ -274,7 +274,6 @@ def main() -> int:
         fresh, dup_count = dedupe(records, conn)
         link_check = check_links(fresh) if fresh else {"checked": 0, "ok": 0, "failed": 0,
                                                        "blocked": 0, "dead": 0, "unreachable": 0}
-        link_check["google_intermediates"] = len([r for r in fresh if "news.google.com" in r["url"]])
         # مراجعة كل واقعة جديدة على نص مصدرها قبل الحفظ
         if fresh:
             gaz_map = {c["code"]: c for c in gazetteer.get("countries", [])}
@@ -285,6 +284,8 @@ def main() -> int:
             for rec, res in zip(fresh, vres):
                 rec["verify_status"] = res["status"]
                 rec["verify_note"] = "; ".join(res["issues"])[:400]
+                if res.get("http") is not None:
+                    rec["link_get"] = res["http"]
                 for key, val in res["corrections"].items():
                     if key == "date":
                         date_changes.append({"url": rec.get("url", ""), "from": rec.get("date"),
@@ -303,6 +304,9 @@ def main() -> int:
 
     # ---------- المخرجات ----------
     day_rows = store.day_rows(conn, report_date)
+    # عدّاد لينكات جوجل الوسيطة: كل صف معروض (مش الجديد بس)
+    link_check["google_intermediates"] = len(
+        [r for r in day_rows if "news.google.com" in (r.get("url") or "")])
     year_rows = store.year_rows(conn, report_date[:4])
     year_totals = store.totals(conn, report_date[:4])
     by_country_day = store.by_country_for_day(conn, report_date)

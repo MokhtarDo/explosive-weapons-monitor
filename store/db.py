@@ -25,6 +25,7 @@ CREATE TABLE IF NOT EXISTS incidents (
     casualties_note   TEXT,
     impact            TEXT,
     link_status       INTEGER,
+    link_get          INTEGER,
     title             TEXT,
     description       TEXT,
     source_name       TEXT,
@@ -32,7 +33,9 @@ CREATE TABLE IF NOT EXISTS incidents (
     lang              TEXT,
     url               TEXT,
     first_seen        TEXT,
-    last_seen         TEXT
+    last_seen         TEXT,
+    verify_status     TEXT,
+    verify_note       TEXT
 );
 CREATE INDEX IF NOT EXISTS idx_incidents_date ON incidents(date);
 CREATE INDEX IF NOT EXISTS idx_incidents_country ON incidents(country_code);
@@ -51,9 +54,18 @@ CREATE TABLE IF NOT EXISTS runs (
 COLUMNS = [
     "url_hash", "date", "published_at", "country", "country_code", "location", "party",
     "munition", "munition_inferred", "delivery", "killed", "injured", "casualties_note",
-    "impact", "link_status", "title", "description", "source_name", "source_type", "lang", "url",
+    "impact", "link_status", "link_get", "title", "description", "source_name", "source_type", "lang", "url",
     "first_seen", "last_seen", "verify_status", "verify_note",
 ]
+
+
+def _migrate(conn: sqlite3.Connection) -> None:
+    """يضيف الأعمدة الجديدة لقاعدة قديمة (CREATE TABLE IF NOT EXISTS مش بيعمل كده)."""
+    have = {row[1] for row in conn.execute("PRAGMA table_info(incidents)")}
+    for col, ddl in (("verify_status", "TEXT"), ("verify_note", "TEXT"), ("link_get", "INTEGER")):
+        if col not in have:
+            conn.execute("ALTER TABLE incidents ADD COLUMN %s %s" % (col, ddl))
+    conn.commit()
 
 
 def connect(path: str) -> sqlite3.Connection:
@@ -61,6 +73,7 @@ def connect(path: str) -> sqlite3.Connection:
     conn = sqlite3.connect(path)
     conn.row_factory = sqlite3.Row
     conn.executescript(SCHEMA)
+    _migrate(conn)
     return conn
 
 
