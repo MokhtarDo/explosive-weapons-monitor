@@ -97,9 +97,18 @@ def main() -> int:
                or str(state.get("allowed_chat_id", "") or ""))
 
     res = api(token, "getUpdates", {"offset": offset, "timeout": 0, "limit": 50})
+    for attempt in range(2):
+        if res.get("ok"):
+            break
+        # انقطاع شبكة عابر في تليجرام ما يفشّلش الوركفلو — بنحاول تاني وبعدين نخرج بهدوء
+        log.warning("getUpdates محاولة %s فشلت: %s", attempt + 1, res.get("description"))
+        import time as _time
+        _time.sleep(10 * (attempt + 1))
+        res = api(token, "getUpdates", {"offset": offset, "timeout": 0, "limit": 50})
     if not res.get("ok"):
-        log.error("getUpdates فشل: %s", res.get("description"))
-        return 1
+        log.error("getUpdates فشل بعد محاولتين (%s) — الأوفست زي ما هو والمحاولة الجاية هتجيب الرسائل",
+                  res.get("description"))
+        return 0
     updates = res.get("result", []) or []
     log.info("تحديثات جديدة: %s (offset=%s)", len(updates), offset)
 
