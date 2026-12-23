@@ -1,0 +1,439 @@
+{
+ "run_id": "2026-12-23-4ce8e424",
+ "date": "2026-12-23",
+ "raw_articles": 1201,
+ "after_filter": 135,
+ "new_incidents": 29,
+ "duplicates_removed": 102,
+ "link_check": {
+  "checked": 33,
+  "ok": 30,
+  "failed": 3,
+  "blocked": 3,
+  "dead": 0,
+  "unreachable": 0,
+  "google_intermediates": 0
+ },
+ "filter_stats": {
+  "total": 1201,
+  "no_weapon": 840,
+  "no_impact": 186,
+  "short": 1,
+  "excluded": 38,
+  "no_url": 0,
+  "google_links_total": 114,
+  "google_links_resolved": 114,
+  "verify": {
+   "verified": 16,
+   "corrected": 2,
+   "needs_review": 11,
+   "removed": 4
+  },
+  "date_changes": [
+   {
+    "url": "https://www.skynewsarabia.com/middle-east/1913142-8-%D8%BA%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%AA%D8%B9%D8%A7%D9%88%D8%AF-%D9%82%D8%B5%D9%81-%D9%85%D9%88%D9%82%D8%B9-%D9%84%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%84%D9%87",
+    "from": "2026-12-23",
+    "to": "2026-12-15",
+    "evidence": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-23 -> 2026-12-15"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "source": "الجزيرة نت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "بي بي سي عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 11
+  },
+  {
+   "source": "DW عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 15
+  },
+  {
+   "source": "فرانس 24 عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 24
+  },
+  {
+   "source": "سكاي نيوز عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 90
+  },
+  {
+   "source": "الأناضول عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "الشرق الأوسط",
+   "type": "rss",
+   "status": "تمام",
+   "count": 300
+  },
+  {
+   "source": "مصراوي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "مدى مصر",
+   "type": "rss",
+   "status": "تمام",
+   "count": 2
+  },
+  {
+   "source": "إيجبت إندبندنت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 10
+  },
+  {
+   "source": "الأناضول English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 29
+  },
+  {
+   "source": "العربية",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "سودان تريبيون",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "العربي الجديد",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "الوطن",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "راديو تمازج",
+   "type": "rss",
+   "status": "تمام",
+   "count": 8
+  },
+  {
+   "source": "دبنقا سودان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "Sudan War Monitor",
+   "type": "rss",
+   "status": "تمام",
+   "count": 2
+  },
+  {
+   "source": "الجزيرة English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "ميدل إيست آي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ميدل إيست مونيتور",
+   "type": "rss",
+   "status": "تمام",
+   "count": 43
+  },
+  {
+   "source": "الغارديان - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 38
+  },
+  {
+   "source": "نيويورك تايمز - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 32
+  },
+  {
+   "source": "أخبار الأمم المتحدة - عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 8
+  },
+  {
+   "source": "هيومان رايتس ووتش",
+   "type": "rss",
+   "status": "تمام",
+   "count": 1
+  },
+  {
+   "source": "أوكرينفورم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "أوريكس (تحليل مفتوح)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "إن بي إيه سوريا",
+   "type": "rss",
+   "status": "تمام",
+   "count": 10
+  },
+  {
+   "source": "غاروي أونلاين (الصومال)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "سومالي غارديان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 2
+  },
+  {
+   "source": "ريبورتس: رويترز",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (airstrike OR \"air strike\" OR \"air raids",
+   "type": "gdelt",
+   "status": "فشل/تجاوز حد (429) — اتخطّى باقي استعلامات GDELT",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (missile OR drone OR UAV) (killed OR inj",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (cluster munition OR \"explosive weapons\"",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (قصف OR غارة OR صاروخ OR مدفعية) (مستشفى",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (Gaza OR Lebanon OR Sudan OR Yemen OR Sy",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "جوجل: غارات وقصف عربي",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: ضحايا مدنيين",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 79
+  },
+  {
+   "source": "جوجل: airstrike casualties",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: explosive weapons",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "العربية (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ريبار Rybar",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 4
+  },
+  {
+   "source": "أوكرافسكا",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 19
+  },
+  {
+   "source": "سودان تريبيون (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "الجزيرة (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "سكاي نيوز عربية (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "ReliefWeb",
+   "type": "reliefweb",
+   "status": "محتاج appname (مش موجود في الأسرار) — اتخطّى",
+   "count": 0
+  },
+  {
+   "source": "Reddit",
+   "type": "reddit",
+   "status": "403 من IP سحابي — اشتغل محليًا لو حبيت",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: airstrike hospital",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: shelling civilians",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: غارة مستشفى",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  }
+ ],
+ "day_totals": {
+  "day_incidents": 16,
+  "day_killed": 12,
+  "day_injured": 38,
+  "day_countries": 7,
+  "year_incidents": 150,
+  "year_killed": 497,
+  "year_injured": 162,
+  "year_countries": 15,
+  "with_source": 150
+ },
+ "files": {
+  "docx": "reports/report-2026-12-23.docx",
+  "xlsx": "reports/report-2026-12-23.xlsx",
+  "csv_day": "data/daily/2026-12-23.csv",
+  "json_day": "data/daily/2026-12-23.json",
+  "html": "docs/index.html"
+ },
+ "samples": [
+  {
+   "date": "2026-12-23",
+   "country": "السودان",
+   "location": "الخرطوم",
+   "party": "غير محدد",
+   "munition": "غير محدد",
+   "delivery": "غير محدد",
+   "killed": 20,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "منظمة حقوقية: أكثر من 20 قتيلا إثر سقوط قذائف في سوق شعبي في الخرطوم",
+   "url": "https://arabic.euronews.com/2023/11/05/20-dead-khartoum-missiles-market-sudan",
+   "source_name": "Euronews.com"
+  },
+  {
+   "date": "2026-12-23",
+   "country": "أفغانستان",
+   "location": "غير محدد",
+   "party": "غير محدد",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": 12,
+   "injured": 20,
+   "impact": "حكومة طالبان الأفغانية: مقتل 12 شخصا في غارة جوية باكستانية قال نائب المتحدث باسم حكومة طالبان الأفغانية، اليوم الأربعاء، إن باكستان قصفت 3 منازل في أفغانستان، مما أسفر عن مقتل ما لا يقل عن 12 شخصا وإصابة 20.",
+   "title": "حكومة طالبان الأفغانية: مقتل 12 شخصا في غارة جوية باكستانية",
+   "url": "https://www.skynewsarabia.com/world/1913038-%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%B7%D8%A7%D9%84%D8%A8%D8%A7%D9%86-%D8%A7%D9%84%D8%A3%D9%81%D8%BA%D8%A7%D9%86%D9%8A%D8%A9-%D9%85%D9%82%D8%AA%D9%84-12-%D8%B4%D8%AE%D8%B5%D8%A7-%D8%BA%D8%A7%D8%B1%D8%A9-%D8%AC%D9%88%D9%8A%D8%A9-%D8%A8%D8%A7%D9%83%D8%B3%D8%AA%D8%A7%D9%86%D9%8A%D8%A9",
+   "source_name": "سكاي نيوز عربية"
+  },
+  {
+   "date": "2026-12-23",
+   "country": "فلسطين",
+   "location": "غزة",
+   "party": "غير محدد",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": null,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "غزة بين القصف والبرد.. 49 قتيلا منذ تولي آيزنكوت",
+   "url": "https://www.skynewsarabia.com/middle-east/1913192-%D8%BA%D8%B2%D8%A9-%D8%A7%D9%84%D9%82%D8%B5%D9%81-%D9%88%D8%A7%D9%84%D8%A8%D8%B1%D8%AF-49-%D9%82%D8%AA%D9%8A%D9%84%D8%A7-%D8%AA%D9%88%D9%84%D9%8A-%D8%A2%D9%8A%D8%B2%D9%86%D9%83%D9%88%D8%AA",
+   "source_name": "سكاي نيوز عربية"
+  },
+  {
+   "date": "2026-12-15",
+   "country": "إسرائيل",
+   "location": "غير محدد",
+   "party": "إسرائيل (الطيران/الجيش الإسرائيلي)",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": null,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "غارات إسرائيلية تطال البقاع والجنوب وتستهدف مواقع لحزب الله",
+   "url": "https://www.skynewsarabia.com/middle-east/1913142-8-%D8%BA%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%AA%D8%B9%D8%A7%D9%88%D8%AF-%D9%82%D8%B5%D9%81-%D9%85%D9%88%D9%82%D8%B9-%D9%84%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%84%D9%87",
+   "source_name": "سكاي نيوز عربية"
+  },
+  {
+   "date": "2026-12-23",
+   "country": "فلسطين",
+   "location": "غزة",
+   "party": "إسرائيل (الطيران/الجيش الإسرائيلي)",
+   "munition": "غير محدد",
+   "delivery": "قصف (غير محدد النوع)",
+   "killed": null,
+   "injured": null,
+   "impact": "قتيلان وإصابات جراء قصف إسرائيل على القطاع أفادت وسائل إعلام فلسطينية، اليوم الأربعاء، مقتل شخصين بقصف إسرائيلي على غزة، فيما نفذ الجيش الإسرائيلي عملية نسف غربي حي الشجاعية شرقي مدينة غزة.",
+   "title": "غزة.. قتيلان وإصابات جراء قصف إسرائيل على القطاع",
+   "url": "https://www.skynewsarabia.com/middle-east/1913039-%D8%BA%D8%B2%D8%A9-%D9%82%D8%AA%D9%8A%D9%84%D8%A7%D9%86-%D9%88%D8%A5%D8%B5%D8%A7%D8%A8%D8%A7%D8%AA-%D8%AC%D8%B1%D8%A7%D8%A1-%D9%82%D8%B5%D9%81-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%A7%D9%84%D9%82%D8%B7%D8%A7%D8%B9",
+   "source_name": "سكاي نيوز عربية"
+  }
+ ]
+}
