@@ -1,0 +1,457 @@
+{
+ "run_id": "2026-12-24-3fb6820b",
+ "date": "2026-12-24",
+ "raw_articles": 1191,
+ "after_filter": 128,
+ "new_incidents": 22,
+ "duplicates_removed": 101,
+ "link_check": {
+  "checked": 27,
+  "ok": 19,
+  "failed": 8,
+  "blocked": 8,
+  "dead": 0,
+  "unreachable": 0,
+  "google_intermediates": 0
+ },
+ "filter_stats": {
+  "total": 1191,
+  "no_weapon": 838,
+  "no_impact": 189,
+  "short": 1,
+  "excluded": 35,
+  "no_url": 0,
+  "google_links_total": 111,
+  "google_links_resolved": 111,
+  "verify": {
+   "verified": 5,
+   "corrected": 3,
+   "needs_review": 14,
+   "removed": 5
+  },
+  "date_changes": [
+   {
+    "url": "https://www.skynewsarabia.com/middle-east/1913283-%D8%A7%D9%84%D8%AC%D9%8A%D8%B4-%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A-%D9%8A%D9%86%D9%81%D8%B0-%D8%B9%D9%85%D9%84%D9%8A%D8%A9-%D9%86%D8%B3%D9%81-%D8%B6%D8%AE%D9%85%D8%A9-%D8%A8%D8%A7%D9%84%D9%85%D8%AA%D9%81%D8%AC%D8%B1%D8%A7%D8%AA-%D8%B4%D8%B1%D9%82%D9%8A-%D8%BA%D8%B2%D8%A9",
+    "from": "2026-12-24",
+    "to": "2026-10-11",
+    "evidence": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-24 -> 2026-10-11"
+   },
+   {
+    "url": "https://news.un.org/en/story/2026/12/1169066",
+    "from": "2026-12-24",
+    "to": "2026-12-23",
+    "evidence": "التاريخ اتصحّح من المصدر: 2026-12-24 -> 2026-12-23; الطرف «أوكرانيا» مش مذكور في نص المصدر"
+   },
+   {
+    "url": "https://www.hjnews.com/news/national/russian-missile-barrages-kill-civilians-in-ukrainian-cities-on-eve-of-christmas-ceasefire/article_569b49fc-1700-567a-842f-c7078fb6fe80.html",
+    "from": "2026-12-24",
+    "to": "2026-12-23",
+    "evidence": "التاريخ اتصحّح من المصدر: 2026-12-24 -> 2026-12-23"
+   },
+   {
+    "url": "https://morningstaronline.co.uk/article/russia-kills-two-civilians-injures-20-more-missile-barrage-ukraine-eve-christmas-ceasefire",
+    "from": "2026-12-24",
+    "to": "2026-12-23",
+    "evidence": "التاريخ اتصحّح من المصدر: 2026-12-24 -> 2026-12-23; الطرف «روسيا» مش مذكور في نص المصدر"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "source": "الجزيرة نت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "بي بي سي عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "DW عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 13
+  },
+  {
+   "source": "فرانس 24 عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 24
+  },
+  {
+   "source": "سكاي نيوز عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 70
+  },
+  {
+   "source": "الأناضول عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "الشرق الأوسط",
+   "type": "rss",
+   "status": "تمام",
+   "count": 300
+  },
+  {
+   "source": "مصراوي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "مدى مصر",
+   "type": "rss",
+   "status": "تمام",
+   "count": 2
+  },
+  {
+   "source": "إيجبت إندبندنت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 10
+  },
+  {
+   "source": "الأناضول English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "العربية",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "سودان تريبيون",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "العربي الجديد",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "الوطن",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "راديو تمازج",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "دبنقا سودان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "Sudan War Monitor",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "الجزيرة English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "ميدل إيست آي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ميدل إيست مونيتور",
+   "type": "rss",
+   "status": "تمام",
+   "count": 50
+  },
+  {
+   "source": "الغارديان - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 32
+  },
+  {
+   "source": "نيويورك تايمز - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 28
+  },
+  {
+   "source": "أخبار الأمم المتحدة - عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 6
+  },
+  {
+   "source": "هيومان رايتس ووتش",
+   "type": "rss",
+   "status": "تمام",
+   "count": 1
+  },
+  {
+   "source": "أوكرينفورم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "أوريكس (تحليل مفتوح)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "إن بي إيه سوريا",
+   "type": "rss",
+   "status": "تمام",
+   "count": 8
+  },
+  {
+   "source": "غاروي أونلاين (الصومال)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 17
+  },
+  {
+   "source": "سومالي غارديان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 3
+  },
+  {
+   "source": "ريبورتس: رويترز",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (airstrike OR \"air strike\" OR \"air raids",
+   "type": "gdelt",
+   "status": "فشل/تجاوز حد (429) — اتخطّى باقي استعلامات GDELT",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (missile OR drone OR UAV) (killed OR inj",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (cluster munition OR \"explosive weapons\"",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (قصف OR غارة OR صاروخ OR مدفعية) (مستشفى",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (Gaza OR Lebanon OR Sudan OR Yemen OR Sy",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "جوجل: غارات وقصف عربي",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: ضحايا مدنيين",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 82
+  },
+  {
+   "source": "جوجل: airstrike casualties",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: explosive weapons",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "العربية (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ريبار Rybar",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 14
+  },
+  {
+   "source": "أوكرافسكا",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "سودان تريبيون (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "الجزيرة (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "سكاي نيوز عربية (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "ReliefWeb",
+   "type": "reliefweb",
+   "status": "محتاج appname (مش موجود في الأسرار) — اتخطّى",
+   "count": 0
+  },
+  {
+   "source": "Reddit",
+   "type": "reddit",
+   "status": "403 من IP سحابي — اشتغل محليًا لو حبيت",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: airstrike hospital",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: shelling civilians",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: غارة مستشفى",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  }
+ ],
+ "day_totals": {
+  "day_incidents": 6,
+  "day_killed": 12,
+  "day_injured": 7,
+  "day_countries": 4,
+  "year_incidents": 153,
+  "year_killed": 509,
+  "year_injured": 151,
+  "year_countries": 15,
+  "with_source": 153
+ },
+ "files": {
+  "docx": "reports/report-2026-12-24.docx",
+  "xlsx": "reports/report-2026-12-24.xlsx",
+  "csv_day": "data/daily/2026-12-24.csv",
+  "json_day": "data/daily/2026-12-24.json",
+  "html": "docs/index.html"
+ },
+ "samples": [
+  {
+   "date": "2026-12-24",
+   "country": "لبنان",
+   "location": "صور",
+   "party": "غير محدد",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": 29,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "سوريا: مقتل 29 مدنيا بغارات للنظام على الغوطة الشرقية (صور)",
+   "url": "https://arabi21.com/story/1069528/%D8%B3%D9%88%D8%B1%D9%8A%D8%A7-%D9%85%D9%82%D8%AA%D9%84-29-%D9%85%D8%AF%D9%86%D9%8A%D8%A7-%D8%A8%D8%BA%D8%A7%D8%B1%D8%A7%D8%AA-%D9%84%D9%84%D9%86%D8%B8%D8%A7%D9%85-%D8%B9%D9%84%D9%89-%D8%A7%D9%84%D8%BA%D9%88%D8%B7%D8%A9-%D8%A7%D9%84%D8%B4%D8%B1%D9%82%D9%8A%D8%A9-%D8%B5%D9%88%D8%B1",
+   "source_name": "عربي21"
+  },
+  {
+   "date": "2026-12-24",
+   "country": "أفغانستان",
+   "location": "غير محدد",
+   "party": "غير محدد",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": 12,
+   "injured": null,
+   "impact": "(المصدر بالإنجليزية) Afghanistan says it struck Pakistan in retaliation for airstrikes that killed 12 people, mostly women and children, according to Afghan officials.",
+   "title": "DW News. . Afghanistan says it struck Pakistan in retaliation for airstrikes that killed 12 people, mostly women and children, according to Afghan officials. The Taliban government claims it targeted a facility used by Pakistani intelligence, causing dozens of casualties. #dwnews",
+   "url": "https://www.facebook.com/deutschewellenews/videos/afghanistan-says-it-struck-pakistan-in-retaliation-for-airstrikes-that-killed-12/2280734262872147/",
+   "source_name": "Facebook"
+  },
+  {
+   "date": "2026-12-24",
+   "country": "سوريا",
+   "location": "دمشق",
+   "party": "غير محدد",
+   "munition": "عبوة ناسفة",
+   "delivery": "تفجير عبوة ناسفة",
+   "killed": 3,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "مقتل ثلاثة أشخاص وإصابة سبعة بانفجار سيارة في حي المزة بالعاصمة السورية دمشق",
+   "url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261224-%D9%85%D9%82%D8%AA%D9%84-%D8%AB%D9%84%D8%A7%D8%AB%D8%A9-%D8%A3%D8%B4%D8%AE%D8%A7%D8%B5-%D9%88%D8%A5%D8%B5%D8%A7%D8%A8%D8%A9-%D8%B3%D8%A8%D8%B9%D8%A9-%D8%A8%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1-%D8%B3%D9%8A%D8%A7%D8%B1%D8%A9-%D9%81%D9%8A-%D8%AD%D9%8A-%D8%A7%D9%84%D9%85%D8%B2%D8%A9-%D8%A8%D8%A7%D9%84%D8%B9%D8%A7%D8%B5%D9%85%D8%A9-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A%D8%A9-%D8%AF%D9%85%D8%B4%D9%82",
+   "source_name": "فرانس 24 عربي"
+  },
+  {
+   "date": "2026-12-24",
+   "country": "أوكرانيا",
+   "location": "زابوريجيا",
+   "party": "أوكرانيا",
+   "munition": "غير محدد",
+   "delivery": "قصف (غير محدد النوع)",
+   "killed": null,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "أوكرانيا: قصف يطال زابوريجيا قبل ساعة من بدء هدنة عيد الميلاد",
+   "url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261224-%D8%A3%D9%88%D9%83%D8%B1%D8%A7%D9%86%D9%8A%D8%A7-%D9%82%D8%B5%D9%81-%D9%8A%D8%B7%D8%A7%D9%84-%D8%B2%D8%A7%D8%A8%D9%88%D8%B1%D9%8A%D8%AC%D9%8A%D8%A7-%D9%82%D8%A8%D9%84-%D8%B3%D8%A7%D8%B9%D8%A9-%D9%85%D9%86-%D8%A8%D8%AF%D8%A1-%D9%87%D8%AF%D9%86%D8%A9-%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D9%85%D9%8A%D9%84%D8%A7%D8%AF",
+   "source_name": "فرانس 24 عربي"
+  },
+  {
+   "date": "2026-12-24",
+   "country": "أوكرانيا",
+   "location": "كييف",
+   "party": "روسيا",
+   "munition": "طائرة مسيّرة",
+   "delivery": "قصف جوي",
+   "killed": null,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "هدنة عيد الميلاد صامدة بين أوكرانيا وروسيا رغم بعض الإنتهاكات",
+   "url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261224-%D9%87%D8%AF%D9%86%D8%A9-%D8%B9%D9%8A%D8%AF-%D8%A7%D9%84%D9%85%D9%8A%D9%84%D8%A7%D8%AF-%D8%A7%D9%84%D9%87%D8%AF%D9%86%D8%A9-%D8%B5%D8%A7%D9%85%D8%AF%D8%A9-%D9%81%D9%8A-%D8%A3%D9%88%D9%83%D8%B1%D8%A7%D9%86%D9%8A%D8%A7-%D8%B1%D8%BA%D9%85-%D8%A8%D8%B9%D8%B6-%D8%A7%D9%84%D8%A7%D9%86%D8%AA%D9%87%D8%A7%D9%83%D8%A7%D8%AA",
+   "source_name": "فرانس 24 عربي"
+  }
+ ]
+}
