@@ -194,12 +194,19 @@ def dedupe(records: list[dict], conn) -> tuple[list[dict], int]:
     return fresh, dup_count
 
 
-def _in_delivery_window(now=None) -> bool:
-    """هل إحنا جوه نافذة التسليم بتوقيت القاهرة (19:45–20:30)؟ مستقل عن التوقيت الصيفي."""
+def _in_delivery_window(now=None, noon: bool = False) -> bool:
+    """هل إحنا جوه نافذة التسليم بتوقيت القاهرة؟
+
+    النافذة الأساسية 19:45–20:30، ولو noon_send مفعّل بتضاف نافذة الضهر 12:00–12:30.
+    مستقل عن التوقيت الصيفي لأن Cairo zone بتتعامل معاه.
+    """
     from zoneinfo import ZoneInfo
     now = now or datetime.now(ZoneInfo("Africa/Cairo"))
     minutes = now.hour * 60 + now.minute
-    return 19 * 60 + 45 <= minutes <= 20 * 60 + 30
+    windows = [(19 * 60 + 45, 20 * 60 + 30)]
+    if noon:
+        windows.append((12 * 60, 12 * 60 + 30))
+    return any(start <= minutes <= end for start, end in windows)
 
 
 def summarize_totals(day_rows: list[dict], year_totals: dict) -> dict:
@@ -574,6 +581,13 @@ def main() -> int:
             ):
                 if not os.path.exists(path):
                     continue
+                # لو telegram.send_pdf مفعّل: ملفات الورد بتتبعت PDF (بتفتح على الموبايل والتليجرام)
+                if tg_cfg.get("send_pdf") and path.lower().endswith(".docx"):
+                    from report.pdf_export import docx_to_pdf
+                    pdf_path = docx_to_pdf(path, out_dir=os.path.dirname(path))
+                    if pdf_path:
+                        path = pdf_path
+                        caption = caption + " — PDF"
                 size_mb = os.path.getsize(path) / (1024 * 1024)
                 if size_mb > telegram_notify.MAX_DOC_MB:
                     zpath = path + ".zip"
@@ -597,7 +611,7 @@ def main() -> int:
             try:
                 os.makedirs(os.path.join(ROOT, "state"), exist_ok=True)
                 json.dump({"date": report_date, "at": store.stamp(),
-                           "in_window": _in_delivery_window(),
+                           "in_window": _in_delivery_window(noon=bool(tg_cfg.get("noon_send"))),
                            "messages": run_summary.get("telegram_sent"),
                            "documents": run_summary.get("telegram_documents", 0),
                            "chat_id": next((d.get("chat_id") for d in run_summary["telegram_delivery"]

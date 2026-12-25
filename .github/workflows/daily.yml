@@ -11,6 +11,8 @@ on:
     - cron: "45 17 * * *"    # شتاءً (UTC+2) = 7:45م القاهرة (الأساسي)
     - cron: "20 18 * * *"    # احتياطي شتاءً = 8:20م
     - cron: "45 18 * * *"    # احتياطي
+    # ضهر القاهرة (12:00) — مفعّلش غير لما telegram.noon_send تبقى true في config.yml
+    # - cron: "0 10 * * *"
   workflow_dispatch:          # تشغيل يدوي من تبويب Actions
     inputs:
       date:
@@ -62,7 +64,7 @@ jobs:
           else
             echo "need_build=true" >> "$GITHUB_OUTPUT"
           fi
-          IN_WINDOW=$(python -c "from datetime import datetime;from zoneinfo import ZoneInfo;n=datetime.now(ZoneInfo('Africa/Cairo'));m=n.hour*60+n.minute;print('true' if 19*60+45 <= m <= 20*60+30 else 'false')")
+          IN_WINDOW=$(python -c "import yaml;from datetime import datetime;from zoneinfo import ZoneInfo;c=(yaml.safe_load(open('config/config.yml')) or {}).get('telegram',{});n=datetime.now(ZoneInfo('Africa/Cairo'));m=n.hour*60+n.minute;w=[(19*60+45,20*60+30)];w.append((12*60,12*60+30)) if c.get('noon_send') else None;print('true' if any(a<=m<=b for a,b in w) else 'false')")
           echo "ساعة القاهرة: $(TZ=Africa/Cairo date +%H:%M) | داخل النافذة: $IN_WINDOW"
           echo "in_window=$IN_WINDOW" >> "$GITHUB_OUTPUT"
           SENT_DATE=""
@@ -121,6 +123,17 @@ jobs:
               except Exception as exc:
                   print(method, "فشل:", exc)
           PY
+
+      - name: تركيب محوّل PDF (لو telegram.send_pdf مفعّل)
+        if: steps.guard.outputs.skip != 'true'
+        run: |
+          if grep -qE "^[[:space:]]*send_pdf:[[:space:]]*true" config/config.yml; then
+            echo "send_pdf مفعّل — بسطّب LibreOffice وخطوط عربية"
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq --no-install-recommends libreoffice-writer fonts-noto-core fonts-noto-naskh-arabic fonts-dejavu-core
+          else
+            echo "send_pdf مقفول — مش هسطّب محوّل PDF"
+          fi
 
       - name: بناء التقارير (بدون إرسال)
         if: steps.guard.outputs.need_build == 'true'
