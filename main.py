@@ -358,6 +358,11 @@ def main() -> int:
     xlsx_path = os.path.join(reports_dir, f"report-{report_date}.xlsx")
     docx_report.build(report_date, day_rows, totals, by_country_day or by_country_year,
                       source_reports, cfg, docx_path)
+    try:
+        xlsx_report.build(report_date, day_rows, year_rows, totals, by_country_year, xlsx_path)
+        log.info("ملف الإكسل: %s", os.path.relpath(xlsx_path, ROOT))
+    except Exception as exc:  # noqa: BLE001 — الإكسل مايوقفش التقرير
+        log.warning("فشل بناء ملف الإكسل: %s", exc)
 
     # ملفين ورد بالبطاقات الكاملة — **تراكمي**: كل وقائع السنة لحد يوم التقرير
     from bot.commands import ARAB_STATES
