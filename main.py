@@ -552,7 +552,11 @@ def main() -> int:
         ],
     }
 
-    if not args.no_notify:
+    cloud_send_off = (not cfg.get("telegram", {}).get("cloud_send", True)) and not args.force_send
+    if cloud_send_off:
+        run_summary["telegram_skipped"] = "الإرسال من السحابة مقفول (cloud_send=false) — التسليم من أجنت اللاب"
+        log.info("الإرسال من السحابة مقفول — مفيش أي رسالة أو ملف هيتبعت من هنا")
+    if not args.no_notify and not cloud_send_off:
         tg_cfg = cfg.get("telegram", {})
         page_url = f"{base}/" if base else ""
         messages = telegram_notify.build_messages(

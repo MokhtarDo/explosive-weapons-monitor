@@ -34,7 +34,12 @@ jobs:
       - name: حارس التسليم اليومي (الأساس)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python delivery_watchdog.py
+        run: |
+          if grep -qE "^[[:space:]]*cloud_send:[[:space:]]*false" config/config.yml; then
+            echo "الإرسال من السحابة مقفول — الحارس مش هيشتغل ومش هيطلب أي إرسال"
+          else
+            python delivery_watchdog.py
+          fi
 
 
       - run: pip install -r requirements.txt

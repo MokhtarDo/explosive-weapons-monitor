@@ -159,12 +159,8 @@ jobs:
           print("تم تسجيل البناء:", stamp)
           PY
 
-      - name: إرسال تليجرام (جوه نافذة التسليم ولو لسه ما اتبعتش)
-        if: steps.guard.outputs.need_send == 'true' && steps.guard.outputs.in_window == 'true' && github.event.inputs.notify != 'false'
-        run: |
-          EXTRA=""
-          if [ -n "${{ github.event.inputs.date }}" ]; then EXTRA="$EXTRA --date ${{ github.event.inputs.date }}"; fi
-          python main.py --reports-only --pages-url "$PAGES_URL" $EXTRA
+      # الإرسال من السحابة مقفول (config: telegram.cloud_send=false) — التسليم من أجنت اللاب،
+      # فخطوة الإرسال اتشالت بالكامل عشان محدش يوصله تقرير مرتين.
 
       - name: حفظ التغييرات في الريبو
         if: steps.guard.outputs.skip != 'true'
