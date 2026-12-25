@@ -272,6 +272,23 @@ def main() -> int:
         log.info("عدّت الفلترة: %s من %s", len(records), stats["total"])
 
         fresh, dup_count = dedupe(records, conn)
+        # محاولة تانية لتحويل لينكات جوجل اللي ما اتحولتش — والمش متحوّل ما يتسجلش كصف خالص
+        still_google = [r for r in fresh if "news.google.com" in (r.get("url") or "")]
+        if still_google:
+            retry = resolve_many([r["url"] for r in still_google])
+            kept_after_retry = []
+            for rec0 in fresh:
+                if "news.google.com" in (rec0.get("url") or ""):
+                    target = retry.get(rec0["url"])
+                    if not target:
+                        stats["google_unresolved_dropped"] = stats.get("google_unresolved_dropped", 0) + 1
+                        continue
+                    rec0["url"] = target
+                    rec0["url_hash"] = url_hash(target)
+                kept_after_retry.append(rec0)
+            fresh = kept_after_retry
+            log.info("لينكات جوجل بعد المحاولة التانية: %s اتحوّلت، %s اتشالت",
+                     len(retry), stats.get("google_unresolved_dropped", 0))
         link_check = check_links(fresh) if fresh else {"checked": 0, "ok": 0, "failed": 0,
                                                        "blocked": 0, "dead": 0, "unreachable": 0}
         # مراجعة كل واقعة جديدة على نص مصدرها قبل الحفظ
