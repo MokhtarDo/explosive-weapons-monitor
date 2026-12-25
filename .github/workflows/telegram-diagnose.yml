@@ -31,7 +31,7 @@ jobs:
           me = call("getMe")
           print("getMe ok:", me.get("ok"), "| username:", (me.get("result") or {}).get("username"))
 
-          for cid in ("1074951809", "257737931"):
+          for cid in ("1074951809", "@rased_arms_bot", "@Tertrist_bot"):
               info = call("getChat", chat_id=cid)
               res = info.get("result") or {}
               print(f"getChat {cid}: ok={info.get('ok')} type={res.get('type')} "

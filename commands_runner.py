@@ -93,6 +93,13 @@ def main() -> int:
     today = datetime.now(tz).strftime("%Y-%m-%d")
     state = bot_commands.load_state(STATE_PATH)
     offset = int(state.get("offset", 0) or 0)
+    # لو التوكن اتغير (بوت تاني) الأوفست القديم مالوش معنى — نبدأ من الصفر
+    import hashlib
+    token_fp = hashlib.sha256(token.encode("utf-8")).hexdigest()[:8]
+    if state.get("token_fp") and state.get("token_fp") != token_fp:
+        log.warning("التوكن اتغير (بوت تاني) — هصفّر الأوفست القديم")
+        offset = 0
+    state["token_fp"] = token_fp
     allowed = (os.environ.get("TELEGRAM_CHAT_ID", "").strip()
                or str(state.get("allowed_chat_id", "") or ""))
 
