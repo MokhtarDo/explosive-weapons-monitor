@@ -20,6 +20,13 @@ log = logging.getLogger(__name__)
 
 MAX_LEN = 3800
 MAX_DOC_MB = 45     # حد تليجرام للبوت 50 ميجا — بنسيب هامش
+
+# سجل نتايج الإرسال (chat id + message id) عشان نقدر نثبت إن الرسالة وصلت
+_LAST_RESULTS: list[dict] = []
+
+
+def last_results() -> list[dict]:
+    return list(_LAST_RESULTS)
 MAX_URL_LEN = 120   # فوق كده الرابط بيعطّل الرسالة، فبنستخدم رابط صفحة اليوم
 _CHAT_ID_CACHE: str | None = None
 # مفيش حد أقصى لعدد الرسائل: كل وقائع اليوم بتتبعت، لو طالت بتتقسم على رسائل متتالية
@@ -251,7 +258,15 @@ def send_text(message: str) -> bool:
         )
         if resp.status_code != 200:
             log.error("تليجرام رفض الإشعار: %s %s", resp.status_code, resp.text[:300])
+            _LAST_RESULTS.append({"kind": "message", "chat_id": chat_id, "ok": False,
+                                  "error": f"HTTP {resp.status_code}"})
             return False
+        try:
+            result = (resp.json().get("result") or {})
+        except ValueError:
+            result = {}
+        _LAST_RESULTS.append({"kind": "message", "chat_id": chat_id,
+                              "message_id": result.get("message_id"), "ok": True, "error": ""})
         return True
     except requests.RequestException as exc:
         log.error("فشل إرسال تليجرام: %s", exc)
@@ -289,6 +304,15 @@ def send_document_detail(path: str, caption: str = "") -> dict:
             log.info("تم إرسال الملف %s", os.path.basename(path))
             info["ok"] = True
             info["error"] = ""
+            try:
+                result = (resp.json().get("result") or {})
+            except ValueError:
+                result = {}
+            info["message_id"] = result.get("message_id")
+            info["chat_id"] = chat_id
+            _LAST_RESULTS.append({"kind": "document", "chat_id": chat_id,
+                                  "file": info["file"], "message_id": info.get("message_id"),
+                                  "ok": True, "error": ""})
             return info
         info["error"] = f"HTTP {resp.status_code}: {resp.text[:200]}"
         log.error("تليجرام رفض الملف %s: %s", os.path.basename(path), info["error"])

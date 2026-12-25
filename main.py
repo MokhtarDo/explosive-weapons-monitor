@@ -592,13 +592,18 @@ def main() -> int:
             run_summary["telegram_documents"] = sent_docs
             run_summary["telegram_document_results"] = doc_log
         run_summary["telegram_sent"] = telegram_notify.send(messages)
+        run_summary["telegram_delivery"] = telegram_notify.last_results()
         if run_summary.get("telegram_sent"):
             try:
                 os.makedirs(os.path.join(ROOT, "state"), exist_ok=True)
                 json.dump({"date": report_date, "at": store.stamp(),
                            "in_window": _in_delivery_window(),
                            "messages": run_summary.get("telegram_sent"),
-                           "documents": run_summary.get("telegram_documents", 0)},
+                           "documents": run_summary.get("telegram_documents", 0),
+                           "chat_id": next((d.get("chat_id") for d in run_summary["telegram_delivery"]
+                                            if d.get("chat_id")), ""),
+                           "message_ids": [d.get("message_id") for d in run_summary["telegram_delivery"]
+                                           if d.get("message_id")]},
                           open(os.path.join(ROOT, "state", "last_sent.json"), "w", encoding="utf-8"),
                           ensure_ascii=False)
             except OSError as exc:
