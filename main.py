@@ -230,6 +230,12 @@ def main() -> int:
     ap.add_argument("--reports-only", action="store_true",
                     help="من غير سحب: أعد بناء التقارير والصفحة من قاعدة البيانات الموجودة")
     ap.add_argument("--pages-url", default=os.environ.get("PAGES_URL", ""), help="رابط GitHub Pages للينكات")
+    ap.add_argument("--skip-page", action="store_true",
+                    help="ما تلمسش صفحات الموقع (لإعادة إرسال تقرير يوم قديم)")
+    ap.add_argument("--force-send", action="store_true",
+                    help="ابعت حتى لو اتسجل إن النهاردة اتبعت قبل كده")
+    ap.add_argument("--pdf", action="store_true",
+                    help="ابعت تقارير الورد PDF في الدورة دي")
     ap.add_argument("--verbose", action="store_true")
     args = ap.parse_args()
 
@@ -256,6 +262,10 @@ def main() -> int:
     data_dir = os.path.join(ROOT, paths.get("data_dir", "data"))
     reports_dir = os.path.join(ROOT, paths.get("reports_dir", "reports"))
     site_dir = os.path.join(ROOT, paths.get("site_dir", "docs"))
+    if args.skip_page:
+        import tempfile
+        site_dir = tempfile.mkdtemp(prefix="skip-page-")
+        log.info("--skip-page: صفحات الموقع مش هتتغير (بتبني في مجلد مؤقت)")
     db_path = os.path.join(data_dir, "incidents.db")
 
     conn = store.connect(db_path)
@@ -556,7 +566,7 @@ def main() -> int:
                 already_sent = (info.get("date") == report_date and bool(info.get("in_window")))
             except (ValueError, OSError):
                 already_sent = False
-        if already_sent:
+        if already_sent and not args.force_send:
             run_summary["telegram_skipped"] = f"اتبعت خلاص النهاردة ({report_date}) — مفيش إرسال تاني"
             log.info("الإرسال اتعمل النهاردة قبل كده — مش هبعت تاني")
             tg_cfg = dict(tg_cfg, send_documents=False)
@@ -582,7 +592,7 @@ def main() -> int:
                 if not os.path.exists(path):
                     continue
                 # لو telegram.send_pdf مفعّل: ملفات الورد بتتبعت PDF (بتفتح على الموبايل والتليجرام)
-                if tg_cfg.get("send_pdf") and path.lower().endswith(".docx"):
+                if (tg_cfg.get("send_pdf") or args.pdf) and path.lower().endswith(".docx"):
                     from report.pdf_export import docx_to_pdf
                     pdf_path = docx_to_pdf(path, out_dir=os.path.dirname(path))
                     if pdf_path:
@@ -607,7 +617,9 @@ def main() -> int:
             run_summary["telegram_document_results"] = doc_log
         run_summary["telegram_sent"] = telegram_notify.send(messages)
         run_summary["telegram_delivery"] = telegram_notify.last_results()
-        if run_summary.get("telegram_sent"):
+        # ما نكتبش last_sent لو ده إرسال تاني لتقرير يوم قديم (مايضيّعش سجل النهاردة)
+        write_marker = not (args.force_send and report_date != iso_date(now_local))
+        if run_summary.get("telegram_sent") and write_marker:
             try:
                 os.makedirs(os.path.join(ROOT, "state"), exist_ok=True)
                 json.dump({"date": report_date, "at": store.stamp(),

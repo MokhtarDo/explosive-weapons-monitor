@@ -1,0 +1,57 @@
+# إعادة إرسال تقرير يوم معيّن كامل (رسالة + PDF + إكسل) — للاستخدام اليدوي بس.
+# بيبني الملفات من قاعدة البيانات "لحد التاريخ المطلوب" (بيشيل أي صف بعد التاريخ)
+# وبعدها يبعتها على تليجرام، وما بيلمسش صفحات الموقع ولا last_sent.
+name: send-date
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "تاريخ التقرير YYYY-MM-DD"
+        required: true
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      PAGES_URL: https://mokhtardo.github.io/explosive-weapons-monitor
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: قصّ القاعدة لحد التاريخ المطلوب
+        env:
+          REPORT_DATE: ${{ github.event.inputs.date }}
+        run: |
+          python - <<'PY'
+          import os, sqlite3
+          d = os.environ["REPORT_DATE"].strip()
+          assert len(d) == 10, "التاريخ لازم يكون YYYY-MM-DD"
+          c = sqlite3.connect("data/incidents.db")
+          n = c.execute("DELETE FROM incidents WHERE date > ?", (d,)).rowcount
+          c.commit()
+          print(f"اتشال {n} صف بعد {d} — التقرير هيتبني كأنه يوم {d}")
+          PY
+
+      - name: تركيب محوّل PDF وخطوط عربية
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends \
+            libreoffice-writer fonts-noto-core fonts-noto-naskh-arabic fonts-dejavu-core
+
+      - name: بناء وإرسال التقرير
+        run: |
+          python main.py --reports-only \
+            --date "${{ github.event.inputs.date }}" \
+            --skip-page --force-send --pdf \
+            --pages-url "$PAGES_URL"
