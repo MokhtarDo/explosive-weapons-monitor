@@ -47,7 +47,8 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq --no-install-recommends \
-            libreoffice-writer fonts-noto-core fonts-noto-naskh-arabic fonts-dejavu-core
+            libreoffice-writer fonts-noto-core fonts-dejavu-core fonts-liberation
+          sudo apt-get install -y -qq --no-install-recommends fonts-kacst || true
 
       - name: بناء وإرسال التقرير
         run: |

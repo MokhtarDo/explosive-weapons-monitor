@@ -57,7 +57,7 @@ telegram:
   send_pdf: false
   # نافذة تسليم تانية بالضهر (12:00–12:30 القاهرة) بالإضافة لنافذة 8 م.
   # لما تبقى true: لازم كمان تشيل التعليق عن cron "0 10 * * *" في daily.yml.
-  noon_send: false
+  noon_send: true
 
 report:
   main_title_ar: "رصد يومي لوقائع الأسلحة المتفجرة"
