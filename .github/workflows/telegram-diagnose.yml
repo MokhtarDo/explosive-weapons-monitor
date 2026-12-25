@@ -1,0 +1,41 @@
+# تشخيص مؤقت: مين الشات اللي التقرير بيتبعت له؟ (بيطبع معلومات عامة بس، مش التوكن)
+name: telegram-diagnose
+
+on:
+  workflow_dispatch:
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: معلومات البوت والشات
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          python - <<'PY'
+          import json, os, urllib.request
+          token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+          print("token length:", len(token))
+
+          def call(method, **params):
+              qs = "&".join(f"{k}={v}" for k, v in params.items())
+              url = f"https://api.telegram.org/bot{token}/{method}"
+              if qs:
+                  url += "?" + qs
+              try:
+                  with urllib.request.urlopen(url, timeout=20) as r:
+                      return json.loads(r.read())
+              except Exception as exc:
+                  return {"ok": False, "error": str(exc)}
+
+          me = call("getMe")
+          print("getMe ok:", me.get("ok"), "| username:", (me.get("result") or {}).get("username"))
+
+          for cid in ("1074951809", "257737931"):
+              info = call("getChat", chat_id=cid)
+              res = info.get("result") or {}
+              print(f"getChat {cid}: ok={info.get('ok')} type={res.get('type')} "
+                    f"title={res.get('title')} username={res.get('username')} "
+                    f"first={res.get('first_name')} last={res.get('last_name')} "
+                    f"desc={info.get('description')}")
+          PY
