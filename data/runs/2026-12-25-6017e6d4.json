@@ -1,0 +1,439 @@
+{
+ "run_id": "2026-12-25-6017e6d4",
+ "date": "2026-12-25",
+ "raw_articles": 1150,
+ "after_filter": 133,
+ "new_incidents": 50,
+ "duplicates_removed": 78,
+ "link_check": {
+  "checked": 55,
+  "ok": 41,
+  "failed": 14,
+  "blocked": 13,
+  "dead": 0,
+  "unreachable": 1,
+  "google_intermediates": 0
+ },
+ "filter_stats": {
+  "total": 1150,
+  "no_weapon": 801,
+  "no_impact": 190,
+  "short": 2,
+  "excluded": 24,
+  "no_url": 0,
+  "google_links_total": 113,
+  "google_links_resolved": 77,
+  "verify": {
+   "verified": 4,
+   "corrected": 3,
+   "needs_review": 43,
+   "removed": 5
+  },
+  "date_changes": [
+   {
+    "url": "https://www.bbc.com/arabic/articles/cqrkk0d6z6dro?at_medium=RSS&at_campaign=rss",
+    "from": "2026-12-25",
+    "to": "2026-12-23",
+    "evidence": "التاريخ اتصحّح من المصدر: 2026-12-25 -> 2026-12-23"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "source": "الجزيرة نت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "بي بي سي عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 11
+  },
+  {
+   "source": "DW عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 14
+  },
+  {
+   "source": "فرانس 24 عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 24
+  },
+  {
+   "source": "سكاي نيوز عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 79
+  },
+  {
+   "source": "الأناضول عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "الشرق الأوسط",
+   "type": "rss",
+   "status": "تمام",
+   "count": 266
+  },
+  {
+   "source": "مصراوي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "مدى مصر",
+   "type": "rss",
+   "status": "تمام",
+   "count": 3
+  },
+  {
+   "source": "إيجبت إندبندنت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 10
+  },
+  {
+   "source": "الأناضول English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "العربية",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "سودان تريبيون",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "العربي الجديد",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "الوطن",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "راديو تمازج",
+   "type": "rss",
+   "status": "تمام",
+   "count": 11
+  },
+  {
+   "source": "دبنقا سودان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "Sudan War Monitor",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "الجزيرة English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "ميدل إيست آي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ميدل إيست مونيتور",
+   "type": "rss",
+   "status": "تمام",
+   "count": 29
+  },
+  {
+   "source": "الغارديان - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 24
+  },
+  {
+   "source": "نيويورك تايمز - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 21
+  },
+  {
+   "source": "أخبار الأمم المتحدة - عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 4
+  },
+  {
+   "source": "هيومان رايتس ووتش",
+   "type": "rss",
+   "status": "تمام",
+   "count": 1
+  },
+  {
+   "source": "أوكرينفورم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "أوريكس (تحليل مفتوح)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "إن بي إيه سوريا",
+   "type": "rss",
+   "status": "تمام",
+   "count": 6
+  },
+  {
+   "source": "غاروي أونلاين (الصومال)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "سومالي غارديان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 2
+  },
+  {
+   "source": "ريبورتس: رويترز",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (airstrike OR \"air strike\" OR \"air raids",
+   "type": "gdelt",
+   "status": "تمام",
+   "count": 33
+  },
+  {
+   "source": "GDELT: (missile OR drone OR UAV) (killed OR inj",
+   "type": "gdelt",
+   "status": "فشل/تجاوز حد (429) — اتخطّى باقي استعلامات GDELT",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (cluster munition OR \"explosive weapons\"",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (قصف OR غارة OR صاروخ OR مدفعية) (مستشفى",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (Gaza OR Lebanon OR Sudan OR Yemen OR Sy",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "جوجل: غارات وقصف عربي",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: ضحايا مدنيين",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 81
+  },
+  {
+   "source": "جوجل: airstrike casualties",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: explosive weapons",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "العربية (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ريبار Rybar",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 18
+  },
+  {
+   "source": "أوكرافسكا",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 14
+  },
+  {
+   "source": "سودان تريبيون (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "الجزيرة (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "سكاي نيوز عربية (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "ReliefWeb",
+   "type": "reliefweb",
+   "status": "محتاج appname (مش موجود في الأسرار) — اتخطّى",
+   "count": 0
+  },
+  {
+   "source": "Reddit",
+   "type": "reddit",
+   "status": "403 من IP سحابي — اشتغل محليًا لو حبيت",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: airstrike hospital",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: shelling civilians",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: غارة مستشفى",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  }
+ ],
+ "day_totals": {
+  "day_incidents": 5,
+  "day_killed": 0,
+  "day_injured": 7,
+  "day_countries": 4,
+  "year_incidents": 158,
+  "year_killed": 500,
+  "year_injured": 158,
+  "year_countries": 16,
+  "with_source": 158
+ },
+ "files": {
+  "docx": "reports/report-2026-12-25.docx",
+  "xlsx": "reports/report-2026-12-25.xlsx",
+  "csv_day": "data/daily/2026-12-25.csv",
+  "json_day": "data/daily/2026-12-25.json",
+  "html": "docs/index.html"
+ },
+ "samples": [
+  {
+   "date": "2026-12-25",
+   "country": "اليمن",
+   "location": "تعز",
+   "party": "الحوثيون (أنصار الله)",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": 207,
+   "injured": 2,
+   "impact": "المصدر مذكرش",
+   "title": "اعتداءات الحوثيين تتواصل.. \"الطاقة السعودية\": وفاة عامل وإصابة 2 بقصف رصيف ميناء جازان.. والتحالف يتوعد بالرد.. ومقتل 207 عناصر وتدمير مخازن أسلحة في 77 غارة جوية على الحوثيين بـ\"تعز\" ضمن عملية فجر اليمن",
+   "url": "https://news.google.com/rss/articles/CBMimARBVV95cUxPdDF2UWpmQmZ4NEVtcjFJTWtQdmVzX2ZTRHEwMzFCc1NnVmpnRzFvVl9hZFVUWGpJaER6SWFqdEE1bWdfaEJoTHVEeVVzOTJtakVYR1NMUzZFZlpjTU1XbWNiUno2REpHZDRWalVmdTJzcmg1d0pzcnJJNjEtcEJEMVB6MGYxSlU0UGJUMXB1MXRXUW9STWRlUm1WMGZFZk1nWTVUX20ycDhUYlBHemM3RjNESC1ZWXBaclN3cDdIa0w3VXBmcnVwWEg5SUJyemNlVi1PM0tNQVJiRGhudTA3X0hocHpoOXhPM3FuLXBveFdOOTRBOGVDeDdYVVVNWWQ1aTVoZ2Z4R2hEYm5jWDJWVDBfSDl0Z2lqVTZHb3g1ZV9nSTN6REdLei1wQlU3QzNIWk9SMW0xVkhXdnBYZlJyMEJZQ0ttcU1JdUdEYUNWU2ZVMi12MjJLUE5vdm1vRE5sajI1QTJCZ2w4OWZDeG9xTElzR29rZndLZjlqRzh0NnotWEREaFJmdHdfUE9yTFh1Q242WDhjWWRhMThiUHdiek9kR09fQ2NDOTlEODBvRWVJZ0VBdXZ0UFBRY0RXTVZLSzRWNHVZX0plWFVIQ1d5WVhRSkpuR0I4Tm90RktKalZ1Sl9nTXBPLWJ2OVJISnFpNmQzX0pWQk5YY2VYa24yV3M1ejJEa3NUM2xsSVZKUmJjRDhsTkZmctIBkwRBVV95cUxQWm13cjA0Qjk2OHNqcHBBNmdIaWdVeVBOQUowbGtNR09uMEI3aVhyZGdmQ0laUFNYZk5JQUhFbDFFU1NqXzU2dGx5MXh3OXh1U1FkbnlMbXBGT05hUVRScE5LaEtKM3hudWoxVWdERy15YU1feTZsWEJ5a2Y5UzRkUFFhem9oN0VTbVVjNnRLTzdBcGQwV0kxX3N4em03cDBfU2ZwZmM3U1dGNHBkb2NvVHdnY0lucEdSQUFLUHU4NUpXYkEtbFNwRE5hakY1b1hfbXNiNDczY1JNY0t4QXdMVW9Ka3cwVlNHSlc2RDk0SjluNms2MEl3VHJTNFJIV0dnM3ZvVlF2X2tUYlhzelJ4d3g3VWVvYnpKMzlOX1k4Y3k0M2t4MmtXdWVOOV83YWNYNTNsM0RiX3FyeDgtSG5sUHFfc0RhcGZDbTZXQ3dNTWdEME5pMmNGSHJjbWNSZk5jY3VHZV8wazBjYlJxVkE5M2hYaXdmTUxLTlNLNUFYT243dUVZbnFaTHk4Ql8yTnpZSVVxemIwVFFFbFJQRlZzNjNtMEZ0VnB0RDlEaXRhOUllXzhGN3FSQ2V6TkdVc0VwZDRraGY2NXBZS2FUWEY0OWxoTWZNVm42NUg4c1BPREVEYWJ1cVlzRmdTcHAxMlRrOU1DYkVfZ2lyRzNwbmxPSFUwSldOXzVqZ0JIYkk1WFlSejQ?oc=5",
+   "source_name": "اليوم السابع"
+  },
+  {
+   "date": "2026-12-25",
+   "country": "نيجيريا",
+   "location": "غير محدد",
+   "party": "غير محدد",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": 200,
+   "injured": null,
+   "impact": "مقتل 200 مدني في غارة جوية نيجيرية على سوق جيلي مقتل 200 مدني في غارة جوية نيجيرية على سوق جيلي",
+   "title": "مقتل 200 مدني في غارة جوية نيجيرية على سوق جيلي",
+   "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE8xVGlpTk9rUDJSNTBOejlHWENQdTZJMEFibGh2YUF6ZjVuZXpMaXRHNTBhaDBuekd6bjFBdlJZODFveGg0Mm1vdEln?oc=5",
+   "source_name": "جريدة القدس"
+  },
+  {
+   "date": "2026-12-25",
+   "country": "أوكرانيا",
+   "location": "دونيتسك",
+   "party": "أوكرانيا",
+   "munition": "قذيفة مدفعية (مستنتجة)",
+   "delivery": "قصف مدفعي",
+   "killed": 27,
+   "injured": 25,
+   "impact": "(المصدر بالإنجليزية) Ukraine: 27 killed and 25 injured in artillery attack on market, Donetsk - Action on Armed Violence Ukraine: 27 killed and 25 injured in artillery attack on market, Donetsk Action on Armed Violence",
+   "title": "Ukraine: 27 killed and 25 injured in artillery attack on market, Donetsk - Action on Armed Violence",
+   "url": "https://aoav.org.uk/2024/ukraine-27-killed-and-25-injured-in-artillery-attack-on-market-donetsk/",
+   "source_name": "AOAV"
+  },
+  {
+   "date": "2026-12-25",
+   "country": "السودان",
+   "location": "الخرطوم",
+   "party": "غير محدد",
+   "munition": "غير محدد",
+   "delivery": "غير محدد",
+   "killed": 20,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "أكثر من 20 قتيلا إثر سقوط قذائف في سوق شعبي بالخرطوم",
+   "url": "https://news.google.com/rss/articles/CBMi1wJBVV95cUxNMUQyMTZHdzhMMk1wd1IwY0ZuQ2VBeHJ3T21DNE9ndTRtQlBWRE1XNVJaeHR3RHNpT200N1pvd0ZlVFhwQ0lIZlEzV1dpZkRLZHFzSFdUQWl5Z080N1Vuc3lpaHZ4UUlKQTdsRnpTY3ppbkFvNGhKRGZxTjJYdFdRNnl4M2prRHNQMTFKd1g0c1ZGZTg2QTMxSGJxTjZZRlJTdU8wV3NpT3JmcmptdzB2Q1ZwMkszbHNYbGwycHM3OXliRjZIcUdYRG9MdzhMcEpwXy1tNHRKMWdkcDA4LUc4LVJmblVHWWFNdXVKbFRVUDdoejBnd2hkZ1dPanBRN3hnUFhjekdCb2dtVHpRWXhIRENLejZSY2oxMWNiY1d0SnNRdGpLZG9OYjUyT0VKQ24zR083OXRDdHVVQlh5UkVCekdZNldPVXJIV1o2a205Yk94eWlJamFv?oc=5",
+   "source_name": "الجزيرة نت"
+  },
+  {
+   "date": "2026-12-25",
+   "country": "اليمن",
+   "location": "الحديدة",
+   "party": "الحوثيون (أنصار الله)",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": null,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "معارك وتشييع قتلى بتعز وغارات جوية على رأس عيسى بالحديدة",
+   "url": "https://www.aljazeera.net/news/2026/12/25/%d9%85%d8%b9%d8%a7%d8%b1%d9%83-%d9%88%d8%aa%d8%b4%d9%8a%d9%8a%d8%b9-%d9%82%d8%aa%d9%84%d9%89-%d8%a8%d8%aa%d8%b9%d8%b2-%d9%88%d8%ba%d8%a7%d8%b1%d8%a7%d8%aa-%d8%ac%d9%88%d9%8a%d8%a9-%d8%b9%d9%84%d9%89?traffic_source=rss",
+   "source_name": "الجزيرة نت"
+  }
+ ]
+}
