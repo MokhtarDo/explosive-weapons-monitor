@@ -1,0 +1,101 @@
+{
+ "run_id": "2026-12-26-0b9e468f",
+ "date": "2026-12-26",
+ "raw_articles": 0,
+ "after_filter": 0,
+ "new_incidents": 0,
+ "duplicates_removed": 0,
+ "link_check": {
+  "checked": 0,
+  "ok": 0,
+  "failed": 0,
+  "google_intermediates": 0
+ },
+ "filter_stats": {
+  "total": 0,
+  "no_weapon": 0,
+  "no_impact": 0,
+  "short": 0,
+  "excluded": 0,
+  "no_url": 0
+ },
+ "sources": [],
+ "day_totals": {
+  "day_incidents": 14,
+  "day_killed": 15,
+  "day_injured": 120,
+  "day_countries": 5,
+  "year_incidents": 175,
+  "year_killed": 515,
+  "year_injured": 278,
+  "year_countries": 16,
+  "with_source": 175
+ },
+ "files": {
+  "docx": "reports/report-2026-12-26.docx",
+  "xlsx": "reports/report-2026-12-26.xlsx",
+  "csv_day": "data/daily/2026-12-26.csv",
+  "json_day": "data/daily/2026-12-26.json",
+  "html": "docs/index.html"
+ },
+ "samples": [],
+ "telegram_messages": 1,
+ "telegram_documents": 3,
+ "telegram_document_results": [
+  {
+   "file": "cards-world-2026-12-26-cumulative.docx",
+   "ok": true,
+   "error": "",
+   "message_id": 56,
+   "chat_id": "1074951809"
+  },
+  {
+   "file": "cards-arab-2026-12-26-cumulative.docx",
+   "ok": true,
+   "error": "",
+   "message_id": 57,
+   "chat_id": "1074951809"
+  },
+  {
+   "file": "report-2026-12-26.xlsx",
+   "ok": true,
+   "error": "",
+   "message_id": 58,
+   "chat_id": "1074951809"
+  }
+ ],
+ "telegram_sent": 1,
+ "telegram_delivery": [
+  {
+   "kind": "document",
+   "chat_id": "1074951809",
+   "file": "cards-world-2026-12-26-cumulative.docx",
+   "message_id": 56,
+   "ok": true,
+   "error": ""
+  },
+  {
+   "kind": "document",
+   "chat_id": "1074951809",
+   "file": "cards-arab-2026-12-26-cumulative.docx",
+   "message_id": 57,
+   "ok": true,
+   "error": ""
+  },
+  {
+   "kind": "document",
+   "chat_id": "1074951809",
+   "file": "report-2026-12-26.xlsx",
+   "message_id": 58,
+   "ok": true,
+   "error": ""
+  },
+  {
+   "kind": "message",
+   "chat_id": "1074951809",
+   "message_id": 59,
+   "ok": true,
+   "error": ""
+  }
+ ]
+}
