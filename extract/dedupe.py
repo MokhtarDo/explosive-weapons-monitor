@@ -50,6 +50,13 @@ def is_duplicate(rec: dict, other: dict) -> bool:
         return False
     if rec.get("country_code") != other.get("country_code"):
         return False
+    # نفس اليوم ونفس المكان ونفس الأرقام بالحرف = نفس الواقعة من مصدر تاني
+    # (زي واقعة الرياض: خمس وكالات بنفس الرقم 24 مصاب)
+    if ((rec.get("location") or "") == (other.get("location") or "")
+            and rec.get("location") not in (None, "", "غير محدد")
+            and (rec.get("killed"), rec.get("injured")) == (other.get("killed"), other.get("injured"))
+            and (rec.get("killed") is not None or rec.get("injured") is not None)):
+        return True
     if rec.get("killed") != other.get("killed"):
         return False
     return title_similarity(rec.get("title", ""), other.get("title", "")) >= 0.72
