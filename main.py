@@ -209,16 +209,20 @@ def _in_delivery_window(now=None, noon: bool = False) -> bool:
     return any(start <= minutes <= end for start, end in windows)
 
 
-def summarize_totals(day_rows: list[dict], year_totals: dict) -> dict:
+def summarize_totals(day_rows: list[dict], year_rows: list[dict]) -> dict:
+    """Summarize the same verified, de-duplicated rows used by the reports and page."""
+    verified = [r for r in year_rows if r.get("verify_status") in ("verified", "corrected")]
+    verified_day = [r for r in day_rows if r.get("verify_status") in ("verified", "corrected")]
     return {
-        "day_incidents": len(day_rows),
-        "day_killed": sum(r.get("killed") or 0 for r in day_rows),
-        "day_injured": sum(r.get("injured") or 0 for r in day_rows),
-        "day_countries": len({r.get("country_code") for r in day_rows if r.get("country_code")}),
-        "year_incidents": year_totals.get("incidents", 0),
-        "year_killed": year_totals.get("killed", 0),
-        "year_injured": year_totals.get("injured", 0),
-        "year_countries": year_totals.get("countries", 0),
+        "day_incidents": len(verified_day),
+        "day_killed": sum(r.get("killed") or 0 for r in verified_day),
+        "day_injured": sum(r.get("injured") or 0 for r in verified_day),
+        "day_countries": len({r.get("country_code") for r in verified_day if r.get("country_code")}),
+        "year_incidents": len(verified),
+        "year_killed": sum(r.get("killed") or 0 for r in verified),
+        "year_injured": sum(r.get("injured") or 0 for r in verified),
+        "year_countries": len({r.get("country_code") for r in verified if r.get("country_code")}),
+        "with_source": sum(bool(r.get("url")) for r in verified),
     }
 
 
@@ -342,7 +346,6 @@ def main() -> int:
     link_check["google_intermediates"] = len(
         [r for r in day_rows if "news.google.com" in (r.get("url") or "")])
     year_rows = store.year_rows(conn, report_date[:4])
-    year_totals = store.totals(conn, report_date[:4])
     by_country_day = store.by_country_for_day(conn, report_date)
     by_country_year = store.by_country(conn, report_date[:4])
     # «غير محدد» مش دولة: بيتشال من عداد الدول وبيتذكر في سطر منفصل
@@ -351,8 +354,7 @@ def main() -> int:
                             or c.get("country") in ("غير محدد", "")]
     by_country_year = [c for c in by_country_year if c not in unknown_country_rows]
     by_month_year = store.by_month(conn, report_date[:4])
-    totals = summarize_totals(day_rows, year_totals)
-    totals["with_source"] = year_totals.get("with_source", 0)
+    totals = summarize_totals(day_rows, year_rows)
 
     docx_path = os.path.join(reports_dir, f"report-{report_date}.docx")
     xlsx_path = os.path.join(reports_dir, f"report-{report_date}.xlsx")
@@ -376,16 +378,7 @@ def main() -> int:
 
     def _totals_for(rows: list[dict], day_subset: list[dict] | None = None) -> dict:
         d = day_rows if day_subset is None else day_subset
-        return {
-            "day_incidents": len(d),
-            "day_killed": sum(r.get("killed") or 0 for r in d),
-            "day_injured": sum(r.get("injured") or 0 for r in d),
-            "day_countries": len({r.get("country_code") for r in d if r.get("country_code")}),
-            "year_incidents": len(rows),
-            "year_killed": sum(r.get("killed") or 0 for r in rows),
-            "year_injured": sum(r.get("injured") or 0 for r in rows),
-            "year_countries": len({r.get("country_code") for r in rows if r.get("country_code")}),
-        }
+        return summarize_totals(d, rows)
 
     cards_world_path = os.path.join(reports_dir, f"cards-world-{report_date}-cumulative.docx")
     cards_arab_path = os.path.join(reports_dir, f"cards-arab-{report_date}-cumulative.docx")
