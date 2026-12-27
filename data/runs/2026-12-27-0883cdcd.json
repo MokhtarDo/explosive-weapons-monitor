@@ -1,0 +1,108 @@
+{
+ "run_id": "2026-12-27-0883cdcd",
+ "date": "2026-12-27",
+ "raw_articles": 0,
+ "after_filter": 0,
+ "new_incidents": 0,
+ "duplicates_removed": 0,
+ "link_check": {
+  "checked": 0,
+  "ok": 0,
+  "failed": 0,
+  "google_intermediates": 0
+ },
+ "filter_stats": {
+  "total": 0,
+  "no_weapon": 0,
+  "no_impact": 0,
+  "short": 0,
+  "excluded": 0,
+  "no_url": 0
+ },
+ "sources": [],
+ "day_totals": {
+  "day_incidents": 23,
+  "day_killed": 0,
+  "day_injured": 0,
+  "day_countries": 8,
+  "year_incidents": 191,
+  "year_killed": 384,
+  "year_injured": 144,
+  "year_countries": 16,
+  "with_source": 191
+ },
+ "files": {
+  "docx": "reports/report-2026-12-27.docx",
+  "xlsx": "reports/report-2026-12-27.xlsx",
+  "csv_day": "data/daily/2026-12-27.csv",
+  "json_day": "data/daily/2026-12-27.json",
+  "html": "docs/index.html"
+ },
+ "samples": [],
+ "telegram_messages": 2,
+ "telegram_documents": 3,
+ "telegram_document_results": [
+  {
+   "file": "cards-world-2026-12-27-cumulative.docx",
+   "ok": true,
+   "error": "",
+   "message_id": 60,
+   "chat_id": "1074951809"
+  },
+  {
+   "file": "cards-arab-2026-12-27-cumulative.docx",
+   "ok": true,
+   "error": "",
+   "message_id": 61,
+   "chat_id": "1074951809"
+  },
+  {
+   "file": "report-2026-12-27.xlsx",
+   "ok": true,
+   "error": "",
+   "message_id": 62,
+   "chat_id": "1074951809"
+  }
+ ],
+ "telegram_sent": 2,
+ "telegram_delivery": [
+  {
+   "kind": "document",
+   "chat_id": "1074951809",
+   "file": "cards-world-2026-12-27-cumulative.docx",
+   "message_id": 60,
+   "ok": true,
+   "error": ""
+  },
+  {
+   "kind": "document",
+   "chat_id": "1074951809",
+   "file": "cards-arab-2026-12-27-cumulative.docx",
+   "message_id": 61,
+   "ok": true,
+   "error": ""
+  },
+  {
+   "kind": "document",
+   "chat_id": "1074951809",
+   "file": "report-2026-12-27.xlsx",
+   "message_id": 62,
+   "ok": true,
+   "error": ""
+  },
+  {
+   "kind": "message",
+   "chat_id": "1074951809",
+   "message_id": 63,
+   "ok": true,
+   "error": ""
+  },
+  {
+   "kind": "message",
+   "chat_id": "1074951809",
+   "message_id": 64,
+   "ok": true,
+   "error": ""
+  }
+ ]
+}
