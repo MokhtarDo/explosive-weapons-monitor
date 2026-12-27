@@ -30,7 +30,7 @@ def test_number_ok_accepts_word_form():
 
 def test_blocked_source_marked_not_dropped():
     rec = {"title": "غارات على مستودع ذخيرة في صنعاء ومقتل 3",
-           "country": "اليمن", "location": "صنعاء",
+           "country": "اليمن", "location": "صنعاء", "killed": 3, "injured": 7,
            "description": "غارة جوية على مستودع ذخيرة في صنعاء أسفرت عن مقتل 3 وإصابة 7"}
     out = _verify_from_snippet(rec, 403)
     assert out["status"] == "source_blocked"
@@ -39,7 +39,7 @@ def test_blocked_source_marked_not_dropped():
 
 def test_blocked_source_strips_unbacked_number():
     rec = {"title": "قصف مدفعي على قرية",
-           "country": "سوريا", "location": "قرية",
+           "country": "سوريا", "location": "قرية", "killed": 5,
            "description": "قصف مدفعي استهدف قرية وألحق أضرارا بالمباني"}
     out = _verify_from_snippet(rec, 403)
     assert out["corrections"].get("killed") is None
