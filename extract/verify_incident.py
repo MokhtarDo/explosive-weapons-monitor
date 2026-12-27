@@ -282,6 +282,24 @@ def _number_ok(value, text: str) -> bool:
     return bool(word and re.search(rf"\b{word}\b", text, re.I))
 
 
+HARM_TERMS = ["قتل", "قتلى", "قتيل", "قتيلا", "شهيد", "شهداء", "مصاب", "مصابين", "إصاب", "اصاب",
+              "جرح", "جريح", "جرحى", "وفاة", "وفيات", "مصرع", "دمار", "تدمير", "دُمّر",
+              "أضرار", "اضرار", "تضرر", "انهيار", "انهدم", "احتراق", "حريق", "نسف", "هدم",
+              "kill", "dead", "death", "injured", "wounded", "casualt", "destroy", "damag",
+              "razed", "flattened", "burnt", "burned"]
+
+
+def _has_harm(rec: dict) -> bool:
+    """هل المصدر بيذكر ضرر فعلي (قتلى/مصابين/تدمير) مش مجرد كلام؟"""
+    if rec.get("killed") is not None or rec.get("injured") is not None:
+        return True
+    text = f"{rec.get('impact') or ''} {rec.get('title') or ''} {rec.get('description') or ''}"
+    text = text.replace("المصدر مذكرش", "").lower()
+    if not text.strip():
+        return False
+    return _has_any(text, HARM_TERMS)
+
+
 WEAPON_TERMS = ["قصف", "غارة", "غارات", "صاروخ", "صواريخ", "مدفعية", "قذيفة", "قذائف", "مسيّرة",
                 "مسيرة", "درون", "ذخيرة", "عبوة ناسفة", "قنبلة", "هاون", "انفجار",
                 "airstrike", "air strike", "shelling", "missile", "rocket", "drone", "artillery",
@@ -400,6 +418,10 @@ def _verify_from_snippet(rec: dict, status: int) -> dict:
             return {"status": "needs_review",
                     "issues": [f"المصدر مش رادّ (كود {status}) والدولة/المكان مش في ملخص المصدر"],
                     "corrections": {}}
+    if not _has_harm(rec):
+        return {"status": "no_harm",
+                "issues": [f"المصدر مش رادّ (كود {status}) ومفيش ضرر فعلي في الملخص — مش واقعة"],
+                "corrections": {}}
     issues = [code_note]
     corrections: dict = {}
     for key, label in (("killed", "القتلى"), ("injured", "المصابين")):
@@ -520,6 +542,11 @@ def verify(rec: dict, text: str, status: int, gaz: dict, published: str = "",
     if rec.get("injured") is not None and not _number_ok(rec["injured"], text):
         corrections["injured"] = None
         issues.append(f"عدد المصابين {rec['injured']} مش في نص المصدر — اتشال")
+
+    if not _has_harm(rec):
+        return {"status": "no_harm",
+                "issues": ["المصدر مش بيذكر ضرر فعلي (قتلى/مصابين/تدمير) — تصريح/إعلان مش واقعة"],
+                "corrections": corrections}
 
     hard = (not c_ok) or (not p_ok) or (not y_ok) or (not date_ok)
     if hard:
