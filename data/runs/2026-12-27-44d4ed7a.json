@@ -1,0 +1,475 @@
+{
+ "run_id": "2026-12-27-44d4ed7a",
+ "date": "2026-12-27",
+ "raw_articles": 1032,
+ "after_filter": 167,
+ "new_incidents": 65,
+ "duplicates_removed": 97,
+ "link_check": {
+  "checked": 70,
+  "ok": 53,
+  "failed": 17,
+  "blocked": 17,
+  "dead": 0,
+  "unreachable": 0,
+  "google_intermediates": 0
+ },
+ "filter_stats": {
+  "total": 1032,
+  "no_weapon": 650,
+  "no_impact": 187,
+  "short": 1,
+  "excluded": 27,
+  "no_url": 0,
+  "google_links_total": 109,
+  "google_links_resolved": 104,
+  "verify": {
+   "verified": 26,
+   "corrected": 6,
+   "needs_review": 33,
+   "removed": 5
+  },
+  "date_changes": [
+   {
+    "url": "https://www.bbc.com/arabic/articles/cjg44z9v7rz3o?at_medium=RSS&at_campaign=rss",
+    "from": "2026-12-27",
+    "to": "2026-12-26",
+    "evidence": "التاريخ اتصحّح من المصدر: 2026-12-27 -> 2026-12-26"
+   },
+   {
+    "url": "https://www.dw.com/ar/الجيش-الإسرائيلي-يؤكد-اغتيال-رئيس-أركان-حزب-الله-بلال-أبو-عيسى/a-80299357?maca=ara-rss-ar-all-1125-rdf",
+    "from": "2026-12-27",
+    "to": "2026-12-26",
+    "evidence": "التاريخ اتصحّح من المصدر: 2026-12-27 -> 2026-12-26"
+   },
+   {
+    "url": "https://www.aljazeera.com/news/2026/12/26/missile-debris-kills-two-women-in-riyadh-as-yemen-fighting-intensifies",
+    "from": "2026-12-27",
+    "to": "2026-12-26",
+    "evidence": "التاريخ اتصحّح من المصدر: 2026-12-27 -> 2026-12-26"
+   },
+   {
+    "url": "https://www.foxnews.com/world/russian-missiles-kill-civilians-ukraine-hours-before-holiday-ceasefire",
+    "from": "2026-12-27",
+    "to": "2026-12-23",
+    "evidence": "التاريخ اتصحّح من المصدر: 2026-12-27 -> 2026-12-23; الطرف «أوكرانيا» مش مذكور في نص المصدر"
+   },
+   {
+    "url": "https://newscord.org/article/yemen-government-says-houthi-drone-killed-seven-at-taiz-school--Story_20261226_HouthidronestrikeonYe688e827",
+    "from": "2026-12-27",
+    "to": "2026-12-26",
+    "evidence": "التاريخ اتصحّح من المصدر: 2026-12-27 -> 2026-12-26; عدد القتلى 7 حصيلة تراكمية (عملية/فترة) مش واقعة واحدة — اتشال"
+   },
+   {
+    "url": "https://www.aljazeera.com/news/2026/12/11/russian-strikes-kill-six-target-key-infrastructure-across-ukraine",
+    "from": "2026-12-27",
+    "to": "2026-12-11",
+    "evidence": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-27 -> 2026-12-11; الطرف «أوكرانيا» مش مذكور في نص المصدر"
+   },
+   {
+    "url": "https://www.justsecurity.org/160620/us-iran-school-missile-strike-accountability/",
+    "from": "2026-12-27",
+    "to": "2026-11-18",
+    "evidence": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-27 -> 2026-11-18"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "source": "الجزيرة نت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "بي بي سي عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 11
+  },
+  {
+   "source": "DW عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 11
+  },
+  {
+   "source": "فرانس 24 عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 24
+  },
+  {
+   "source": "سكاي نيوز عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 62
+  },
+  {
+   "source": "الأناضول عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "الشرق الأوسط",
+   "type": "rss",
+   "status": "تمام",
+   "count": 222
+  },
+  {
+   "source": "مصراوي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "مدى مصر",
+   "type": "rss",
+   "status": "تمام",
+   "count": 2
+  },
+  {
+   "source": "إيجبت إندبندنت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 10
+  },
+  {
+   "source": "الأناضول English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "العربية",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "سودان تريبيون",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "العربي الجديد",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "الوطن",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "راديو تمازج",
+   "type": "rss",
+   "status": "تمام",
+   "count": 7
+  },
+  {
+   "source": "دبنقا سودان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 8
+  },
+  {
+   "source": "Sudan War Monitor",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "الجزيرة English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "ميدل إيست آي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ميدل إيست مونيتور",
+   "type": "rss",
+   "status": "تمام",
+   "count": 13
+  },
+  {
+   "source": "الغارديان - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 29
+  },
+  {
+   "source": "نيويورك تايمز - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 24
+  },
+  {
+   "source": "أخبار الأمم المتحدة - عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 1
+  },
+  {
+   "source": "هيومان رايتس ووتش",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "أوكرينفورم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "أوريكس (تحليل مفتوح)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "إن بي إيه سوريا",
+   "type": "rss",
+   "status": "تمام",
+   "count": 7
+  },
+  {
+   "source": "غاروي أونلاين (الصومال)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 15
+  },
+  {
+   "source": "سومالي غارديان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 4
+  },
+  {
+   "source": "ريبورتس: رويترز",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (airstrike OR \"air strike\" OR \"air raids",
+   "type": "gdelt",
+   "status": "فشل/تجاوز حد (429) — اتخطّى باقي استعلامات GDELT",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (missile OR drone OR UAV) (killed OR inj",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (cluster munition OR \"explosive weapons\"",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (قصف OR غارة OR صاروخ OR مدفعية) (مستشفى",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (Gaza OR Lebanon OR Sudan OR Yemen OR Sy",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "جوجل: غارات وقصف عربي",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: ضحايا مدنيين",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 78
+  },
+  {
+   "source": "جوجل: airstrike casualties",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: explosive weapons",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 99
+  },
+  {
+   "source": "العربية (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ريبار Rybar",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 10
+  },
+  {
+   "source": "أوكرافسكا",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 15
+  },
+  {
+   "source": "سودان تريبيون (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "الجزيرة (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "سكاي نيوز عربية (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "ReliefWeb",
+   "type": "reliefweb",
+   "status": "محتاج appname (مش موجود في الأسرار) — اتخطّى",
+   "count": 0
+  },
+  {
+   "source": "Reddit",
+   "type": "reddit",
+   "status": "403 من IP سحابي — اشتغل محليًا لو حبيت",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: airstrike hospital",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: shelling civilians",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: غارة مستشفى",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  }
+ ],
+ "day_totals": {
+  "day_incidents": 23,
+  "day_killed": 0,
+  "day_injured": 0,
+  "day_countries": 8,
+  "year_incidents": 191,
+  "year_killed": 384,
+  "year_injured": 144,
+  "year_countries": 16,
+  "with_source": 191
+ },
+ "files": {
+  "docx": "reports/report-2026-12-27.docx",
+  "xlsx": "reports/report-2026-12-27.xlsx",
+  "csv_day": "data/daily/2026-12-27.csv",
+  "json_day": "data/daily/2026-12-27.json",
+  "html": "docs/index.html"
+ },
+ "samples": [
+  {
+   "date": "2026-12-27",
+   "country": "فلسطين",
+   "location": "غزة",
+   "party": "إسرائيل (الطيران/الجيش الإسرائيلي)",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": 13,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "Palestinian died from wounds sustained in Israeli strike on Gaza",
+   "url": "https://www.middleeasteye.net/live-blog/live-blog-update/palestinian-died-wounds-sustained-israeli-strike-gaza",
+   "source_name": "ميدل إيست آي"
+  },
+  {
+   "date": "2026-12-27",
+   "country": "فلسطين",
+   "location": "غزة",
+   "party": "إسرائيل (الطيران/الجيش الإسرائيلي)",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": 11,
+   "injured": 18,
+   "impact": "غزة: 11 قتيلا خلال 24 ساعة وإسرائيل تعلن مقتل قيادي في حماس استقبلت مستشفيات قطاع غزة 11 قتيلًا، بينهم طفل، و18 مصابًا خلال 24 ساعة، إثر ضربات إسرائيلية طالت خصوصًا مدينتَي غزة وخان يونس.",
+   "title": "غزة: 11 قتيلا خلال 24 ساعة وإسرائيل تعلن مقتل قيادي في حماس",
+   "url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261227-%D8%BA%D8%B2%D8%A9-11-%D9%82%D8%AA%D9%8A%D9%84%D8%A7-%D8%AE%D9%84%D8%A7%D9%84-24-%D8%B3%D8%A7%D8%B9%D8%A9-%D9%88%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84-%D8%AA%D8%B9%D9%84%D9%86-%D9%85%D9%82%D8%AA%D9%84-%D9%82%D9%8A%D8%A7%D8%AF%D9%8A-%D9%81%D9%8A-%D8%AD%D9%85%D8%A7%D8%B3",
+   "source_name": "فرانس 24 عربي"
+  },
+  {
+   "date": "2026-12-26",
+   "country": "فلسطين",
+   "location": "غزة",
+   "party": "إسرائيل (الطيران/الجيش الإسرائيلي)",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": 11,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "مقتل 11 فلسطينيا بينهم طفل في غزة والجيش الإسرائيلي يعلن استهداف رئيس أركان حزب الله",
+   "url": "https://www.france24.com/ar/%D8%A7%D9%84%D8%B4%D8%B1%D9%82-%D8%A7%D9%84%D8%A3%D9%88%D8%B3%D8%B7/20261226-%D9%85%D9%82%D8%AA%D9%84-11-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D8%A7-%D8%A8%D9%8A%D9%86%D9%87%D9%85-%D8%B7%D9%81%D9%84-%D8%A8%D9%86%D9%8A%D8%B1%D8%A7%D9%86-%D8%A7%D9%84%D8%AC%D9%8A%D8%B4-%D8%A7%D9%84%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A-%D9%81%D9%8A-%D8%BA%D8%B2%D8%A9",
+   "source_name": "فرانس 24 عربي"
+  },
+  {
+   "date": "2026-12-27",
+   "country": "السعودية",
+   "location": "الرياض",
+   "party": "الحوثيون (أنصار الله)",
+   "munition": "صاروخ (غير محدد النوع)",
+   "delivery": "غير محدد",
+   "killed": 2,
+   "injured": null,
+   "impact": "(المصدر بالإنجليزية) killed, 24 hurt in Riyadh as falling Houthi missile debris hits city 2 killed, 24 hurt in Riyadh as falling Houthi missile debris hits city",
+   "title": "2 killed, 24 hurt in Riyadh as falling Houthi missile debris hits city",
+   "url": "https://www.dw.com/en/2-women-killed-in-riyadh-as-yemen-fighting-escalates/a-80298718",
+   "source_name": "DW.com"
+  },
+  {
+   "date": "2026-12-27",
+   "country": "السعودية",
+   "location": "الرياض",
+   "party": "الحوثيون (أنصار الله)",
+   "munition": "صاروخ (غير محدد النوع)",
+   "delivery": "غير محدد",
+   "killed": 2,
+   "injured": 24,
+   "impact": "(المصدر بالإنجليزية) What happened in Riyadh? Debris from an intercepted Houthi missile killed two women and injured 24 What happened in Riyadh? Debris from an intercepted Houthi missile killed two women and injured 24",
+   "title": "What happened in Riyadh? Debris from an intercepted Houthi missile killed two women and injured 24",
+   "url": "https://www.nacionale.com/en/articles/what-happened-in-riyadh-houthi-missile-debris-two-women-killed-24-injured-december-26",
+   "source_name": "Nacionale"
+  }
+ ]
+}
