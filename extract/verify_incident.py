@@ -267,11 +267,19 @@ def _is_cumulative_toll(text: str, value) -> bool:
     return False
 
 
+_VALUE_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six",
+                7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
+
+
 def _number_ok(value, text: str) -> bool:
     if value in (None, "", "-"):
         return True
     t = _digits(text)
-    return re.search(rf"(?<!\d){int(value)}(?!\d)", t) is not None
+    if re.search(rf"(?<!\d){int(value)}(?!\d)", t) is not None:
+        return True
+    # الرقم ممكن يكون مكتوب بالحروف (two women killed) — نقبله لو الكلمة موجودة في النص
+    word = _VALUE_WORDS.get(int(value))
+    return bool(word and re.search(rf"\b{word}\b", text, re.I))
 
 
 WEAPON_TERMS = ["قصف", "غارة", "غارات", "صاروخ", "صواريخ", "مدفعية", "قذيفة", "قذائف", "مسيّرة",
@@ -365,13 +373,55 @@ def _dates_in_text(text: str, year: int) -> set:
     return found
 
 
+def _verify_from_snippet(rec: dict, status: int) -> dict:
+    """المصدر رفض الطلب (403/429/5xx): بنفحص البطاقة على ملخص المصدر اللي عندنا،
+    ونعلّمها source_blocked بدل needs_review — عشان أرقام حقيقية ما تختفيش من العدادات."""
+    snippet = " ".join(str(rec.get(k) or "") for k in ("title", "description", "summary", "snippet"))
+    snippet = snippet.strip()
+    code_note = f"المصدر رفض الطلب (كود {status}) — الصف متبني على ملخص المصدر مش على الصفحة"
+    if len(snippet) < 40:
+        return {"status": "needs_review",
+                "issues": [f"المصدر مش رادّ (كود {status}) ومفيش ملخص كافي للمطابقة"],
+                "corrections": {}}
+    if not _has_any(snippet, WEAPON_TERMS) or not _has_any(snippet, IMPACT_TERMS):
+        return {"status": "needs_review",
+                "issues": [f"المصدر مش رادّ (كود {status}) والملخص مش فيه سلاح/أثر واضح"],
+                "corrections": {}}
+    # من غير أرقام ضحايا مفيش حاجة بتضيع من العدادات — الصف يفضل للمراجعة
+    if rec.get("killed") in (None, "", "-") and rec.get("injured") in (None, "", "-"):
+        return {"status": "needs_review",
+                "issues": [f"المصدر مش رادّ (كود {status}) ومفيش أرقام ضحايا في الملخص — مش محسوب"],
+                "corrections": {}}
+    # الدولة/المكان لازم يكونوا في الملخص، وإلا البطاقة مش متطابقة مع الخبر
+    country = str(rec.get("country") or "")
+    place = str(rec.get("location") or "")
+    if country and country not in ("غير محدد",) and country not in snippet:
+        if place in (None, "", "غير محدد") or place not in snippet:
+            return {"status": "needs_review",
+                    "issues": [f"المصدر مش رادّ (كود {status}) والدولة/المكان مش في ملخص المصدر"],
+                    "corrections": {}}
+    issues = [code_note]
+    corrections: dict = {}
+    for key, label in (("killed", "القتلى"), ("injured", "المصابين")):
+        val = rec.get(key)
+        if val in (None, "", "-"):
+            continue
+        if _is_cumulative_toll(snippet, val):
+            corrections[key] = None
+            issues.append(f"عدد {label} {val} حصيلة تراكمية (عملية/فترة) مش واقعة واحدة — اتشال")
+        elif not _number_ok(val, snippet):
+            corrections[key] = None
+            issues.append(f"عدد {label} {val} مش في ملخص المصدر — اتشال")
+    return {"status": "source_blocked", "issues": issues, "corrections": corrections}
+
+
 def verify(rec: dict, text: str, status: int, gaz: dict, published: str = "",
            filters=None) -> dict:
     """قرار التأكيد لواقعة واحدة: مطابقة البطاقة لنص المصدر."""
     issues: list[str] = []
     corrections: dict = {}
     if status == 0 or status >= 500 or status in (403, 429, 401, 405):
-        return {"status": "needs_review", "issues": [f"المصدر مش رادّ (كود {status})"], "corrections": {}}
+        return _verify_from_snippet(rec, status)
     if status in (404, 410):
         return {"status": "removed", "issues": [f"صفحة المصدر مش موجودة (كود {status})"], "corrections": {}}
     # لينك جوجل الوسيط ما ينفعش يبقى صف معتمد — لازم يتحوّل للينك الناشر الأول

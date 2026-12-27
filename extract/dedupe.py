@@ -42,6 +42,24 @@ def title_similarity(a: str, b: str) -> float:
     return SequenceMatcher(None, na, nb).ratio()
 
 
+def figures_compatible(a: tuple, b: tuple) -> bool:
+    """هل أرقام الصفين متوافقة (مش متعارضة)؟ كل خانة: متساوية، أو واحدة فاضية،
+    وشرط إن فيه رقم واحد على الأقل مشترك/موجود."""
+    if a[0] is None and a[1] is None:
+        return False
+    if b[0] is None and b[1] is None:
+        return False
+    for x, y in zip(a, b):
+        if x is not None and y is not None and x != y:
+            return False
+    return True
+
+
+def figure_fullness(rec: dict) -> int:
+    """كام خانة أرقام مليانة (القتلى/المصابين)."""
+    return sum(1 for k in ("killed", "injured") if rec.get(k) is not None)
+
+
 def is_duplicate(rec: dict, other: dict) -> bool:
     """نفس اللينك = مكرر. أو نفس اليوم والدولة وعدد القتلى وعنوان متشابه."""
     if normalize_url(rec.get("url", "")) == normalize_url(other.get("url", "")):
@@ -50,13 +68,21 @@ def is_duplicate(rec: dict, other: dict) -> bool:
         return False
     if rec.get("country_code") != other.get("country_code"):
         return False
-    # نفس اليوم ونفس المكان ونفس الأرقام بالحرف = نفس الواقعة من مصدر تاني
-    # (زي واقعة الرياض: خمس وكالات بنفس الرقم 24 مصاب)
+    # نفس اليوم ونفس المكان = نفس الواقعة من مصدر تاني، لو الأرقام متوافقة:
+    # (أ) نفس الأرقام بالحرف، أو (ب) صف ناقص وصف كامل بنفس الرقم، أو
+    # (ج) أرقام صف جوّه أرقام الصف التاني (2/فاضي مع 2/24، فاضي/24 مع 2/24)
     if ((rec.get("location") or "") == (other.get("location") or "")
-            and rec.get("location") not in (None, "", "غير محدد")
-            and (rec.get("killed"), rec.get("injured")) == (other.get("killed"), other.get("injured"))
-            and (rec.get("killed") is not None or rec.get("injured") is not None)):
-        return True
+            and rec.get("location") not in (None, "", "غير محدد")):
+        a = (rec.get("killed"), rec.get("injured"))
+        b = (other.get("killed"), other.get("injured"))
+        if a == b and (a[0] is not None or a[1] is not None):
+            return True
+        if figures_compatible(a, b):
+            return True
+        # صف من غير أي أرقام + صف فيه أرقام، وعنوانهم قريب = نفس الواقعة
+        if (a[0] is None and a[1] is None) or (b[0] is None and b[1] is None):
+            if title_similarity(rec.get('title', ''), other.get('title', '')) >= 0.45:
+                return True
     if rec.get("killed") != other.get("killed"):
         return False
     return title_similarity(rec.get("title", ""), other.get("title", "")) >= 0.72

@@ -188,6 +188,7 @@ def build(date: str, rows: list[dict], totals: dict, by_country: list[dict],
             doc,
             f"مراجعة المصادر: {verify_counts.get('verified', 0)} واقعة مطابقة لمصدرها، "
             f"{verify_counts.get('corrected', 0)} اتصحّحت من المصدر، "
+            f"{verify_counts.get('source_blocked', 0)} مطابقة لملخص المصدر وصفحتها رفضت الطلب (محسوبة ومعلّمة)، "
             f"{verify_counts.get('needs_review', 0)} محتاجة مراجعة (مش محسوبة في العدادات)، "
             f"{verify_counts.get('removed', 0)} اتشالت لسبب موثق.",
             size=b_size - 2, font=font,

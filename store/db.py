@@ -111,9 +111,19 @@ def refresh_url_hashes(conn: sqlite3.Connection) -> int:
 
 def existing_for_date(conn: sqlite3.Connection, date: str) -> list[dict]:
     rows = conn.execute(
-        "SELECT url_hash, date, country_code, killed, title FROM incidents WHERE date = ?", (date,)
+        "SELECT id, url_hash, date, country_code, location, killed, injured, title, verify_status "
+        "FROM incidents WHERE date = ?", (date,)
     ).fetchall()
     return [dict(r) for r in rows]
+
+
+def merge_figures(conn: sqlite3.Connection, row_id: int, killed, injured, note: str) -> None:
+    """بيكمّل أرقام صف موجود من صف تاني لنفس الواقعة، وبيسجّل أرقام التاني في النوتة."""
+    conn.execute(
+        "UPDATE incidents SET killed = COALESCE(killed, ?), injured = COALESCE(injured, ?), "
+        "verify_note = COALESCE(verify_note,'') || ' | ' || ? WHERE id = ?",
+        (killed, injured, note[:300], row_id),
+    )
 
 
 def insert_incident(conn: sqlite3.Connection, rec: dict) -> None:
@@ -138,7 +148,9 @@ def log_run(conn: sqlite3.Connection, run: dict) -> None:
     conn.commit()
 
 
-VERIFIED_SQL = "(verify_status IN ('verified','corrected'))"
+# source_blocked = المصدر رفض الطلب (403/429/5xx) فما قدرناش نطابق الصفحة،
+# لكن البطاقة مطابقة لملخص المصدر — بتتحسب في العدادات ومعلّمة في التقرير
+VERIFIED_SQL = "(verify_status IN ('verified','corrected','source_blocked'))"
 
 
 def _rows(conn: sqlite3.Connection, where: str, params: tuple) -> list[dict]:

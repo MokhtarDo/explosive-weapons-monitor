@@ -166,6 +166,23 @@ def build_records(articles: list[dict], filters: Filters, extractor: Extractor,
     return accepted, stats
 
 
+def _merge_figures_into(conn, keep: dict, dup: dict) -> None:
+    """لو الصف المحفوظ ناقص أرقام والصف المكرر فيه أرقام أكتر: نكمّل المحفوظ
+    ونسجّل أرقام التاني في النوتة (نفس اليوم + نفس المكان = نفس الواقعة)."""
+    if not keep.get("id"):
+        return
+    have = [keep.get("killed"), keep.get("injured")]
+    other = [dup.get("killed"), dup.get("injured")]
+    fill = [o if h is None else h for h, o in zip(have, other)]
+    gained = [(h, o) for h, o in zip(have, other) if h is None and o is not None]
+    if not gained:
+        return
+    note = "دمج أرقام من مصدر تاني لنفس الواقعة: " + "، ".join(
+        f"{'قتلى' if i == 0 else 'مصابين'} {o}" for i, (h, o) in enumerate(gained))
+    store.merge_figures(conn, keep["id"], fill[0], fill[1], note)
+    keep["killed"], keep["injured"] = fill[0], fill[1]
+
+
 def dedupe(records: list[dict], conn) -> tuple[list[dict], int]:
     """بيشيل المكرر جوه الدورة وجوه قاعدة البيانات."""
     fresh: list[dict] = []
@@ -185,8 +202,10 @@ def dedupe(records: list[dict], conn) -> tuple[list[dict], int]:
             dup_count += 1
             continue
         bucket = bucket_for(rec["date"])
-        if find_duplicate(rec, bucket) is not None:
+        dup = find_duplicate(rec, bucket)
+        if dup is not None:
             dup_count += 1
+            _merge_figures_into(conn, dup, rec)
             continue
         seen_db_urls.add(rh)
         bucket.append(rec)
@@ -211,8 +230,8 @@ def _in_delivery_window(now=None, noon: bool = False) -> bool:
 
 def summarize_totals(day_rows: list[dict], year_rows: list[dict]) -> dict:
     """Summarize the same verified, de-duplicated rows used by the reports and page."""
-    verified = [r for r in year_rows if r.get("verify_status") in ("verified", "corrected")]
-    verified_day = [r for r in day_rows if r.get("verify_status") in ("verified", "corrected")]
+    verified = [r for r in year_rows if r.get("verify_status") in ("verified", "corrected", "source_blocked")]
+    verified_day = [r for r in day_rows if r.get("verify_status") in ("verified", "corrected", "source_blocked")]
     return {
         "day_incidents": len(verified_day),
         "day_killed": sum(r.get("killed") or 0 for r in verified_day),
@@ -317,7 +336,7 @@ def main() -> int:
             gaz_map = {c["code"]: c for c in gazetteer.get("countries", [])}
             vres = verify_many(fresh, gaz_map)
             kept = []
-            vcount = {"verified": 0, "corrected": 0, "needs_review": 0, "removed": 0}
+            vcount = {"verified": 0, "corrected": 0, "source_blocked": 0, "needs_review": 0, "removed": 0}
             date_changes = []
             for rec, res in zip(fresh, vres):
                 rec["verify_status"] = res["status"]

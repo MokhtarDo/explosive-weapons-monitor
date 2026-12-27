@@ -51,12 +51,13 @@ _NUM_WORDS = {
     "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7,
     "eight": 8, "nine": 9, "ten": 10, "eleven": 11, "twelve": 12, "dozen": 12,
 }
+_WORD_NOUN = r"(?:[A-Za-z]+\s+){0,3}?"
 _KILLED_EN_WORDS = [
-    r"(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:people\s+)?(?:were\s+)?killed",
+    r"(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+" + _WORD_NOUN + r"(?:were\s+)?killed",
     r"killed\s+(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)",
 ]
 _INJURED_EN_WORDS = [
-    r"(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:people\s+)?(?:were\s+)?(?:injured|wounded)",
+    r"(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+" + _WORD_NOUN + r"(?:were\s+)?(?:injured|wounded)",
     r"(?:injured|wounded)\s+(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)",
 ]
 
