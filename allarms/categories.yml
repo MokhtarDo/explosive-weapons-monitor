@@ -24,7 +24,8 @@ categories:
     ar: "أسلحة متفجرة"
     patterns:
       - "غارة|غارات|قصف|صاروخ|صواريخ|قنبلة|قنابل|قذيفة|قذائف|مدفعية|هاون|انفجار|تفجير|ضربة جوية"
-      - "airstrike|air strike|shelling|missile|rocket|bomb|artillery|mortar|explosion|blast|ied"
+      - "airstrike|air strike|shelling|missile|rocket|bomb|artillery|mortar|explosion|blast|\bied\b"
+      - "مسيّرة|مسيرة|درون|drone"
   - key: small_arms
     ar: "أسلحة صغيرة"
     patterns:
@@ -33,21 +34,21 @@ categories:
 
 # أنواع الأسلحة (عمود السلاح)
 weapon_terms:
-  - {pattern: "طائرة مسيّرة|طائرة مسيرة|مسيّرة|مسيرة|درون|drone|uav", name: "طائرة مسيّرة"}
+  - {pattern: "طائرة مسيّرة|طائرة مسيرة|مسيّرة|مسيرة|درون|\\bdrone\\w*|\\buav\\b", name: "طائرة مسيّرة"}
   - {pattern: "صاروخ باليستي|ballistic missile", name: "صاروخ باليستي"}
-  - {pattern: "صاروخ|صواريخ|missile|rocket", name: "صاروخ"}
+  - {pattern: "صاروخ|صواريخ|\\bmissile\\w*|\\brocket\\w*", name: "صاروخ"}
   - {pattern: "قنبلة عنقودية|cluster munition", name: "قنبلة عنقودية"}
-  - {pattern: "قنبلة|قنابل|bomb", name: "قنبلة"}
+  - {pattern: "قنبلة|قنابل|\\bbomb\\w*", name: "قنبلة"}
   - {pattern: "قذيفة|قذائف|shell|projectile", name: "قذيفة مدفعية"}
   - {pattern: "مدفعية|artillery|howitzer", name: "مدفعية"}
   - {pattern: "هاون|mortar", name: "هاون"}
-  - {pattern: "لغم|ألغام|mine", name: "لغم"}
+  - {pattern: "لغم|ألغام|\\bmine\\b", name: "لغم"}
   - {pattern: "عبوة ناسفة|ied|improvised explosive", name: "عبوة ناسفة"}
   - {pattern: "رشاش|machine gun", name: "رشاش"}
-  - {pattern: "بندقية|بنادق|rifle", name: "بندقية"}
+  - {pattern: "بندقية|بنادق|\\brifle\\w*", name: "بندقية"}
   - {pattern: "مسدس|pistol|handgun", name: "مسدس"}
   - {pattern: "قناص|sniper", name: "سلاح قناصة"}
-  - {pattern: "سلاح ناري|أسلحة نارية|firearm|gun", name: "سلاح ناري"}
+  - {pattern: "سلاح ناري|أسلحة نارية|firearm|\\bgun\\w*", name: "سلاح ناري"}
   - {pattern: "منظومة دفاع جوي|air defense|air defence|patriot|thaad|s-400|s-300|iron dome", name: "منظومة دفاع جوي"}
   - {pattern: "طائرة مقاتلة|مقاتلة|fighter jet|fighter aircraft", name: "طائرة مقاتلة"}
   - {pattern: "دبابة|دبابات|tank", name: "دبابة"}
@@ -99,9 +100,9 @@ case_types:
 
 # إشارة إن الخبر حادثة سلاح (لازم واحدة مع كلمة سلاح)
 incident_signal:
-  - "قتل|مقتل|قتلى|ضحايا|مصاب|جرحى|إصابة|killed|dead|death|injured|wounded|casualt"
-  - "هجوم|هجمات|غارة|قصف|ضربة|إطلاق|اطلاق|انفجار|تفجير|اعتراض|إسقاط|اشتباك|استهدف"
-  - "attack|strike|shelling|shooting|explosion|blast|fired|intercept|downed|clashes"
+  - "قتل|مقتل|قتلى|ضحايا|مصاب|جرحى|إصابة|killed|kills|killing|dead|death|injured|wounded|casualt"
+  - "هجوم|هجمات|غارة|قصف|ضربة|إطلاق|اطلاق|انفجار|تفجير|اعتراض|إسقاط|اشتباك|استهدف|ضبط|تهريب"
+  - "attack|strike|shelling|shooting|explosion|blast|fired|intercept|downed|clashes|seized|smuggl"
 
 # إشارة المدنيين
 civilian_terms:

@@ -28,13 +28,24 @@ def _match(text: str, items: list[dict]) -> str:
 
 
 def classify_category(text: str, cats: dict) -> str:
-    """أعلى فئة في عدد المطابقات؛ التعادل بيتحل بترتيب الفئات في الملف."""
-    best, best_score = UNKNOWN, 0
-    for cat in cats.get("categories", []):
-        score = sum(1 for p in cat.get("patterns", []) if re.search(p, text or "", re.I))
-        if score > best_score:
-            best, best_score = cat["ar"], score
-    return best
+    """ترتيب أولوية ثابت: مخلفات حرب ← ضبط وتهريب ← متفجرة ← صغيرة ← تجارة."""
+    def hits(cat_key: str) -> int:
+        for cat in cats.get("categories", []):
+            if cat["key"] == cat_key:
+                return sum(1 for p in cat.get("patterns", []) if re.search(p, text or "", re.I))
+        return 0
+
+    seizure_strong = re.search("ضبط|صادرت|مصادرة|تهريب|مهرب|seized|seizure|smuggl|traffick",
+                               text or "", re.I)
+    order = ["remnants", "explosive", "small_arms", "trafficking", "trade"]
+    if seizure_strong:
+        order = ["remnants", "trafficking", "explosive", "small_arms", "trade"]
+    for key in order:
+        if hits(key):
+            for cat in cats.get("categories", []):
+                if cat["key"] == key:
+                    return cat["ar"]
+    return UNKNOWN
 
 
 def weapon_type(text: str, cats: dict) -> str:
@@ -87,13 +98,35 @@ def _civilian_numbers(text: str) -> tuple[int | None, int | None]:
     return killed, injured
 
 
+def _clean(text: str) -> str:
+    """شيل HTML والمسافات الزايدة (ملخصات RSS بتبقى فيها وسوم)."""
+    import html as _html
+    value = re.sub(r"<[^>]+>", " ", str(text or ""))
+    value = _html.unescape(value)
+    return re.sub(r"\s+", " ", value).strip()
+
+
+def _weapon_in_title(title: str, cats: dict) -> bool:
+    """لازم إشارة سلاح/هجوم في العنوان نفسه — بيمنع الأخبار العامة اللي بقتل بس."""
+    for term in cats.get("weapon_terms", []):
+        if term["name"] == "أسلحة (نوع غير محدد)":
+            continue
+        if re.search(term["pattern"], title or "", re.I):
+            return True
+    attack = ("غارة|قصف|ضربة|إطلاق نار|انفجار|تفجير|هجوم|اعتراض|إسقاط|"
+              "airstrike|strike|shelling|shooting|explosion|blast|attack|fired")
+    return bool(re.search(attack, title or "", re.I))
+
+
 def incident_record(article: dict, extractor, cats: dict, report_date: str) -> dict | None:
     """يحوّل خبر لحقل صف في سجل الحوادث (بالأعمدة اللي المشروع بيستخدمها)."""
-    title = article.get("title", "")
-    summary = article.get("summary", "")
+    title = _clean(article.get("title", ""))
+    summary = _clean(article.get("summary", ""))
     text = f"{title} {summary}"
     if not has_incident_signal(text, cats):
         return None
+    if not _weapon_in_title(title, cats):
+        return None   # مش حادثة سلاح موثقة في العنوان
     category = classify_category(text, cats)
     if category == UNKNOWN:
         return None
@@ -148,8 +181,8 @@ def _countries_in(text: str, extractor) -> list[str]:
 
 def deal_record(article: dict, extractor, cats: dict, report_date: str) -> dict | None:
     """يحوّل خبر صفقة/نقل/تهريب لصف في سجل الصفقات (القواعد بتكمل في DealStore)."""
-    title = article.get("title", "")
-    summary = article.get("summary", "")
+    title = _clean(article.get("title", ""))
+    summary = _clean(article.get("summary", ""))
     text = f"{title} {summary}"
     norm = normalize_ar(text)
     keywords = "|".join(cats.get("deal_keywords", []))
