@@ -1,0 +1,453 @@
+{
+ "run_id": "2026-12-28-ae8b9a1d",
+ "date": "2026-12-28",
+ "raw_articles": 1166,
+ "after_filter": 135,
+ "new_incidents": 29,
+ "duplicates_removed": 104,
+ "link_check": {
+  "checked": 31,
+  "ok": 21,
+  "failed": 10,
+  "blocked": 10,
+  "dead": 0,
+  "unreachable": 0,
+  "google_intermediates": 0
+ },
+ "filter_stats": {
+  "total": 1166,
+  "no_weapon": 778,
+  "no_impact": 218,
+  "short": 1,
+  "excluded": 34,
+  "no_url": 0,
+  "google_links_total": 106,
+  "google_links_resolved": 103,
+  "verify": {
+   "verified": 1,
+   "corrected": 2,
+   "source_blocked": 0,
+   "needs_review": 17,
+   "removed": 2,
+   "no_harm": 9
+  },
+  "date_changes": [
+   {
+    "url": "https://www.bbc.com/news/articles/cmrllk3glgp1o",
+    "from": "2026-12-28",
+    "to": "2026-12-27",
+    "evidence": "التاريخ اتصحّح من المصدر: 2026-12-28 -> 2026-12-27; الطرف «الحوثيون (أنصار الله)» مش مذكور في نص المصدر"
+   },
+   {
+    "url": "https://www.huffpost.com/entry/russia-ukraine-attacks-christmas-ceasefire-eve_n_6b2bc39ce4b0b00ab0500963",
+    "from": "2026-12-28",
+    "to": "2026-12-23",
+    "evidence": "التاريخ اتصحّح من المصدر: 2026-12-28 -> 2026-12-23"
+   },
+   {
+    "url": "https://www.justsecurity.org/160620/us-iran-school-missile-strike-accountability/",
+    "from": "2026-12-28",
+    "to": "2026-11-18",
+    "evidence": "المصدر مش بيذكر ضرر فعلي (قتلى/مصابين/تدمير) — تصريح/إعلان مش واقعة"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "source": "الجزيرة نت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "بي بي سي عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "DW عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "فرانس 24 عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 24
+  },
+  {
+   "source": "سكاي نيوز عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 85
+  },
+  {
+   "source": "الأناضول عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "الشرق الأوسط",
+   "type": "rss",
+   "status": "تمام",
+   "count": 285
+  },
+  {
+   "source": "مصراوي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "مدى مصر",
+   "type": "rss",
+   "status": "تمام",
+   "count": 4
+  },
+  {
+   "source": "إيجبت إندبندنت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 10
+  },
+  {
+   "source": "الأناضول English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 13
+  },
+  {
+   "source": "العربية",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "سودان تريبيون",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "العربي الجديد",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "الوطن",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "راديو تمازج",
+   "type": "rss",
+   "status": "تمام",
+   "count": 4
+  },
+  {
+   "source": "دبنقا سودان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "Sudan War Monitor",
+   "type": "rss",
+   "status": "تمام",
+   "count": 1
+  },
+  {
+   "source": "الجزيرة English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "ميدل إيست آي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ميدل إيست مونيتور",
+   "type": "rss",
+   "status": "تمام",
+   "count": 47
+  },
+  {
+   "source": "الغارديان - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 35
+  },
+  {
+   "source": "نيويورك تايمز - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "أخبار الأمم المتحدة - عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 1
+  },
+  {
+   "source": "هيومان رايتس ووتش",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "أوكرينفورم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "أوريكس (تحليل مفتوح)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "إن بي إيه سوريا",
+   "type": "rss",
+   "status": "تمام",
+   "count": 8
+  },
+  {
+   "source": "غاروي أونلاين (الصومال)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 13
+  },
+  {
+   "source": "سومالي غارديان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 3
+  },
+  {
+   "source": "ريبورتس: رويترز",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (airstrike OR \"air strike\" OR \"air raids",
+   "type": "gdelt",
+   "status": "فشل/تجاوز حد (429) — اتخطّى باقي استعلامات GDELT",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (missile OR drone OR UAV) (killed OR inj",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (cluster munition OR \"explosive weapons\"",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (قصف OR غارة OR صاروخ OR مدفعية) (مستشفى",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (Gaza OR Lebanon OR Sudan OR Yemen OR Sy",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "جوجل: غارات وقصف عربي",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: ضحايا مدنيين",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 81
+  },
+  {
+   "source": "جوجل: airstrike casualties",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: explosive weapons",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "العربية (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ريبار Rybar",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 19
+  },
+  {
+   "source": "أوكرافسكا",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 17
+  },
+  {
+   "source": "سودان تريبيون (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "الجزيرة (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "سكاي نيوز عربية (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "ReliefWeb",
+   "type": "reliefweb",
+   "status": "محتاج appname (مش موجود في الأسرار) — اتخطّى",
+   "count": 0
+  },
+  {
+   "source": "Reddit",
+   "type": "reddit",
+   "status": "403 من IP سحابي — اشتغل محليًا لو حبيت",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: airstrike hospital",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: shelling civilians",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: غارة مستشفى",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  }
+ ],
+ "day_totals": {
+  "day_incidents": 0,
+  "day_killed": 0,
+  "day_injured": 0,
+  "day_countries": 0,
+  "year_incidents": 120,
+  "year_killed": 397,
+  "year_injured": 204,
+  "year_countries": 16,
+  "with_source": 120
+ },
+ "files": {
+  "docx": "reports/report-2026-12-28.docx",
+  "xlsx": "reports/report-2026-12-28.xlsx",
+  "csv_day": "data/daily/2026-12-28.csv",
+  "json_day": "data/daily/2026-12-28.json",
+  "html": "docs/index.html"
+ },
+ "samples": [
+  {
+   "date": "2026-12-28",
+   "country": "اليمن",
+   "location": "عدن",
+   "party": "الحوثيون (أنصار الله)",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": 246,
+   "injured": 418,
+   "impact": "المصدر مذكرش",
+   "title": "Yemeni army says nearly 250 Houthis killed in Taiz as thousands protest siege",
+   "url": "https://www.middleeastmonitor.com/20261228-yemeni-army-says-nearly-250-houthis-killed-in-taiz-as-thousands-protest-siege/",
+   "source_name": "ميدل إيست مونيتور"
+  },
+  {
+   "date": "2026-12-28",
+   "country": "اليمن",
+   "location": "تعز",
+   "party": "الحوثيون (أنصار الله)",
+   "munition": "صاروخ (غير محدد النوع)",
+   "delivery": "غير محدد",
+   "killed": 18,
+   "injured": null,
+   "impact": "(المصدر بالإنجليزية) Yemeni government says Houthi missile killed 18 people in Taiz market Yemeni government says Houthi missile killed 18 people in Taiz market",
+   "title": "Yemeni government says Houthi missile killed 18 people in Taiz market",
+   "url": "https://www.thenationalnews.com/news/gulf/2026/12/28/houthis-and-yemen-government-forces-trade-blame-over-deadly-market-strike/",
+   "source_name": "The National"
+  },
+  {
+   "date": "2026-12-27",
+   "country": "السعودية",
+   "location": "الرياض",
+   "party": "الحوثيون (أنصار الله)",
+   "munition": "صاروخ (غير محدد النوع)",
+   "delivery": "غير محدد",
+   "killed": 2,
+   "injured": null,
+   "impact": "(المصدر بالإنجليزية) Two women killed by intercepted Houthi missile debris in Riyadh, officials say Two women killed by intercepted Houthi missile debris in Riyadh, officials say",
+   "title": "Two women killed by intercepted Houthi missile debris in Riyadh, officials say",
+   "url": "https://www.bbc.com/news/articles/cmrllk3glgp1o",
+   "source_name": "BBC"
+  },
+  {
+   "date": "2026-12-28",
+   "country": "غير محدد",
+   "location": "غير محدد",
+   "party": "غير محدد",
+   "munition": "غير محدد",
+   "delivery": "غير محدد",
+   "killed": null,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "أزمة الصواريخ الكوبية: حكاية 13 يوماً كان العالم خلالها على شفا حرب نووية",
+   "url": "https://www.bbc.com/arabic/articles/c64gg3yxpqjgo?at_medium=RSS&at_campaign=rss",
+   "source_name": "بي بي سي عربي"
+  },
+  {
+   "date": "2026-12-28",
+   "country": "لبنان",
+   "location": "بيروت",
+   "party": "حزب الله",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": null,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "دوي 3 انفجارات متتالية في معقل حزب الله بضاحية بيروت الجنوبية.. ما السبب؟",
+   "url": "https://www.france24.com/ar/%D9%81%D9%8A%D8%AF%D9%8A%D9%88/20261228-%D8%AF%D9%88%D9%8A-3-%D8%A7%D9%86%D9%81%D8%AC%D8%A7%D8%B1%D8%A7%D8%AA-%D9%85%D8%AA%D8%AA%D8%A7%D9%84%D9%8A%D8%A9-%D9%81%D9%8A-%D9%85%D8%B9%D9%82%D9%84-%D8%AD%D8%B2%D8%A8-%D8%A7%D9%84%D9%84%D9%87-%D8%A8%D8%B6%D8%A7%D8%AD%D9%8A%D8%A9-%D8%A8%D9%8A%D8%B1%D9%88%D8%AA-%D8%A7%D9%84%D8%AC%D9%86%D9%88%D8%A8%D9%8A%D8%A9-%D9%85%D8%A7-%D8%A7%D9%84%D8%B3%D8%A8%D8%A8",
+   "source_name": "فرانس 24 عربي"
+  }
+ ]
+}
