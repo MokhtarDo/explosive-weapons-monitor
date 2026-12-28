@@ -238,8 +238,8 @@ def resolve_chat_id(token: str) -> str:
     return _CHAT_ID_CACHE
 
 
-def send_text(message: str) -> bool:
-    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+def send_text(message: str, token_env: str = "TELEGRAM_BOT_TOKEN") -> bool:
+    token = os.environ.get(token_env, "").strip()
     if not token:
         return False
     chat_id = resolve_chat_id(token)
@@ -273,12 +273,15 @@ def send_text(message: str) -> bool:
         return False
 
 
-def send_document_detail(path: str, caption: str = "") -> dict:
-    """بيبعت ملف ويرجّع تفاصيل: اسم الملف + ok/failed + رسالة الخطأ. بيحاول مرتين عند أخطاء الشبكة."""
+def send_document_detail(path: str, caption: str = "", token_env: str = "TELEGRAM_BOT_TOKEN") -> dict:
+    """بيبعت ملف ويرجّع تفاصيل: اسم الملف + ok/failed + رسالة الخطأ. بيحاول مرتين عند أخطاء الشبكة.
+
+    token_env: اسم متغيّر البيئة اللي فيه توكن البوت اللي هيبعت (الافتراضي البوت الأساسي).
+    """
     info = {"file": os.path.basename(path), "ok": False, "error": ""}
-    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    token = os.environ.get(token_env, "").strip()
     if not token:
-        info["error"] = "TELEGRAM_BOT_TOKEN مش موجود"
+        info["error"] = f"{token_env} مش موجود"
         return info
     if not os.path.exists(path):
         info["error"] = "الملف مش موجود"
@@ -321,15 +324,15 @@ def send_document_detail(path: str, caption: str = "") -> dict:
     return info
 
 
-def send_document(path: str, caption: str = "") -> bool:
+def send_document(path: str, caption: str = "", token_env: str = "TELEGRAM_BOT_TOKEN") -> bool:
     """بيبعت ملف (ورد/إكسل) على نفس الشات كمرفق."""
-    return send_document_detail(path, caption)["ok"]
+    return send_document_detail(path, caption, token_env=token_env)["ok"]
 
 
-def send(messages: list[str]) -> int:
+def send(messages: list[str], token_env: str = "TELEGRAM_BOT_TOKEN") -> int:
     """بيبعت الرسائل بالترتيب ويرجع عدد اللي اتبعت فعلًا.
-    محتاج TELEGRAM_BOT_TOKEN بس؛ الـchat id بيتجاب أوتوماتيك لو مش متسجّل."""
-    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    محتاج توكن البوت (token_env)؛ الـchat id بيتجاب أوتوماتيك لو مش متسجّل."""
+    token = os.environ.get(token_env, "").strip()
     if not token:
         log.info("إشعار تليجرام متخطّى: TELEGRAM_BOT_TOKEN مش موجود في الأسرار")
         return 0

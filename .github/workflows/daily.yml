@@ -41,6 +41,7 @@ jobs:
     env:
       # على مستوى الـjob عشان نقدر نستخدمه في شرط الخطوة (الأسرار ممنوعة في if مباشرة)
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_BOT_TOKEN_MOKTAR: ${{ secrets.TELEGRAM_BOT_TOKEN_MOKTAR }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       RELIEFWEB_APPNAME: ${{ secrets.RELIEFWEB_APPNAME }}
     steps:

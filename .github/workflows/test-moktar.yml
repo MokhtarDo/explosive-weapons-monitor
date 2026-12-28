@@ -1,0 +1,45 @@
+name: test-moktar
+# تشخيص: يبعت تقرير الدول العربية من بوت Moktar (TELEGRAM_BOT_TOKEN_MOKTAR) لوحده
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "تاريخ التقرير YYYY-MM-DD (سيبه فاضي = آخر ملف موجود)"
+        required: false
+        default: ""
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN_MOKTAR: ${{ secrets.TELEGRAM_BOT_TOKEN_MOKTAR }}
+      TELEGRAM_STATE_DIR: ${{ github.workspace }}/state
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt
+      - name: إرسال تقرير الدول العربية من Moktar
+        env:
+          REPORT_DATE: ${{ inputs.date }}
+        run: |
+          python - <<'PY'
+          import glob, json, os
+          from report import telegram_notify
+
+          date = (os.environ.get("REPORT_DATE") or "").strip()
+          pattern = (f"reports/cards-arab-{date}-cumulative.docx" if date
+                     else "reports/cards-arab-*-cumulative.docx")
+          files = sorted(glob.glob(pattern))
+          if not files:
+              raise SystemExit(f"مفيش ملف مطابق: {pattern}")
+          path = files[-1]
+          info = telegram_notify.send_document_detail(
+              path, f"تقرير تراكمي — الدول العربية الـ٢٢ ({os.path.basename(path)})",
+              token_env="TELEGRAM_BOT_TOKEN_MOKTAR")
+          print("FILE:", path)
+          print("RESULT:", json.dumps(info, ensure_ascii=False))
+          print("ALL:", json.dumps(telegram_notify.last_results(), ensure_ascii=False))
+          if not info.get("ok"):
+              raise SystemExit("الإرسال فشل")
+          PY

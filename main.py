@@ -604,11 +604,18 @@ def main() -> int:
                 f"لحد {report_date} ({totals.get('year_countries', 0)} دولة). "
                 f"وقائع النهاردة: {totals.get('day_incidents', 0)}"
             )
-            for path, caption in (
-                (cards_world_path, caption_world),
+            # تقرير الدول العربية بيخرج من البوت القديم (Moktar) لو التوكن بتاعه متسجّل،
+            # والتقرير العالمي + الإكسل من البوت الأساسي — عشان ما يوصلوش مرتين.
+            arab_bot_env = "TELEGRAM_BOT_TOKEN_MOKTAR"
+            arab_token_env = arab_bot_env if os.environ.get(arab_bot_env, "").strip() else "TELEGRAM_BOT_TOKEN"
+            if arab_token_env != arab_bot_env:
+                log.warning("سر %s مش متسجّل — تقرير الدول العربية هيتبعت من البوت الأساسي", arab_bot_env)
+            for path, caption, token_env in (
+                (cards_world_path, caption_world, "TELEGRAM_BOT_TOKEN"),
                 (cards_arab_path,
-                 f"تقرير تراكمي — الدول العربية الـ٢٢: {len(arab_year_rows)} واقعة من 1 يناير {report_date[:4]}"),
-                (xlsx_path, f"بيانات {report_date} — Excel (وقائع اليوم + كل السنة)"),
+                 f"تقرير تراكمي — الدول العربية الـ٢٢: {len(arab_year_rows)} واقعة من 1 يناير {report_date[:4]}",
+                 arab_token_env),
+                (xlsx_path, f"بيانات {report_date} — Excel (وقائع اليوم + كل السنة)", "TELEGRAM_BOT_TOKEN"),
             ):
                 if not os.path.exists(path):
                     continue
@@ -627,11 +634,12 @@ def main() -> int:
                         zf.write(path, os.path.basename(path))
                     run_summary.setdefault("telegram_zip_fallbacks", []).append(os.path.basename(zpath))
                     info = telegram_notify.send_document_detail(
-                        zpath, caption + f" (مضغوط — الحجم الأصلي {size_mb:.1f} ميجا)")
+                        zpath, caption + f" (مضغوط — الحجم الأصلي {size_mb:.1f} ميجا)",
+                        token_env=token_env)
                     doc_log.append(info)
                     sent_docs += 1 if info["ok"] else 0
                     continue
-                info = telegram_notify.send_document_detail(path, caption)
+                info = telegram_notify.send_document_detail(path, caption, token_env=token_env)
                 doc_log.append(info)
                 sent_docs += 1 if info["ok"] else 0
             run_summary["telegram_documents"] = sent_docs

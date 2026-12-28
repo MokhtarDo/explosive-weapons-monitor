@@ -19,6 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_BOT_TOKEN_MOKTAR: ${{ secrets.TELEGRAM_BOT_TOKEN_MOKTAR }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       PAGES_URL: https://mokhtardo.github.io/explosive-weapons-monitor
     steps:
