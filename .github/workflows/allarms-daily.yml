@@ -1,0 +1,114 @@
+# ============================================================
+# التقارير اليومية الثلاثة للرصد الشامل (حوادث + صفقات + تجارة غير مشروعة)
+#
+# التوقيت: 23:30 بتوقيت القاهرة — زي إعدادات مشروع محمد (DIGEST_TIME_LOCAL).
+# القاهرة = UTC+2 شتاءً و UTC+3 صيفًا:
+#   23:30 القاهرة = 21:30 UTC شتاءً = 20:30 UTC صيفًا.
+# النافذة المسموح فيها الإرسال: 23:15–23:59 القاهرة.
+#
+# ملاحظة مهمة: الوركفلو ده مالوش علاقة بتقرير الأسلحة المتفجرة للدول العربية
+# (daily.yml) اللي بيتبعت من بوت Moktar. ده بيتبعت من بوت مرصد الأسلحة (TELEGRAM_BOT_TOKEN).
+# ============================================================
+name: allarms-daily
+
+on:
+  schedule:
+    - cron: "30 20 * * *"   # صيفًا (UTC+3) = 23:30 القاهرة
+    - cron: "30 21 * * *"   # شتاءً (UTC+2) = 23:30 القاهرة (الأساسي)
+    - cron: "0 22 * * *"    # احتياطي شتاءً = 00:00 القاهرة (لو التأخير عدّى)
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "تاريخ التقرير YYYY-MM-DD (سيبه فاضي = النهاردة بتوقيت القاهرة)"
+        required: false
+        default: ""
+      notify:
+        description: "true = يبعت تليجرام، false = تشغيل صامت"
+        required: false
+        default: "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: allarms-daily
+  cancel-in-progress: false
+
+jobs:
+  daily:
+    runs-on: ubuntu-latest
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      TELEGRAM_STATE_DIR: ${{ github.workspace }}/state
+    steps:
+      - name: تنزيل الريبو
+        uses: actions/checkout@v4
+
+      - name: تركيب Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: تركيب المكتبات
+        run: pip install -r requirements.txt
+
+      - name: تركيب محوّل PDF (LibreOffice) — اختياري
+        run: |
+          sudo apt-get update -qq || true
+          sudo apt-get install -y -qq --no-install-recommends libreoffice-writer \
+            fonts-noto-core fonts-dejavu-core fonts-liberation fonts-kacst || true
+
+      - name: هل إحنا جوه نافذة الإرسال؟
+        id: guard
+        run: |
+          NOW=$(TZ=Africa/Cairo date +%H:%M)
+          TODAY=$(TZ=Africa/Cairo date +%F)
+          echo "ساعة القاهرة: $NOW | التاريخ: $TODAY"
+          IN_WINDOW=$(python -c "from datetime import datetime; from zoneinfo import ZoneInfo; n=datetime.now(ZoneInfo('Africa/Cairo')); m=n.hour*60+n.minute; print('true' if (23*60+15) <= m <= (23*60+59) or m <= 45 else 'false')")
+          echo "in_window=$IN_WINDOW" >> "$GITHUB_OUTPUT"
+          echo "today=$TODAY" >> "$GITHUB_OUTPUT"
+
+      - name: بناء التقارير وإرسالها
+        if: steps.guard.outputs.in_window == 'true' || github.event_name == 'workflow_dispatch'
+        run: |
+          EXTRA=""
+          if [ -n "${{ github.event.inputs.date }}" ]; then EXTRA="--date ${{ github.event.inputs.date }}"; fi
+          if [ "${{ github.event.inputs.notify }}" = "false" ]; then
+            python run_allarms.py --no-notify $EXTRA
+          else
+            python run_allarms.py $EXTRA
+          fi
+
+      - name: حفظ السجل والتقارير في الريبو
+        run: |
+          git config user.name "allarms-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/allarms reports state 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "مفيش تغييرات النهاردة"
+            exit 0
+          fi
+          git commit -m "تقارير الأسلحة اليومية $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do
+            if git pull --rebase --autostash -q && git push -q; then
+              echo "تم الدفع (محاولة $i)"
+              exit 0
+            fi
+            echo "محاولة $i فشلت، إعادة بعد ٥ ثوانٍ"
+            sleep 5
+          done
+          echo "تعذّر الدفع بعد 3 محاولات"
+          exit 1
+
+      - name: رفع التقارير كـartifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allarms-reports-${{ github.run_id }}
+          path: |
+            reports/*.docx
+            reports/*.pdf
+            data/allarms/
+          retention-days: 90

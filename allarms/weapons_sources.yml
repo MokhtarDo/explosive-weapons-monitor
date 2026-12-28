@@ -1,0 +1,46 @@
+# ============================================================
+# مصادر تقرير حوادث الأسلحة (يومي) — كل أنواع الأسلحة، مش المتفجرة بس
+# كلها مجانية ومفتوحة، ومنفصلة عن مصادر تقرير الأسلحة المتفجرة للدول العربية.
+# ============================================================
+
+report_window_hours: 36
+max_articles_per_source: 400
+
+# صحافة عالمية وعربية عامة (RSS) — الحوادث بتظهر في الأخبار العامة
+sources_rss:
+  - {name: "الغارديان - العالم", url: "https://www.theguardian.com/world/rss", lang: en, enabled: true}
+  - {name: "بي بي سي عربي", url: "https://feeds.bbci.co.uk/arabic/rss.xml", lang: ar, enabled: true}
+  - {name: "الجزيرة نت", url: "https://www.aljazeera.net/rss", lang: ar, enabled: true}
+  - {name: "الجزيرة English", url: "https://www.aljazeera.com/xml/rss/all.xml", lang: en, enabled: true}
+  - {name: "أخبار الأمم المتحدة - عربي", url: "https://news.un.org/feed/subscribe/ar/news/all/rss.xml", lang: ar, enabled: true}
+  - {name: "UN News - English", url: "https://news.un.org/feed/subscribe/en/news/all/rss.xml", lang: en, enabled: true}
+  - {name: "DW عربية", url: "https://rss.dw.com/rdf/rss-ar-all", lang: ar, enabled: true}
+  - {name: "فرانس 24 عربي", url: "https://www.france24.com/ar/rss", lang: ar, enabled: true}
+  - {name: "سكاي نيوز عربية", url: "https://www.skynewsarabia.com/rss", lang: ar, enabled: true}
+  - {name: "ميدل إيست آي", url: "https://www.middleeasteye.net/rss", lang: en, enabled: true}
+  - {name: "أناضول English", url: "https://www.aa.com.tr/en/rss/default?cat=world", lang: en, enabled: true}
+  - {name: "أناضول عربي", url: "https://www.aa.com.tr/ar/rss/default?cat=guncel", lang: ar, enabled: true}
+
+# أخبار جوجل — استعلامات لكل فئة (متفجرة / صغيرة / مسيّرات)
+sources_googlenews:
+  enabled: true
+  hl: ar
+  gl: EG
+  ceid: "EG:ar"
+  queries:
+    - {name: "قصف وضحايا", q: "قصف OR غارة جوية OR ضربة صاروخية مقتل"}
+    - {name: "إطلاق نار", q: "إطلاق نار مقتل OR اشتباك مسلح قتلى OR هجوم مسلح"}
+    - {name: "طائرات مسيّرة", q: "هجوم طائرة مسيّرة OR غارة مسيّرة قتلى"}
+    - {name: "airstrike casualties", q: "airstrike killed OR shelling killed OR missile strike casualties", hl: en, gl: US, ceid: "US:en"}
+    - {name: "shooting deaths", q: "shooting killed OR gunmen attack OR gunfire casualties", hl: en, gl: US, ceid: "US:en"}
+    - {name: "drone attack", q: "drone attack killed OR drone strike casualties", hl: en, gl: US, ceid: "US:en"}
+
+# GDELT
+sources_gdelt:
+  enabled: true
+  max_records: 200
+  timespan_hours: 36
+  queries:
+    - '"airstrike" killed'
+    - '"shooting" killed'
+    - '"drone attack"'

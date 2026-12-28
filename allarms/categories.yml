@@ -1,0 +1,131 @@
+# ============================================================
+# قواميس الرصد اليومي: الفئات الخمسة (زي إعدادات مشروع محمد)، أنواع الأسلحة،
+# الأطراف، الأهداف، ونوع الحالة. الفلترة بكلمات مفتاحية — مفيش موديل مدفوع.
+# ============================================================
+
+# الفئات الخمسة — الترتيب هنا هو ترتيب الأولوية عند التعادل
+categories:
+  - key: remnants
+    ar: "مخلفات حرب"
+    patterns:
+      - "مخلفات حرب|مخلفات الحرب|ذخائر غير منفجرة|لغم|ألغام|عبوة ناسفة قديمة"
+      - "uxo|unexploded|explosive remnants|leftover munitions|landmine"
+  - key: trafficking
+    ar: "ضبط وتهريب"
+    patterns:
+      - "ضبط|ضبطت|ضبطية|مصادرة|صادرت|تهريب|مهرب|مهربة|شحنة أسلحة|مخزن أسلحة"
+      - "seiz|smuggl|traffick|intercept|contraband|illicit arms|weapons cache|arms cache"
+  - key: trade
+    ar: "تجارة أسلحة"
+    patterns:
+      - "صفقة أسلحة|صفقات أسلحة|بيع أسلحة|تصدير أسلحة|توريد أسلحة|عقد تسليح|مناقصة"
+      - "arms sale|arms deal|weapons sale|defence deal|defense deal|defence contract|defense contract|export licence|export license|procurement"
+  - key: explosive
+    ar: "أسلحة متفجرة"
+    patterns:
+      - "غارة|غارات|قصف|صاروخ|صواريخ|قنبلة|قنابل|قذيفة|قذائف|مدفعية|هاون|انفجار|تفجير|ضربة جوية"
+      - "airstrike|air strike|shelling|missile|rocket|bomb|artillery|mortar|explosion|blast|ied"
+  - key: small_arms
+    ar: "أسلحة صغيرة"
+    patterns:
+      - "إطلاق نار|اطلاق نار|رصاص|بندقية|بنادق|مسدس|رشاش|قناص|سلاح ناري|أسلحة نارية|مسلحون"
+      - "shooting|gunfire|gunmen|shot dead|opened fire|rifle|pistol|firearm|small arms"
+
+# أنواع الأسلحة (عمود السلاح)
+weapon_terms:
+  - {pattern: "طائرة مسيّرة|طائرة مسيرة|مسيّرة|مسيرة|درون|drone|uav", name: "طائرة مسيّرة"}
+  - {pattern: "صاروخ باليستي|ballistic missile", name: "صاروخ باليستي"}
+  - {pattern: "صاروخ|صواريخ|missile|rocket", name: "صاروخ"}
+  - {pattern: "قنبلة عنقودية|cluster munition", name: "قنبلة عنقودية"}
+  - {pattern: "قنبلة|قنابل|bomb", name: "قنبلة"}
+  - {pattern: "قذيفة|قذائف|shell|projectile", name: "قذيفة مدفعية"}
+  - {pattern: "مدفعية|artillery|howitzer", name: "مدفعية"}
+  - {pattern: "هاون|mortar", name: "هاون"}
+  - {pattern: "لغم|ألغام|mine", name: "لغم"}
+  - {pattern: "عبوة ناسفة|ied|improvised explosive", name: "عبوة ناسفة"}
+  - {pattern: "رشاش|machine gun", name: "رشاش"}
+  - {pattern: "بندقية|بنادق|rifle", name: "بندقية"}
+  - {pattern: "مسدس|pistol|handgun", name: "مسدس"}
+  - {pattern: "قناص|sniper", name: "سلاح قناصة"}
+  - {pattern: "سلاح ناري|أسلحة نارية|firearm|gun", name: "سلاح ناري"}
+  - {pattern: "منظومة دفاع جوي|air defense|air defence|patriot|thaad|s-400|s-300|iron dome", name: "منظومة دفاع جوي"}
+  - {pattern: "طائرة مقاتلة|مقاتلة|fighter jet|fighter aircraft", name: "طائرة مقاتلة"}
+  - {pattern: "دبابة|دبابات|tank", name: "دبابة"}
+  - {pattern: "مدرعة|مدرعات|armored vehicle", name: "مدرعة"}
+  - {pattern: "سلاح|أسلحة|weapon|weapons|arms", name: "أسلحة (نوع غير محدد)"}
+
+# الجهة المنسوب إليها الحادث
+parties:
+  - {pattern: "قوات الدعم السريع|rapid support forces|\\brsf\\b", name: "قوات الدعم السريع"}
+  - {pattern: "الجيش السوداني|sudanese armed forces|\\bsaf\\b", name: "الجيش السوداني"}
+  - {pattern: "أنصار الله|الحوثي|الحوثيين|houthi", name: "الحوثيون"}
+  - {pattern: "حزب الله|hezbollah", name: "حزب الله"}
+  - {pattern: "حماس|hamas", name: "حماس"}
+  - {pattern: "الجيش الإسرائيلي|جيش الاحتلال|israeli military|israel defense forces|\\bidf\\b", name: "الجيش الإسرائيلي"}
+  - {pattern: "الجيش الأوكراني|ukrainian armed forces|ukrainian military", name: "الجيش الأوكراني"}
+  - {pattern: "الجيش الروسي|russian military|russian army|russian forces", name: "الجيش الروسي"}
+  - {pattern: "الجيش الأمريكي|us military|u\\.s\\. military|pentagon", name: "الجيش الأمريكي"}
+  - {pattern: "الجيش الباكستاني|pakistani military|pakistani army", name: "الجيش الباكستاني"}
+  - {pattern: "قوات الأمن|security forces", name: "قوات الأمن"}
+  - {pattern: "الشرطة|police", name: "الشرطة"}
+  - {pattern: "وكالة الهجرة والجمارك|\\bice\\b", name: "وكالة الهجرة والجمارك الأمريكية (ICE)"}
+  - {pattern: "وزارة الدفاع|ministry of defen|defense ministry", name: "وزارة الدفاع"}
+  - {pattern: "مسلحون|مسلحين|مليشيا|ميليشيا|جماعة مسلحة|armed group|militia|gunmen", name: "جماعة مسلحة"}
+  - {pattern: "الجيش|القوات المسلحة|armed forces|the army|military", name: "الجيش/القوات المسلحة"}
+
+# الهدف
+targets:
+  - {pattern: "مدنيين|مدنيون|مدني|civilians|civilian", name: "مدنيون"}
+  - {pattern: "مستشفى|hospital|عيادة|clinic", name: "منشأة صحية"}
+  - {pattern: "مدرسة|school|جامعة|university|روضة", name: "منشأة تعليمية"}
+  - {pattern: "سوق|market", name: "سوق"}
+  - {pattern: "مسجد|mosque|كنيسة|church", name: "دار عبادة"}
+  - {pattern: "منشآت للطاقة|منشأة نفطية|مصفاة|محطة كهرباء|power plant|oil facility|refinery|energy", name: "منشآت للطاقة"}
+  - {pattern: "قاعدة عسكرية|قاعدة جوية|military base|air base|airbase", name: "قاعدة عسكرية"}
+  - {pattern: "مبنى سكني|مبانٍ سكنية|منازل|residential building|apartment", name: "مبانٍ سكنية"}
+  - {pattern: "سيارة|مركبة|حافلة|vehicle|car|bus", name: "مركبة"}
+  - {pattern: "نقطة تفتيش|checkpoint", name: "نقطة تفتيش"}
+  - {pattern: "مطار|airport", name: "مطار"}
+  - {pattern: "ميناء|port", name: "ميناء"}
+  - {pattern: "مخيم|camp", name: "مخيم"}
+  - {pattern: "الصليب الأحمر|red cross|red crescent|الهلال الأحمر|أممي|un offices", name: "منشأة إنسانية/أممية"}
+
+# نوع الحالة (CASE_TYPES)
+case_types:
+  - {pattern: "لم ينفجر|لم تنفجر|unexploded|dud|failed to explode", name: "لم ينفجر"}
+  - {pattern: "مخلفات حرب|مخلفات قديمة|uxo|remnants", name: "مخلفات قديمة (UXO)"}
+  - {pattern: "عرقلة وصول|access impediment|أعاقت الوصول|منع وصول", name: "عرقلة وصول"}
+  - {pattern: "انفجار|explosion|blast|detonat|قصف|غارة|strike|هجوم|attack|أطلقت|fired", name: "انفجار"}
+
+# إشارة إن الخبر حادثة سلاح (لازم واحدة مع كلمة سلاح)
+incident_signal:
+  - "قتل|مقتل|قتلى|ضحايا|مصاب|جرحى|إصابة|killed|dead|death|injured|wounded|casualt"
+  - "هجوم|هجمات|غارة|قصف|ضربة|إطلاق|اطلاق|انفجار|تفجير|اعتراض|إسقاط|اشتباك|استهدف"
+  - "attack|strike|shelling|shooting|explosion|blast|fired|intercept|downed|clashes"
+
+# إشارة المدنيين
+civilian_terms:
+  - "مدنيين|مدنيون|مدني|مدنية|civilians|civilian"
+
+# كلمات لازم تظهر عشان نقبل «غير مشروعة» (زي إعدادات المشروع)
+illegal_terms:
+  - "تهريب|مهرب|ضبط|ضبطية|حظر تسليح|عقوبات|تحويل مسار|غير قانوني|مليشيا|جماعة مسلحة|إرهابي|سوق سوداء"
+  - "smuggl|traffick|seized|seizure|intercept|embargo|sanction|illicit|illegal|divert|contraband|militia|armed group|terrorist|insurgent|rebel|cartel|gang"
+
+# أفعال نقل (تقرير الصفقات)
+deal_transfer_verbs:
+  - "sell|sold|supply|supplied|export|exported|transfer|transferred|deliver|shipment|contract|award|order|procurement|tender"
+  - "بيع|تبيع|تسليح|تصدير|توريد|تسليم|عقد|صفقة|نقل|شراء|تشتري|وقعت|أبرمت|ابرام|مناقصة|ضبط"
+
+# كلمات الصفقات (فلترة أولى) — من إعدادات المشروع
+deal_keywords:
+  - "arms sale|arms deal|weapons sale|weapons deal|defence deal|defense deal|defence contract|defense contract|contract award|awarded a contract|signs contract|signed a contract|framework agreement|letter of offer|export approval|export licence|export license|arms export|military sale|arms package|weapons package|procurement|tender|request for proposals|delivery of|handover|dsca|36(b)|congress notified|notified congress|foreign military sale|direct commercial sale|arms shipment|weapons shipment|arms trafficking|weapons trafficking|arms smuggling|weapons smuggling|arms embargo|embargo violation|sanctions violation|seized weapons|weapons cache|arms cache|illicit arms|small arms trafficking|diverted weapons|weapons diversion|black market weapons"
+  - "صفقة أسلحة|صفقات أسلحة|بيع أسلحة|تصدير أسلحة|شحنة أسلحة|تهريب أسلحة|حظر تسليح|ضبط أسلحة|مخزن أسلحة|مناقصة|عقد تسليح"
+
+# أنواع المنظومات (لو المصدر ذكرها)
+deal_system_terms:
+  - "طائرات|مروحيات|صاروخ|صواريخ|مدفعية|دبابات|مدرعات|زوارق|سفن|فرقاطة|رادار|منظومة دفاع جوي|ذخائر|قنابل|مسيّرات|طائرة مقاتلة|أسلحة|ذخيرة"
+  - "aircraft|helicopter|missile|artillery|tank|vehicle|ship|frigate|radar|air defense|ammunition|bomb|drone|fighter|rifle|weapons|small arms"
+
+# وحدات الكمية
+quantity_units: "صاروخ|صواريخ|طائرة|طائرات|مسيّرة|مسيرة|قذيفة|قذائف|بندقية|بنادق|قطعة|قطع|طن|أطنان|كجم|رصاصة|رصاصات|ذخيرة|عبوة|قنبلة|قنابل|دبابة|دبابات|مدرعة|مدرعات|missiles|drones|rifles|rounds|tons|tonnes|kg|units|weapons"

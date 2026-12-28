@@ -1,0 +1,50 @@
+# ============================================================
+# مصادر تقرير صفقات الأسلحة اليومي — نفس قائمة مشروع محمد (DEAL_FEEDS)
+# + إخطارات DSCA الرسمية من السجل الفيدرالي (مجاني، بدون مفتاح).
+# ============================================================
+
+report_window_hours: 48
+max_articles_per_source: 300
+
+federal_register:
+  enabled: true
+  per_page: 20
+  since_days: 60
+
+sources_rss:
+  - {name: "Defense News", url: "https://www.defensenews.com/arc/outboundfeeds/rss/", lang: en, enabled: true}
+  - {name: "Breaking Defense", url: "https://breakingdefense.com/feed/", lang: en, enabled: true}
+  - {name: "Defense One", url: "https://www.defenseone.com/rss/all/", lang: en, enabled: true}
+  - {name: "Naval News", url: "https://www.navalnews.com/feed/", lang: en, enabled: true}
+  - {name: "Flight Global", url: "https://www.flightglobal.com/rss", lang: en, enabled: true}
+  - {name: "EDR Magazine", url: "https://www.edrmagazine.eu/feed", lang: en, enabled: true}
+  - {name: "Shephard Media", url: "https://www.shephardmedia.com/news/feed/", lang: en, enabled: true}
+  - {name: "Defence Procurement International", url: "https://www.defenceprocurementinternational.com/rss", lang: en, enabled: true}
+  - {name: "TASS", url: "https://www.tass.com/rss/v2.xml", lang: en, enabled: true}
+  # مصادر تحقيق وتهريب (لتجارة الأسلحة غير المشروعة)
+  - {name: "bellingcat", url: "https://www.bellingcat.com/feed/", lang: en, enabled: true}
+  - {name: "InSight Crime", url: "https://insightcrime.org/feed/", lang: en, enabled: true}
+  - {name: "ReliefWeb", url: "https://reliefweb.int/updates/rss.xml", lang: en, enabled: true}
+
+# أخبار جوجل — صفقات ونقل وتهريب
+sources_googlenews:
+  enabled: true
+  hl: ar
+  gl: EG
+  ceid: "EG:ar"
+  queries:
+    - {name: "صفقات أسلحة", q: "صفقة أسلحة OR بيع أسلحة OR تصدير أسلحة OR توريد أسلحة"}
+    - {name: "عقود دفاعية", q: "عقد دفاعي OR صفقة عسكرية OR مناقصة تسليح"}
+    - {name: "arms sale", q: "\"arms sale\" OR \"arms deal\" OR \"defense contract\"", hl: en, gl: US, ceid: "US:en"}
+    - {name: "DSCA notifications", q: "DSCA OR \"arms sales notification\" OR \"foreign military sale\"", hl: en, gl: US, ceid: "US:en"}
+    - {name: "arms trafficking", q: "\"arms trafficking\" OR \"weapons smuggling\" OR \"arms embargo\"", hl: en, gl: US, ceid: "US:en"}
+
+# GDELT
+sources_gdelt:
+  enabled: true
+  max_records: 120
+  timespan_hours: 48
+  queries:
+    - '"arms sale"'
+    - '"defense contract"'
+    - '"arms smuggling"'

@@ -1,0 +1,52 @@
+# ============================================================
+# مصادر تقرير حوادث الأسلحة اليومي — نفس قائمة المصادر في مشروع محمد (FEEDS)
+# كلها RSS مجاني. المصدر اللي بيفشل بيتخطى والدورة بتكمل.
+# ============================================================
+
+report_window_hours: 36
+max_articles_per_source: 400
+
+sources_rss:
+  # وكالات وصحف عالمية
+  - {name: "Al Jazeera English", url: "https://www.aljazeera.com/xml/rss/all.xml", lang: en, enabled: true}
+  - {name: "BBC World", url: "https://feeds.bbci.co.uk/news/world/rss.xml", lang: en, enabled: true}
+  - {name: "The Guardian World", url: "https://www.theguardian.com/world/rss", lang: en, enabled: true}
+  - {name: "DW World", url: "https://rss.dw.com/rdf/rss-en-world", lang: en, enabled: true}
+  - {name: "Middle East Eye", url: "https://www.middleeasteye.net/rss", lang: en, enabled: true}
+  # منظمات توثيق
+  - {name: "AOAV", url: "https://aoav.org.uk/feed/", lang: en, enabled: true}
+  - {name: "Airwars", url: "https://airwars.org/feed/", lang: en, enabled: true}
+  - {name: "bellingcat", url: "https://www.bellingcat.com/feed/", lang: en, enabled: true}
+  - {name: "UN News", url: "https://news.un.org/feed/subscribe/en/news/all/rss.xml", lang: en, enabled: true}
+  - {name: "ReliefWeb", url: "https://reliefweb.int/updates/rss.xml", lang: en, enabled: true}
+  - {name: "Defense One", url: "https://www.defenseone.com/rss/all/", lang: en, enabled: true}
+  # مصادر عربية
+  - {name: "الجزيرة نت", url: "https://www.aljazeera.net/rss", lang: ar, enabled: true}
+  - {name: "BBC عربي", url: "https://feeds.bbci.co.uk/arabic/rss.xml", lang: ar, enabled: true}
+  - {name: "أخبار الأمم المتحدة", url: "https://news.un.org/feed/subscribe/ar/news/all/rss.xml", lang: ar, enabled: true}
+  - {name: "DW عربية", url: "https://rss.dw.com/rdf/rss-ar-all", lang: ar, enabled: true}
+  - {name: "ReliefWeb عربي", url: "https://reliefweb.int/updates/rss.xml?language=ar", lang: ar, enabled: true}
+
+# أخبار جوجل (مجاني) — استعلامات لكل فئة
+sources_googlenews:
+  enabled: true
+  hl: ar
+  gl: EG
+  ceid: "EG:ar"
+  queries:
+    - {name: "قصف وضحايا", q: "قصف OR غارة جوية OR ضربة صاروخية مقتل"}
+    - {name: "إطلاق نار", q: "إطلاق نار مقتل OR اشتباك مسلح قتلى OR هجوم مسلح"}
+    - {name: "ضبط وتهريب أسلحة", q: "ضبط أسلحة OR تهريب أسلحة OR شحنة أسلحة"}
+    - {name: "airstrike casualties", q: "airstrike killed OR shelling killed OR missile strike casualties", hl: en, gl: US, ceid: "US:en"}
+    - {name: "shooting deaths", q: "shooting killed OR gunmen attack OR gunfire casualties", hl: en, gl: US, ceid: "US:en"}
+    - {name: "arms seizure", q: "weapons seized OR arms smuggling OR weapons cache found", hl: en, gl: US, ceid: "US:en"}
+
+# GDELT (مجاني، بيتخطى لو رفض الطلبات)
+sources_gdelt:
+  enabled: true
+  max_records: 150
+  timespan_hours: 36
+  queries:
+    - '"airstrike" killed'
+    - '"shooting" killed'
+    - '"weapons seized"'
