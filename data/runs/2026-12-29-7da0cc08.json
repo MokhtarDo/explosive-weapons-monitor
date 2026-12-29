@@ -1,0 +1,471 @@
+{
+ "run_id": "2026-12-29-7da0cc08",
+ "date": "2026-12-29",
+ "raw_articles": 1717,
+ "after_filter": 146,
+ "new_incidents": 34,
+ "duplicates_removed": 105,
+ "link_check": {
+  "checked": 41,
+  "ok": 33,
+  "failed": 8,
+  "blocked": 8,
+  "dead": 0,
+  "unreachable": 0,
+  "google_intermediates": 0
+ },
+ "filter_stats": {
+  "total": 1717,
+  "no_weapon": 1232,
+  "no_impact": 292,
+  "short": 3,
+  "excluded": 30,
+  "no_url": 0,
+  "google_links_total": 112,
+  "google_links_resolved": 106,
+  "verify": {
+   "verified": 5,
+   "corrected": 4,
+   "source_blocked": 3,
+   "needs_review": 11,
+   "removed": 7,
+   "no_harm": 11
+  },
+  "date_changes": [
+   {
+    "url": "https://www.siasat.com/12-killed-in-airstrike-in-yemen-houthis-blame-saudi-arabia-3610040/",
+    "from": "2026-12-29",
+    "to": "2026-12-28",
+    "evidence": "التاريخ اتصحّح من المصدر: 2026-12-29 -> 2026-12-28"
+   },
+   {
+    "url": "https://safa.ps/post/427246/%D9%82%D8%B5%D9%81-%D9%85%D8%AF%D9%81%D8%B9%D9%8A-%D9%88%D8%BA%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A%D8%A9-%D8%AA%D8%B3%D8%AA%D9%87%D8%AF%D9%81-%D8%A8%D9%84%D8%AF%D8%A7%D8%AA-%D8%AC%D9%86%D9%88%D8%A8%D9%8A-%D9%84%D8%A8%D9%86%D8%A7%D9%86",
+    "from": "2026-12-29",
+    "to": "2026-12-21",
+    "evidence": "المصدر مش بيذكر ضرر فعلي (قتلى/مصابين/تدمير) — تصريح/إعلان مش واقعة"
+   },
+   {
+    "url": "https://www.wfmj.com/news/russian-missile-barrages-kill-civilians-in-ukrainian-cities-on-eve-of-christmas-ceasefire/article_b82c97a4-742a-5ef0-9418-ae9e87498d35.html",
+    "from": "2026-12-29",
+    "to": "2026-12-23",
+    "evidence": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-29 -> 2026-12-23"
+   },
+   {
+    "url": "https://www.arabnews.jp/en/saudi-arabia/arab-states-condemn-houthi-missile-attack-on-riyadh-after-interception-debris-kills-two-women-3002102",
+    "from": "2026-12-29",
+    "to": "2026-12-27",
+    "evidence": "التاريخ اتصحّح من المصدر: 2026-12-29 -> 2026-12-27; الطرف «الحوثيون (أنصار الله)» مش مذكور في نص المصدر"
+   },
+   {
+    "url": "https://www.pravda.com.ua/eng/news/2026/12/23/8069116/",
+    "from": "2026-12-29",
+    "to": "2026-12-23",
+    "evidence": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-29 -> 2026-12-23"
+   },
+   {
+    "url": "https://www.wionews.com/world/iran-fired-missile-with-cluster-munitions-at-civilian-area-in-israel-alleges-idf-1772310941372",
+    "from": "2026-12-29",
+    "to": "2026-03-01",
+    "evidence": "المصدر مش بيذكر ضرر فعلي (قتلى/مصابين/تدمير) — تصريح/إعلان مش واقعة"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "source": "الجزيرة نت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "بي بي سي عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "DW عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 14
+  },
+  {
+   "source": "فرانس 24 عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 24
+  },
+  {
+   "source": "سكاي نيوز عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 80
+  },
+  {
+   "source": "الأناضول عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "الشرق الأوسط",
+   "type": "rss",
+   "status": "تمام",
+   "count": 298
+  },
+  {
+   "source": "مصراوي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "مدى مصر",
+   "type": "rss",
+   "status": "تمام",
+   "count": 4
+  },
+  {
+   "source": "إيجبت إندبندنت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 10
+  },
+  {
+   "source": "الأناضول English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "العربية",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "سودان تريبيون",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "العربي الجديد",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "الوطن",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "راديو تمازج",
+   "type": "rss",
+   "status": "تمام",
+   "count": 11
+  },
+  {
+   "source": "دبنقا سودان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "Sudan War Monitor",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "الجزيرة English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "ميدل إيست آي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ميدل إيست مونيتور",
+   "type": "rss",
+   "status": "تمام",
+   "count": 48
+  },
+  {
+   "source": "الغارديان - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 27
+  },
+  {
+   "source": "نيويورك تايمز - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 49
+  },
+  {
+   "source": "أخبار الأمم المتحدة - عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 6
+  },
+  {
+   "source": "هيومان رايتس ووتش",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "أوكرينفورم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "أوريكس (تحليل مفتوح)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "إن بي إيه سوريا",
+   "type": "rss",
+   "status": "تمام",
+   "count": 7
+  },
+  {
+   "source": "غاروي أونلاين (الصومال)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 18
+  },
+  {
+   "source": "سومالي غارديان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 2
+  },
+  {
+   "source": "ريبورتس: رويترز",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (airstrike OR \"air strike\" OR \"air raids",
+   "type": "gdelt",
+   "status": "تمام",
+   "count": 250
+  },
+  {
+   "source": "GDELT: (missile OR drone OR UAV) (killed OR inj",
+   "type": "gdelt",
+   "status": "تمام",
+   "count": 250
+  },
+  {
+   "source": "GDELT: (cluster munition OR \"explosive weapons\"",
+   "type": "gdelt",
+   "status": "فشل/تجاوز حد (429) — اتخطّى باقي استعلامات GDELT",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (قصف OR غارة OR صاروخ OR مدفعية) (مستشفى",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (Gaza OR Lebanon OR Sudan OR Yemen OR Sy",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "جوجل: غارات وقصف عربي",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: ضحايا مدنيين",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 78
+  },
+  {
+   "source": "جوجل: airstrike casualties",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: explosive weapons",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "العربية (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ريبار Rybar",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "أوكرافسكا",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 17
+  },
+  {
+   "source": "سودان تريبيون (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "الجزيرة (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "سكاي نيوز عربية (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "ReliefWeb",
+   "type": "reliefweb",
+   "status": "محتاج appname (مش موجود في الأسرار) — اتخطّى",
+   "count": 0
+  },
+  {
+   "source": "Reddit",
+   "type": "reddit",
+   "status": "403 من IP سحابي — اشتغل محليًا لو حبيت",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: airstrike hospital",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: shelling civilians",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: غارة مستشفى",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  }
+ ],
+ "day_totals": {
+  "day_incidents": 8,
+  "day_killed": 45,
+  "day_injured": 12,
+  "day_countries": 4,
+  "year_incidents": 131,
+  "year_killed": 458,
+  "year_injured": 216,
+  "year_countries": 16,
+  "with_source": 131
+ },
+ "files": {
+  "docx": "reports/report-2026-12-29.docx",
+  "xlsx": "reports/report-2026-12-29.xlsx",
+  "csv_day": "data/daily/2026-12-29.csv",
+  "json_day": "data/daily/2026-12-29.json",
+  "html": "docs/index.html"
+ },
+ "samples": [
+  {
+   "date": "2026-12-29",
+   "country": "السودان",
+   "location": "غير محدد",
+   "party": "غير محدد",
+   "munition": "غير محدد",
+   "delivery": "قصف (غير محدد النوع)",
+   "killed": 34,
+   "injured": null,
+   "impact": "قتيلا بينهم أطفال في قصف عشوائي استهدف سوقا شعبيا بالسودان 34 قتيلا بينهم أطفال في قصف عشوائي استهدف سوقا شعبيا بالسودان",
+   "title": "34 قتيلا بينهم أطفال في قصف عشوائي استهدف سوقا شعبيا بالسودان",
+   "url": "https://middle-east-online.com/en/node/773835",
+   "source_name": "middle-east-online.com"
+  },
+  {
+   "date": "2026-12-28",
+   "country": "اليمن",
+   "location": "غير محدد",
+   "party": "غير محدد",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": 12,
+   "injured": null,
+   "impact": "(المصدر بالإنجليزية) killed in airstrike on Yemeni market , Houthis blame Saudi Arabia",
+   "title": "12 killed in airstrike on Yemeni market , Houthis blame Saudi Arabia",
+   "url": "https://www.siasat.com/12-killed-in-airstrike-in-yemen-houthis-blame-saudi-arabia-3610040/",
+   "source_name": "siasat.com"
+  },
+  {
+   "date": "2026-12-29",
+   "country": "فلسطين",
+   "location": "أريحا",
+   "party": "روسيا",
+   "munition": "غير محدد",
+   "delivery": "قصف (غير محدد النوع)",
+   "killed": 8,
+   "injured": null,
+   "impact": "الطيران الروسي يقتل 8 مدنيين في قصف سوق شعبية ببلدة \"أريحا\" الطيران الروسي يقتل 8 مدنيين في قصف سوق شعبية ببلدة \"أريحا\"",
+   "title": "الطيران الروسي يقتل 8 مدنيين في قصف سوق شعبية ببلدة \"أريحا\"",
+   "url": "https://arabi21.com/story/890189/%D8%A7%D9%84%D8%B7%D9%8A%D8%B1%D8%A7%D9%86-%D8%A7%D9%84%D8%B1%D9%88%D8%B3%D9%8A-%D9%8A%D9%82%D8%AA%D9%84-8-%D9%85%D8%AF%D9%86%D9%8A%D9%8A%D9%86-%D9%81%D9%8A-%D9%82%D8%B5%D9%81-%D8%B3%D9%88%D9%82-%D8%B4%D8%B9%D8%A8%D9%8A%D8%A9-%D8%A8%D8%A8%D9%84%D8%AF%D8%A9-%D8%A3%D8%B1%D9%8A%D8%AD%D8%A7",
+   "source_name": "عربي21"
+  },
+  {
+   "date": "2026-12-23",
+   "country": "أوكرانيا",
+   "location": "كييف",
+   "party": "غير محدد",
+   "munition": "صاروخ (غير محدد النوع)",
+   "delivery": "غير محدد",
+   "killed": 4,
+   "injured": null,
+   "impact": "(المصدر بالإنجليزية) Fourteen cars catch fire as Russian missile hits road in Kyiv's Podilskyi district, several people killed Fourteen cars catch fire as Russian missile hits road in Kyiv's Podilskyi district, several people killed",
+   "title": "Fourteen cars catch fire as Russian missile hits road in Kyiv's Podilskyi district, several people killed",
+   "url": "https://www.pravda.com.ua/eng/news/2026/12/23/8069116/",
+   "source_name": "Українська правда"
+  },
+  {
+   "date": "2026-12-29",
+   "country": "غير محدد",
+   "location": "غير محدد",
+   "party": "غير محدد",
+   "munition": "قذيفة مدفعية (مستنتجة)",
+   "delivery": "قصف مدفعي",
+   "killed": 3,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "3 شهداء في غارات وقصف مدفعي وسط استهداف واسع لخيام النازحين",
+   "url": "https://www.al-ayyam.ps/ar/Article/428117/register.php",
+   "source_name": "www.al-ayyam.ps"
+  }
+ ]
+}
