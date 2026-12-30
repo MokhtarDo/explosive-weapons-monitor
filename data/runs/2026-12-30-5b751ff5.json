@@ -1,0 +1,465 @@
+{
+ "run_id": "2026-12-30-5b751ff5",
+ "date": "2026-12-30",
+ "raw_articles": 1210,
+ "after_filter": 154,
+ "new_incidents": 34,
+ "duplicates_removed": 117,
+ "link_check": {
+  "checked": 37,
+  "ok": 25,
+  "failed": 12,
+  "blocked": 11,
+  "dead": 0,
+  "unreachable": 1,
+  "google_intermediates": 0
+ },
+ "filter_stats": {
+  "total": 1210,
+  "no_weapon": 827,
+  "no_impact": 188,
+  "short": 1,
+  "excluded": 40,
+  "no_url": 0,
+  "google_links_total": 128,
+  "google_links_resolved": 127,
+  "verify": {
+   "verified": 3,
+   "corrected": 5,
+   "source_blocked": 1,
+   "needs_review": 16,
+   "removed": 3,
+   "no_harm": 9
+  },
+  "date_changes": [
+   {
+    "url": "https://www.skynewsarabia.com/middle-east/1914515-%D8%A5%D8%B5%D9%84%D8%A7%D8%AD%D9%87%D8%A7-%D8%A5%D8%B3%D8%A8%D8%A7%D9%86%D9%8A%D8%A7-%D8%A5%D9%86%D8%B1%D8%BA%D9%88%D8%B3-%D9%88%D9%8A%D9%86%D8%AA%D8%B1-%D8%AA%D8%B9%D9%88%D8%AF-%D8%AF%D9%85%D9%8A%D8%A7%D8%B7",
+    "from": "2026-12-30",
+    "to": "2026-12-27",
+    "evidence": "المصدر مش بيذكر ضرر فعلي (قتلى/مصابين/تدمير) — تصريح/إعلان مش واقعة"
+   },
+   {
+    "url": "https://www.dabangasudan.org/ar/all-news/article/%d9%85%d9%82%d8%aa%d9%84-%d9%88%d8%a5%d8%b5%d8%a7%d8%a8%d8%a9-8-%d8%a3%d8%b4%d8%ae%d8%a7%d8%b5-%d9%81%d9%8a-%d9%82%d8%b5%d9%81-%d9%85%d8%af%d9%81%d8%b9%d9%8a-%d8%b4%d9%86%d9%87-%d8%a7%d9%84%d8%ac",
+    "from": "2026-12-30",
+    "to": "2026-12-29",
+    "evidence": "التاريخ اتصحّح من المصدر: 2026-12-30 -> 2026-12-29"
+   },
+   {
+    "url": "https://alsahwa-yemen.net/p-32287",
+    "from": "2026-12-30",
+    "to": "2026-07-29",
+    "evidence": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-30 -> 2026-07-29"
+   },
+   {
+    "url": "https://www.pravda.com.ua/eng/news/2026/12/16/8067969/",
+    "from": "2026-12-30",
+    "to": "2026-12-16",
+    "evidence": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-30 -> 2026-12-16"
+   },
+   {
+    "url": "https://theintercept.com/2026/11/13/israel-gaza-nasser-hospital-attack/",
+    "from": "2026-12-30",
+    "to": "2026-11-13",
+    "evidence": "واقعة قديمة رجعت بتاريخها الأصلي: 2026-12-30 -> 2026-11-13; الطرف «إسرائيل (الطيران/الجيش الإسرائيلي)» مش مذكور في نص المصدر"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "source": "الجزيرة نت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "بي بي سي عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 10
+  },
+  {
+   "source": "DW عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 16
+  },
+  {
+   "source": "فرانس 24 عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 24
+  },
+  {
+   "source": "سكاي نيوز عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 95
+  },
+  {
+   "source": "الأناضول عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "الشرق الأوسط",
+   "type": "rss",
+   "status": "تمام",
+   "count": 300
+  },
+  {
+   "source": "مصراوي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "مدى مصر",
+   "type": "rss",
+   "status": "تمام",
+   "count": 1
+  },
+  {
+   "source": "إيجبت إندبندنت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 10
+  },
+  {
+   "source": "الأناضول English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "العربية",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "سودان تريبيون",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "العربي الجديد",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "الوطن",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "راديو تمازج",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "دبنقا سودان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "Sudan War Monitor",
+   "type": "rss",
+   "status": "تمام",
+   "count": 1
+  },
+  {
+   "source": "الجزيرة English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "ميدل إيست آي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ميدل إيست مونيتور",
+   "type": "rss",
+   "status": "تمام",
+   "count": 43
+  },
+  {
+   "source": "الغارديان - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "نيويورك تايمز - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 37
+  },
+  {
+   "source": "أخبار الأمم المتحدة - عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 5
+  },
+  {
+   "source": "هيومان رايتس ووتش",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "أوكرينفورم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "أوريكس (تحليل مفتوح)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "إن بي إيه سوريا",
+   "type": "rss",
+   "status": "تمام",
+   "count": 9
+  },
+  {
+   "source": "غاروي أونلاين (الصومال)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "سومالي غارديان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 2
+  },
+  {
+   "source": "ريبورتس: رويترز",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (airstrike OR \"air strike\" OR \"air raids",
+   "type": "gdelt",
+   "status": "فشل/تجاوز حد (429) — اتخطّى باقي استعلامات GDELT",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (missile OR drone OR UAV) (killed OR inj",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (cluster munition OR \"explosive weapons\"",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (قصف OR غارة OR صاروخ OR مدفعية) (مستشفى",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (Gaza OR Lebanon OR Sudan OR Yemen OR Sy",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "جوجل: غارات وقصف عربي",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: ضحايا مدنيين",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 87
+  },
+  {
+   "source": "جوجل: airstrike casualties",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: explosive weapons",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "العربية (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ريبار Rybar",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "أوكرافسكا",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "سودان تريبيون (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "الجزيرة (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "سكاي نيوز عربية (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "ReliefWeb",
+   "type": "reliefweb",
+   "status": "محتاج appname (مش موجود في الأسرار) — اتخطّى",
+   "count": 0
+  },
+  {
+   "source": "Reddit",
+   "type": "reddit",
+   "status": "403 من IP سحابي — اشتغل محليًا لو حبيت",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: airstrike hospital",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: shelling civilians",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: غارة مستشفى",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  }
+ ],
+ "day_totals": {
+  "day_incidents": 6,
+  "day_killed": 12,
+  "day_injured": 300,
+  "day_countries": 3,
+  "year_incidents": 140,
+  "year_killed": 470,
+  "year_injured": 554,
+  "year_countries": 16,
+  "with_source": 140
+ },
+ "files": {
+  "docx": "reports/report-2026-12-30.docx",
+  "xlsx": "reports/report-2026-12-30.xlsx",
+  "csv_day": "data/daily/2026-12-30.csv",
+  "json_day": "data/daily/2026-12-30.json",
+  "html": "docs/index.html"
+ },
+ "samples": [
+  {
+   "date": "2026-12-30",
+   "country": "اليمن",
+   "location": "غير محدد",
+   "party": "غير محدد",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": 17,
+   "injured": null,
+   "impact": "الأمم المتحدة: مقتل 17 مدنيا باليمن بغارة على سوق الأمم المتحدة: مقتل 17 مدنيا باليمن بغارة على سوق",
+   "title": "الأمم المتحدة: مقتل 17 مدنيا باليمن بغارة على سوق",
+   "url": "https://www.arab48.com/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%AF%D9%88%D9%84%D9%8A%D8%A9/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%8A%D9%85%D9%86/2019/12/26/%D8%A7%D9%84%D8%A3%D9%85%D9%85-%D8%A7%D9%84%D9%85%D8%AA%D8%AD%D8%AF%D8%A9-%D9%85%D9%82%D8%AA%D9%84-17-%D9%85%D8%AF%D9%86%D9%8A%D8%A7-%D8%A8%D8%A7%D9%84%D9%8A%D9%85%D9%86-%D8%A8%D8%BA%D8%A7%D8%B1%D8%A9-%D8%B9%D9%84%D9%89-%D8%B3%D9%88%D9%82",
+   "source_name": "عرب 48"
+  },
+  {
+   "date": "2026-12-30",
+   "country": "اليمن",
+   "location": "غير محدد",
+   "party": "غير محدد",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": 14,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "مقتل 14 مدنيا بغارات للتحالف شمال اليمن",
+   "url": "https://www.arab48.com/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%AF%D9%88%D9%84%D9%8A%D8%A9/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%8A%D9%85%D9%86/2018/01/11/%D9%85%D9%82%D8%AA%D9%84-14-%D9%85%D8%AF%D9%86%D9%8A%D8%A7-%D8%A8%D8%BA%D8%A7%D8%B1%D8%A7%D8%AA-%D9%84%D9%84%D8%AA%D8%AD%D8%A7%D9%84%D9%81-%D8%B4%D9%85%D8%A7%D9%84-%D8%A7%D9%84%D9%8A%D9%85%D9%86-",
+   "source_name": "عرب 48"
+  },
+  {
+   "date": "2026-12-30",
+   "country": "اليمن",
+   "location": "غير محدد",
+   "party": "غير محدد",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": 13,
+   "injured": null,
+   "impact": "اليمن: مقتل 13 مدنيا في غارة تحالف السعودية على سوق شعبي اليمن: مقتل 13 مدنيا في غارة تحالف السعودية على سوق شعبي",
+   "title": "اليمن: مقتل 13 مدنيا في غارة تحالف السعودية على سوق شعبي",
+   "url": "https://www.arab48.com/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%B9%D8%B1%D8%A8%D9%8A%D8%A9-%D9%88%D8%AF%D9%88%D9%84%D9%8A%D8%A9/%D8%A3%D8%AE%D8%A8%D8%A7%D8%B1-%D8%A7%D9%84%D9%8A%D9%85%D9%86/2019/07/30/%D8%A7%D9%84%D9%8A%D9%85%D9%86-%D9%85%D9%82%D8%AA%D9%84-13-%D9%85%D8%AF%D9%86%D9%8A%D8%A7-%D9%81%D9%8A-%D8%BA%D8%A7%D8%B1%D8%A9-%D8%AA%D8%AD%D8%A7%D9%84%D9%81-%D8%A7%D9%84%D8%B3%D8%B9%D9%88%D8%AF%D9%8A%D8%A9-%D8%B9%D9%84%D9%89-%D8%B3%D9%88%D9%82-%D8%B4%D8%B9%D8%A8%D9%8A",
+   "source_name": "عرب 48"
+  },
+  {
+   "date": "2026-12-30",
+   "country": "سوريا",
+   "location": "غير محدد",
+   "party": "غير محدد",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": 9,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "غارات النظام تقتل 9 مدنيين وتستهدف مشفى شمال سوريا",
+   "url": "https://arabi21.com/story/1193572/%D8%BA%D8%A7%D8%B1%D8%A7%D8%AA-%D8%A7%D9%84%D9%86%D8%B8%D8%A7%D9%85-%D8%AA%D9%82%D8%AA%D9%84-9-%D9%85%D8%AF%D9%86%D9%8A%D9%8A%D9%86-%D9%88%D8%AA%D8%B3%D8%AA%D9%87%D8%AF%D9%81-%D9%85%D8%B4%D9%81%D9%89-%D8%B4%D9%85%D8%A7%D9%84-%D8%B3%D9%88%D8%B1%D9%8A%D8%A7",
+   "source_name": "عربي21"
+  },
+  {
+   "date": "2026-12-30",
+   "country": "السعودية",
+   "location": "الرياض",
+   "party": "غير محدد",
+   "munition": "صاروخ (غير محدد النوع)",
+   "delivery": "غير محدد",
+   "killed": 3,
+   "injured": null,
+   "impact": "(المصدر بالإنجليزية) Houthis fire missile toward Riyadh, say Saudi strike killed 3 children in Taiz Houthis fire missile toward Riyadh, say Saudi strike killed 3 children in Taiz",
+   "title": "Houthis fire missile toward Riyadh, say Saudi strike killed 3 children in Taiz",
+   "url": "https://www.naharnet.com/stories/en/324434-houthis-fire-missile-toward-riyadh-say-saudi-strike-killed-3-children-in-taiz",
+   "source_name": "Naharnet"
+  }
+ ]
+}
