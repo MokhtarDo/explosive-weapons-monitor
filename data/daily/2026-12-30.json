@@ -99,7 +99,7 @@
   "munition_inferred": 0,
   "delivery": "قصف (غير محدد النوع)",
   "killed": null,
-  "injured": 180,
+  "injured": null,
   "casualties_note": "",
   "impact": "المصدر مذكرش",
   "link_status": 200,
@@ -112,7 +112,7 @@
   "first_seen": "2026-12-30T17:35:44Z",
   "last_seen": "2026-12-30T17:35:44Z",
   "verify_status": "corrected",
-  "verify_note": "عدد القتلى 27 حصيلة تراكمية (عملية/فترة) مش واقعة واحدة — اتشال",
+  "verify_note": "عدد القتلى 27 حصيلة تراكمية (عملية/فترة) مش واقعة واحدة — اتشال | عدد المصابين حصيلة تراكمية (عملية/فترة) مش واقعة واحدة — اتشال",
   "link_get": 200
  },
  {
@@ -157,7 +157,7 @@
   "munition_inferred": 0,
   "delivery": "قصف (غير محدد النوع)",
   "killed": null,
-  "injured": 120,
+  "injured": null,
   "casualties_note": "",
   "impact": "المصدر مذكرش",
   "link_status": 200,
@@ -170,7 +170,7 @@
   "first_seen": "2026-12-30T17:35:44Z",
   "last_seen": "2026-12-30T17:35:44Z",
   "verify_status": "corrected",
-  "verify_note": "عدد القتلى 20 حصيلة تراكمية (عملية/فترة) مش واقعة واحدة — اتشال",
+  "verify_note": "عدد القتلى 20 حصيلة تراكمية (عملية/فترة) مش واقعة واحدة — اتشال | عدد المصابين حصيلة تراكمية (عملية/فترة) مش واقعة واحدة — اتشال",
   "link_get": 200
  }
 ]

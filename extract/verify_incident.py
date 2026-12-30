@@ -539,7 +539,10 @@ def verify(rec: dict, text: str, status: int, gaz: dict, published: str = "",
     elif rec.get("killed") is not None and not _number_ok(rec["killed"], text):
         corrections["killed"] = None
         issues.append(f"عدد القتلى {rec['killed']} مش في نص المصدر — اتشال")
-    if rec.get("injured") is not None and not _number_ok(rec["injured"], text):
+    if rec.get("injured") is not None and _is_cumulative_toll(text, rec["injured"]):
+        corrections["injured"] = None
+        issues.append(f"عدد المصابين {rec['injured']} حصيلة تراكمية (عملية/فترة) مش واقعة واحدة — اتشال")
+    elif rec.get("injured") is not None and not _number_ok(rec["injured"], text):
         corrections["injured"] = None
         issues.append(f"عدد المصابين {rec['injured']} مش في نص المصدر — اتشال")
 
