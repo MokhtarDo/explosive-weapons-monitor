@@ -79,6 +79,7 @@
       {% endfor %}
     </tbody>
   </table>
+  {% if months_note %}<p class="hint">{{ months_note }}</p>{% endif %}
   {% endif %}
 
   <h2 class="sec">{{ period_label or ('وقائع ' ~ date) }} ({{ day_incidents }})</h2>

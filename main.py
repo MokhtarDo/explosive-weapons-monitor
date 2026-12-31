@@ -520,10 +520,18 @@ def main() -> int:
                           f" جاهز — عالم: {len(mrows)} واقعة، عربي: {len(marab)} واقعة.")
         log.info(monthly_notice)
 
+    _mfrom = ((cfg.get("report") or {}).get("month_start_overrides") or {}).get(report_date[:7], "")
+    months_note = ""
+    if _mfrom:
+        _all_month = store.month_rows(conn, report_date[:7])
+        _scoped = [r for r in _all_month if (r.get("date") or "") >= _mfrom]
+        months_note = (f"التقرير الشهري لشهر {report_date[:7]} يغطي من {_mfrom} ({len(_scoped)} واقعة)؛ "
+                       f"باقي وقائع الشهر ({len(_all_month) - len(_scoped)}) قبل بداية التغطية وداخلة في عداد السنة.")
     html_report.build(
         report_date, day_rows, year_rows, totals, by_country_year, day_list[-30:], cfg,
         os.path.join(site_dir, "index.html"), by_month=by_month_year, month_pages=month_list,
         pending_rows=pending_rows, restored_rows=restored_rows, notice=monthly_notice,
+        months_note=months_note,
         files={"docx": f"reports/report-{report_date}.docx",
                "xlsx": f"reports/report-{report_date}.xlsx",
                "csv": f"data/{report_date[:4]}.json"},
