@@ -128,7 +128,8 @@ def build(date: str, rows: list[dict], totals: dict, by_country: list[dict],
           sources: list[dict], cfg: dict, out_path: str, title_ar: str = "",
           subtitle_ar: str = "", scope_ar: str = "",
           restored: list[dict] | None = None, verify_counts: dict | None = None,
-          pending: list[dict] | None = None) -> str:
+          pending: list[dict] | None = None, period_word: str = "اليوم",
+          period_title: str = "") -> str:
     rep = cfg.get("report", {})
     font = rep.get("font_name", "Arial")
     h_size = rep.get("heading_size", 16)
@@ -150,13 +151,14 @@ def build(date: str, rows: list[dict], totals: dict, by_country: list[dict],
     if subtitle_ar:
         add_paragraph(doc, subtitle_ar, size=b_size - 2, font=font, align=WD_ALIGN_PARAGRAPH.CENTER,
                       color=RGBColor(0x55, 0x55, 0x55))
-    add_paragraph(doc, f"تقرير يوم {date}", size=h_size, bold=True, font=font,
+    add_paragraph(doc, period_title or f"تقرير يوم {date}", size=h_size, bold=True, font=font,
                   align=WD_ALIGN_PARAGRAPH.CENTER)
     scope = f" ({scope_ar})" if scope_ar else ""
     add_paragraph(
         doc,
-        f"وقائع اليوم{scope}: {totals.get('day_incidents', 0)} — قتلى اليوم{scope}: {totals.get('day_killed', 0)} — "
-        f"مصابين اليوم{scope}: {totals.get('day_injured', 0)} — دول اليوم{scope}: {totals.get('day_countries', 0)}",
+        f"وقائع {period_word}{scope}: {totals.get('day_incidents', 0)} — قتلى {period_word}{scope}: "
+        f"{totals.get('day_killed', 0)} — مصابين {period_word}{scope}: {totals.get('day_injured', 0)} — "
+        f"دول {period_word}{scope}: {totals.get('day_countries', 0)}",
         size=b_size, font=font,
     )
     add_paragraph(

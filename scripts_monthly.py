@@ -74,15 +74,17 @@ def main() -> int:
 
     arab_rows = [r for r in rows if r.get("country_code") in ARAB_STATES]
     out = []
-    for tag, sub, by_c, title in (
+    for tag, sub, by_c, title, scope in (
         ("world", rows, [c for c in by_country],
-         f"تقرير شهري — العالم — شهر {month}" + (f" (من {from_date})" if from_date else "")),
+         f"تقرير شهري — العالم — شهر {month}" + (f" (من {from_date})" if from_date else ""), ""),
         ("arab", arab_rows, [c for c in by_country if c.get("country_code") in ARAB_STATES],
-         f"تقرير شهري — الدول العربية الـ٢٢ — شهر {month}" + (f" (من {from_date})" if from_date else "")),
+         f"تقرير شهري — الدول العربية الـ٢٢ — شهر {month}" + (f" (من {from_date})" if from_date else ""),
+         "للدول العربية"),
     ):
         path = os.path.join(ROOT, "reports", f"monthly-{tag}-{month}.docx")
         docx_report.build(month, sub, totals(sub), by_c, [], cfg, path, title_ar=title,
-                          scope_ar="للشهر", restored=restored, verify_counts=counts)
+                          scope_ar=scope, restored=restored, verify_counts=counts,
+                          period_word="الشهر", period_title=f"تقرير شهر {month}")
         out.append(path)
     print("اتعملت:", out)
     print("ملخص الشهر:", {"incidents": len(rows), "arab": len(arab_rows),

@@ -505,13 +505,15 @@ def main() -> int:
             mrows = [r for r in mrows if (r.get("date") or "") >= mfrom]
         marab = [r for r in mrows if r.get("country_code") in ARAB_STATES]
         mcounts = store.verify_counts(conn, month)
-        for tag, sub, mtitle in (
-            ("world", mrows, f"تقرير شهري — العالم — شهر {month}" + (f" (من {mfrom})" if mfrom else "")),
-            ("arab", marab, f"تقرير شهري — الدول العربية الـ٢٢ — شهر {month}" + (f" (من {mfrom})" if mfrom else "")),
+        for tag, sub, mtitle, mscope in (
+            ("world", mrows, f"تقرير شهري — العالم — شهر {month}" + (f" (من {mfrom})" if mfrom else ""), ""),
+            ("arab", marab, f"تقرير شهري — الدول العربية الـ٢٢ — شهر {month}" + (f" (من {mfrom})" if mfrom else ""),
+             "للدول العربية"),
         ):
             mpath = os.path.join(reports_dir, f"monthly-{tag}-{month}.docx")
             docx_report.build(month, sub, _totals_for(sub, sub), by_country_year, [], cfg, mpath,
-                              title_ar=mtitle, scope_ar="للشهر", verify_counts=mcounts)
+                              title_ar=mtitle, scope_ar=mscope, verify_counts=mcounts,
+                              period_word="الشهر", period_title=f"تقرير شهر {month}")
             site_m = os.path.join(site_dir, "reports", os.path.basename(mpath))
             os.makedirs(os.path.dirname(site_m), exist_ok=True)
             import shutil as _sh
