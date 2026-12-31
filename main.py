@@ -499,21 +499,25 @@ def main() -> int:
     if int(report_date[8:10]) >= 28:
         month = report_date[:7]
         mrows = store.month_rows(conn, month)
+        # بداية التغطية الفعلية للشهر (مثلًا ديسمبر 2026 = من 19، يوم بدء الرصد)
+        mfrom = ((cfg.get("report") or {}).get("month_start_overrides") or {}).get(month, "")
+        if mfrom:
+            mrows = [r for r in mrows if (r.get("date") or "") >= mfrom]
         marab = [r for r in mrows if r.get("country_code") in ARAB_STATES]
         mcounts = store.verify_counts(conn, month)
         for tag, sub, mtitle in (
-            ("world", mrows, f"تقرير شهري — العالم — شهر {month}"),
-            ("arab", marab, f"تقرير شهري — الدول العربية الـ٢٢ — شهر {month}"),
+            ("world", mrows, f"تقرير شهري — العالم — شهر {month}" + (f" (من {mfrom})" if mfrom else "")),
+            ("arab", marab, f"تقرير شهري — الدول العربية الـ٢٢ — شهر {month}" + (f" (من {mfrom})" if mfrom else "")),
         ):
             mpath = os.path.join(reports_dir, f"monthly-{tag}-{month}.docx")
-            docx_report.build(month, sub, _totals_for(sub), by_country_year, [], cfg, mpath,
+            docx_report.build(month, sub, _totals_for(sub, sub), by_country_year, [], cfg, mpath,
                               title_ar=mtitle, scope_ar="للشهر", verify_counts=mcounts)
             site_m = os.path.join(site_dir, "reports", os.path.basename(mpath))
             os.makedirs(os.path.dirname(site_m), exist_ok=True)
             import shutil as _sh
             _sh.copy2(mpath, site_m)
-        monthly_notice = (f"التقرير الشهري لشهر {month} جاهز — عالم: {len(mrows)} واقعة، "
-                          f"عربي: {len(marab)} واقعة.")
+        monthly_notice = (f"التقرير الشهري لشهر {month}" + (f" (من {mfrom})" if mfrom else "") +
+                          f" جاهز — عالم: {len(mrows)} واقعة، عربي: {len(marab)} واقعة.")
         log.info(monthly_notice)
 
     html_report.build(

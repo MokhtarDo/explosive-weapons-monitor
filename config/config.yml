@@ -63,6 +63,9 @@ telegram:
   noon_send: false
 
 report:
+  # بداية التغطية الفعلية لكل شهر: الصفوف الأقدم ديه بتفضل بره تقرير الشهر
+  month_start_overrides:
+    2026-12: "2026-12-19"
   main_title_ar: "رصد يومي لوقائع الأسلحة المتفجرة"
   org_line_ar: "إعداد آلي من مصادر مفتوحة — مرصد محمد مختار"
   font_name: Arial
