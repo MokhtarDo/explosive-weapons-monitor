@@ -1,0 +1,460 @@
+{
+ "run_id": "2027-01-01-93b9644a",
+ "date": "2027-01-01",
+ "raw_articles": 1161,
+ "after_filter": 167,
+ "new_incidents": 36,
+ "duplicates_removed": 109,
+ "link_check": {
+  "checked": 55,
+  "ok": 35,
+  "failed": 20,
+  "blocked": 16,
+  "dead": 1,
+  "unreachable": 3,
+  "google_intermediates": 0
+ },
+ "filter_stats": {
+  "total": 1161,
+  "no_weapon": 779,
+  "no_impact": 177,
+  "short": 1,
+  "excluded": 36,
+  "no_url": 0,
+  "google_links_total": 134,
+  "google_links_resolved": 115,
+  "google_unresolved_dropped": 3,
+  "verify": {
+   "verified": 8,
+   "corrected": 3,
+   "source_blocked": 2,
+   "needs_review": 18,
+   "removed": 19,
+   "no_harm": 5
+  },
+  "date_changes": [
+   {
+    "url": "https://www.bbc.com/arabic/articles/cwzrrv26y2vro?at_medium=RSS&at_campaign=rss",
+    "from": "2027-01-01",
+    "to": "2026-12-31",
+    "evidence": "التاريخ اتصحّح من المصدر: 2027-01-01 -> 2026-12-31"
+   },
+   {
+    "url": "https://www.bbc.com/arabic/articles/c8zxx1yq2lv9o?at_medium=RSS&at_campaign=rss",
+    "from": "2027-01-01",
+    "to": "2026-12-31",
+    "evidence": "التاريخ اتصحّح من المصدر: 2027-01-01 -> 2026-12-31"
+   },
+   {
+    "url": "https://www.cnbcafrica.com/2026/ethiopia-says-sudan-shelling-killed-scores-of-civilians-in-border-town",
+    "from": "2027-01-01",
+    "to": "2026-12-31",
+    "evidence": "التاريخ اتصحّح من المصدر: 2027-01-01 -> 2026-12-31"
+   },
+   {
+    "url": "https://www.aa.com.tr/en/middle-east/houthi-shelling-of-residential-areas-in-yemen-s-taiz-city-leaves-2-dead-60-wounded/4175996",
+    "from": "2027-01-01",
+    "to": "2026-12-30",
+    "evidence": "التاريخ اتصحّح من المصدر: 2027-01-01 -> 2026-12-30; الطرف «الحوثيون (أنصار الله)» مش مذكور في نص المصدر"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "source": "الجزيرة نت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "بي بي سي عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 9
+  },
+  {
+   "source": "DW عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 18
+  },
+  {
+   "source": "فرانس 24 عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 24
+  },
+  {
+   "source": "سكاي نيوز عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 76
+  },
+  {
+   "source": "الأناضول عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "الشرق الأوسط",
+   "type": "rss",
+   "status": "تمام",
+   "count": 273
+  },
+  {
+   "source": "مصراوي",
+   "type": "rss",
+   "status": "فشل الطلب (محجوب/غير متاح)",
+   "count": 0
+  },
+  {
+   "source": "مدى مصر",
+   "type": "rss",
+   "status": "تمام",
+   "count": 1
+  },
+  {
+   "source": "إيجبت إندبندنت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 10
+  },
+  {
+   "source": "الأناضول English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "العربية",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "سودان تريبيون",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "العربي الجديد",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "الوطن",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "راديو تمازج",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "دبنقا سودان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "Sudan War Monitor",
+   "type": "rss",
+   "status": "تمام",
+   "count": 1
+  },
+  {
+   "source": "الجزيرة English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "ميدل إيست آي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ميدل إيست مونيتور",
+   "type": "rss",
+   "status": "تمام",
+   "count": 48
+  },
+  {
+   "source": "الغارديان - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 35
+  },
+  {
+   "source": "نيويورك تايمز - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 26
+  },
+  {
+   "source": "أخبار الأمم المتحدة - عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 6
+  },
+  {
+   "source": "هيومان رايتس ووتش",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "أوكرينفورم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "أوريكس (تحليل مفتوح)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "إن بي إيه سوريا",
+   "type": "rss",
+   "status": "تمام",
+   "count": 1
+  },
+  {
+   "source": "غاروي أونلاين (الصومال)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 16
+  },
+  {
+   "source": "سومالي غارديان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 1
+  },
+  {
+   "source": "ريبورتس: رويترز",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (airstrike OR \"air strike\" OR \"air raids",
+   "type": "gdelt",
+   "status": "فشل/تجاوز حد (429) — اتخطّى باقي استعلامات GDELT",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (missile OR drone OR UAV) (killed OR inj",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (cluster munition OR \"explosive weapons\"",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (قصف OR غارة OR صاروخ OR مدفعية) (مستشفى",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (Gaza OR Lebanon OR Sudan OR Yemen OR Sy",
+   "type": "gdelt",
+   "status": "اتخطّى (المصدر رافض الطلبات)",
+   "count": 0
+  },
+  {
+   "source": "جوجل: غارات وقصف عربي",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: ضحايا مدنيين",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 90
+  },
+  {
+   "source": "جوجل: airstrike casualties",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: explosive weapons",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 97
+  },
+  {
+   "source": "العربية (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ريبار Rybar",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 9
+  },
+  {
+   "source": "أوكرافسكا",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 16
+  },
+  {
+   "source": "سودان تريبيون (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "الجزيرة (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "سكاي نيوز عربية (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "ReliefWeb",
+   "type": "reliefweb",
+   "status": "محتاج appname (مش موجود في الأسرار) — اتخطّى",
+   "count": 0
+  },
+  {
+   "source": "Reddit",
+   "type": "reddit",
+   "status": "403 من IP سحابي — اشتغل محليًا لو حبيت",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: airstrike hospital",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: shelling civilians",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: غارة مستشفى",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  }
+ ],
+ "day_totals": {
+  "day_incidents": 8,
+  "day_killed": 63,
+  "day_injured": 3,
+  "day_countries": 5,
+  "year_incidents": 8,
+  "year_killed": 63,
+  "year_injured": 3,
+  "year_countries": 5,
+  "with_source": 8
+ },
+ "files": {
+  "docx": "reports/report-2027-01-01.docx",
+  "xlsx": "reports/report-2027-01-01.xlsx",
+  "csv_day": "data/daily/2027-01-01.csv",
+  "json_day": "data/daily/2027-01-01.json",
+  "html": "docs/index.html"
+ },
+ "samples": [
+  {
+   "date": "2027-01-01",
+   "country": "اليمن",
+   "location": "تعز",
+   "party": "غير محدد",
+   "munition": "غير محدد",
+   "delivery": "قصف (غير محدد النوع)",
+   "killed": 30,
+   "injured": null,
+   "impact": "اليمن: مقتل 30 مدنياً بقصف سوق شعبي في تعز وسط اتهامات متضاربة وتصعيد ميداني وجوي واسع اليمن: مقتل 30 مدنياً بقصف سوق شعبي في تعز وسط اتهامات متضاربة وتصعيد ميداني وجوي واسع",
+   "title": "اليمن: مقتل 30 مدنياً بقصف سوق شعبي في تعز وسط اتهامات متضاربة وتصعيد ميداني وجوي واسع",
+   "url": "https://www.alquds.co.uk/%D8%A7%D9%84%D9%8A%D9%85%D9%86-%D9%85%D9%82%D8%AA%D9%84-30-%D9%85%D8%AF%D9%86%D9%8A%D8%A7%D9%8B-%D8%A8%D9%82%D8%B5%D9%81-%D8%B3%D9%88%D9%82-%D8%B4%D8%B9%D8%A8%D9%8A-%D9%81%D9%8A-%D8%AA%D8%B9%D8%B2/",
+   "source_name": "القدس العربي"
+  },
+  {
+   "date": "2027-01-01",
+   "country": "اليمن",
+   "location": "صعدة",
+   "party": "غير محدد",
+   "munition": "غير محدد",
+   "delivery": "قصف (غير محدد النوع)",
+   "killed": 29,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "التحالف سيفتح تحقيقا بقصف أدى لمقتل 29 مدنيا في صعدة",
+   "url": "https://arabi21.com/story/1045910/%D8%A7%D9%84%D8%AA%D8%AD%D8%A7%D9%84%D9%81-%D8%B3%D9%8A%D9%81%D8%AA%D8%AD-%D8%AA%D8%AD%D9%82%D9%8A%D9%82%D8%A7-%D8%A8%D9%82%D8%B5%D9%81-%D8%A3%D8%AF%D9%89-%D9%84%D9%85%D9%82%D8%AA%D9%84-29-%D9%85%D8%AF%D9%86%D9%8A%D8%A7-%D9%81%D9%8A-%D8%B5%D8%B9%D8%AF%D8%A9",
+   "source_name": "عربي21"
+  },
+  {
+   "date": "2027-01-01",
+   "country": "فلسطين",
+   "location": "غزة",
+   "party": "إسرائيل (الطيران/الجيش الإسرائيلي)",
+   "munition": "غير محدد",
+   "delivery": "قصف (غير محدد النوع)",
+   "killed": 19,
+   "injured": null,
+   "impact": "شهيدًا منذ الفجر بينهم أطفال جراء قصف إسرائيلي استهدف منازل ومركبات",
+   "title": "مجازر دامية في غزة.. 19 شهيدًا منذ الفجر بينهم أطفال جراء قصف إسرائيلي استهدف منازل ومركبات",
+   "url": "https://samanews.ps/ar/post/629000/%D9%85%D8%AC%D8%A7%D8%B2%D8%B1-%D8%AF%D8%A7%D9%85%D9%8A%D8%A9-%D9%81%D9%8A-%D8%BA%D8%B2%D8%A9-19-%D8%B4%D9%87%D9%8A%D8%AF%D8%A7-%D9%85%D9%86%D8%B0-%D8%A7%D9%84%D9%81%D8%AC%D8%B1-%D8%A8%D9%8A%D9%86%D9%87%D9%85-%D8%A3%D8%B7%D9%81%D8%A7%D9%84-%D8%AC%D8%B1%D8%A7%D8%A1-%D9%82%D8%B5%D9%81-%D8%A5%D8%B3%D8%B1%D8%A7%D8%A6%D9%8A%D9%84%D9%8A-%D8%A7%D8%B3%D8%AA%D9%87%D8%AF%D9%81-%D9%85%D9%86%D8%A7%D8%B2%D9%84-%D9%88%D9%85%D8%B1%D9%83%D8%A8%D8%A7%D8%AA",
+   "source_name": "samanews.ps"
+  },
+  {
+   "date": "2026-12-31",
+   "country": "فلسطين",
+   "location": "غزة",
+   "party": "غير محدد",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": 18,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "مقتل 18 فلسطينياً في غزة، وحماس تدعو إلى عدم توفير \"غطاء سياسي لجرائم\" حكومة آيزنكوت",
+   "url": "https://www.bbc.com/arabic/articles/cwzrrv26y2vro?at_medium=RSS&at_campaign=rss",
+   "source_name": "بي بي سي عربي"
+  },
+  {
+   "date": "2027-01-01",
+   "country": "فلسطين",
+   "location": "غزة",
+   "party": "غير محدد",
+   "munition": "غير محدد",
+   "delivery": "قصف (غير محدد النوع)",
+   "killed": 15,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "15 شهيدا في غزة مع مطلع 2027.. عائلات فلسطينية تُباد تحت القصف الصهيوني",
+   "url": "https://howiyapress.com/15-%D8%B4%D9%87%D9%8A%D8%AF%D8%A7-%D9%81%D9%8A-%D8%BA%D8%B2%D8%A9-%D9%85%D8%B9-%D9%85%D8%B7%D9%84%D8%B9-2027-%D8%B9%D8%A7%D8%A6%D9%84%D8%A7%D8%AA-%D9%81%D9%84%D8%B3%D8%B7%D9%8A%D9%86%D9%8A%D8%A9/",
+   "source_name": "هوية بريس"
+  }
+ ]
+}
