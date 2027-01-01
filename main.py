@@ -375,10 +375,18 @@ def main() -> int:
     by_month_year = store.by_month(conn, report_date[:4])
     totals = summarize_totals(day_rows, year_rows)
 
+    # نوتات على مستوى اليوم (حصائل غير مقسمة مثلًا) — state/day_notes.json
+    day_notes: list[str] = []
+    try:
+        with open(os.path.join(ROOT, "state", "day_notes.json"), encoding="utf-8") as _fh:
+            day_notes = list((json.load(_fh) or {}).get(report_date, []))
+    except (OSError, ValueError):
+        day_notes = []
+
     docx_path = os.path.join(reports_dir, f"report-{report_date}.docx")
     xlsx_path = os.path.join(reports_dir, f"report-{report_date}.xlsx")
     docx_report.build(report_date, day_rows, totals, by_country_day or by_country_year,
-                      source_reports, cfg, docx_path)
+                      source_reports, cfg, docx_path, day_notes=day_notes)
     try:
         xlsx_report.build(report_date, day_rows, year_rows, totals, by_country_year, xlsx_path)
         log.info("ملف الإكسل: %s", os.path.relpath(xlsx_path, ROOT))
@@ -405,6 +413,7 @@ def main() -> int:
         report_date, year_all_rows, _totals_for(year_all_rows), by_country_year, [], cfg,
         cards_world_path, scope_ar="لكل دول العالم",
         restored=restored_rows, verify_counts=verify_counts, pending=pending_rows,
+        day_notes=day_notes,
         title_ar=f"رصد الأسلحة المتفجرة — تقرير تراكمي لكل دول العالم (1 يناير {report_date[:4]} — {report_date})",
     )
     docx_report.build(
@@ -413,6 +422,7 @@ def main() -> int:
         restored=[r for r in restored_rows if r.get("country_code") in ARAB_STATES],
         verify_counts=verify_counts,
         pending=[r for r in pending_rows if r.get("country_code") in ARAB_STATES],
+        day_notes=[n for n in day_notes if "غزة" in n or "العربية" in n] or None,
         title_ar=f"رصد الأسلحة المتفجرة — تقرير تراكمي للدول العربية الـ٢٢ (1 يناير {report_date[:4]} — {report_date})",
     )
 
@@ -532,7 +542,8 @@ def main() -> int:
     html_report.build(
         report_date, day_rows, year_rows, totals, by_country_year, day_list[-30:], cfg,
         os.path.join(site_dir, "index.html"), by_month=by_month_year, month_pages=month_list,
-        pending_rows=pending_rows, restored_rows=restored_rows, notice=monthly_notice,
+        pending_rows=pending_rows, restored_rows=restored_rows,
+        notice=" ".join([monthly_notice] + ["ملاحظة: " + n for n in day_notes]).strip(),
         months_note=months_note,
         files={"docx": f"reports/report-{report_date}.docx",
                "xlsx": f"reports/report-{report_date}.xlsx",

@@ -129,7 +129,7 @@ def build(date: str, rows: list[dict], totals: dict, by_country: list[dict],
           subtitle_ar: str = "", scope_ar: str = "",
           restored: list[dict] | None = None, verify_counts: dict | None = None,
           pending: list[dict] | None = None, period_word: str = "اليوم",
-          period_title: str = "") -> str:
+          period_title: str = "", day_notes: list[str] | None = None) -> str:
     rep = cfg.get("report", {})
     font = rep.get("font_name", "Arial")
     h_size = rep.get("heading_size", 16)
@@ -161,6 +161,9 @@ def build(date: str, rows: list[dict], totals: dict, by_country: list[dict],
         f"دول {period_word}{scope}: {totals.get('day_countries', 0)}",
         size=b_size, font=font,
     )
+    for _note in (day_notes or []):
+        add_paragraph(doc, "ملاحظة: " + _note, size=b_size - 2, font=font,
+                      color=RGBColor(0x77, 0x33, 0x00))
     add_paragraph(
         doc,
         f"العداد التراكمي{scope} لسنة {date[:4]}: {totals.get('year_incidents', 0)} واقعة، "
