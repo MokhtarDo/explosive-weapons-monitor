@@ -1,0 +1,441 @@
+{
+ "run_id": "2027-01-02-0f09b3e4",
+ "date": "2027-01-02",
+ "raw_articles": 1885,
+ "after_filter": 165,
+ "new_incidents": 37,
+ "duplicates_removed": 120,
+ "link_check": {
+  "checked": 45,
+  "ok": 30,
+  "failed": 15,
+  "blocked": 14,
+  "dead": 1,
+  "unreachable": 0,
+  "google_intermediates": 0
+ },
+ "filter_stats": {
+  "total": 1885,
+  "no_weapon": 1345,
+  "no_impact": 280,
+  "short": 2,
+  "excluded": 35,
+  "no_url": 0,
+  "google_links_total": 127,
+  "google_links_resolved": 127,
+  "verify": {
+   "verified": 9,
+   "corrected": 1,
+   "source_blocked": 1,
+   "needs_review": 16,
+   "removed": 8,
+   "no_harm": 10
+  },
+  "date_changes": [
+   {
+    "url": "https://middle-east-online.com/en/sudan-denies-killing-civilians-shelling-near-ethiopian-border",
+    "from": "2027-01-02",
+    "to": "2027-12-29",
+    "evidence": "واقعة قديمة رجعت بتاريخها الأصلي: 2027-01-02 -> 2027-12-29"
+   }
+  ]
+ },
+ "sources": [
+  {
+   "source": "الجزيرة نت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "بي بي سي عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 11
+  },
+  {
+   "source": "DW عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 13
+  },
+  {
+   "source": "فرانس 24 عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 24
+  },
+  {
+   "source": "سكاي نيوز عربية",
+   "type": "rss",
+   "status": "تمام",
+   "count": 81
+  },
+  {
+   "source": "الأناضول عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 21
+  },
+  {
+   "source": "الشرق الأوسط",
+   "type": "rss",
+   "status": "تمام",
+   "count": 265
+  },
+  {
+   "source": "مصراوي",
+   "type": "rss",
+   "status": "فشل الطلب (محجوب/غير متاح)",
+   "count": 0
+  },
+  {
+   "source": "مدى مصر",
+   "type": "rss",
+   "status": "تمام",
+   "count": 1
+  },
+  {
+   "source": "إيجبت إندبندنت",
+   "type": "rss",
+   "status": "تمام",
+   "count": 10
+  },
+  {
+   "source": "الأناضول English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 6
+  },
+  {
+   "source": "العربية",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "سودان تريبيون",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "العربي الجديد",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "الوطن",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "راديو تمازج",
+   "type": "rss",
+   "status": "تمام",
+   "count": 3
+  },
+  {
+   "source": "دبنقا سودان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 12
+  },
+  {
+   "source": "Sudan War Monitor",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "الجزيرة English",
+   "type": "rss",
+   "status": "تمام",
+   "count": 25
+  },
+  {
+   "source": "ميدل إيست آي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ميدل إيست مونيتور",
+   "type": "rss",
+   "status": "تمام",
+   "count": 40
+  },
+  {
+   "source": "الغارديان - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 26
+  },
+  {
+   "source": "نيويورك تايمز - العالم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 60
+  },
+  {
+   "source": "أخبار الأمم المتحدة - عربي",
+   "type": "rss",
+   "status": "تمام",
+   "count": 1
+  },
+  {
+   "source": "هيومان رايتس ووتش",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "أوكرينفورم",
+   "type": "rss",
+   "status": "تمام",
+   "count": 30
+  },
+  {
+   "source": "أوريكس (تحليل مفتوح)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "إن بي إيه سوريا",
+   "type": "rss",
+   "status": "تمام",
+   "count": 10
+  },
+  {
+   "source": "غاروي أونلاين (الصومال)",
+   "type": "rss",
+   "status": "تمام",
+   "count": 14
+  },
+  {
+   "source": "سومالي غارديان",
+   "type": "rss",
+   "status": "تمام",
+   "count": 1
+  },
+  {
+   "source": "ريبورتس: رويترز",
+   "type": "rss",
+   "status": "معطّل",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (airstrike OR \"air strike\" OR \"air raids",
+   "type": "gdelt",
+   "status": "تمام",
+   "count": 250
+  },
+  {
+   "source": "GDELT: (missile OR drone OR UAV) (killed OR inj",
+   "type": "gdelt",
+   "status": "تمام",
+   "count": 250
+  },
+  {
+   "source": "GDELT: (cluster munition OR \"explosive weapons\"",
+   "type": "gdelt",
+   "status": "تمام",
+   "count": 250
+  },
+  {
+   "source": "GDELT: (قصف OR غارة OR صاروخ OR مدفعية) (مستشفى",
+   "type": "gdelt",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "GDELT: (Gaza OR Lebanon OR Sudan OR Yemen OR Sy",
+   "type": "gdelt",
+   "status": "فشل/تجاوز حد (429) — اتخطّى باقي استعلامات GDELT",
+   "count": 0
+  },
+  {
+   "source": "جوجل: غارات وقصف عربي",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: ضحايا مدنيين",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 86
+  },
+  {
+   "source": "جوجل: airstrike casualties",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "جوجل: explosive weapons",
+   "type": "googlenews",
+   "status": "تمام",
+   "count": 100
+  },
+  {
+   "source": "العربية (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 20
+  },
+  {
+   "source": "ريبار Rybar",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 14
+  },
+  {
+   "source": "أوكرافسكا",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 16
+  },
+  {
+   "source": "سودان تريبيون (تليجرام)",
+   "type": "telegram",
+   "status": "تمام",
+   "count": 0
+  },
+  {
+   "source": "الجزيرة (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "سكاي نيوز عربية (تليجرام)",
+   "type": "telegram",
+   "status": "معاينة الويب مقفولة",
+   "count": 0
+  },
+  {
+   "source": "ReliefWeb",
+   "type": "reliefweb",
+   "status": "محتاج appname (مش موجود في الأسرار) — اتخطّى",
+   "count": 0
+  },
+  {
+   "source": "Reddit",
+   "type": "reddit",
+   "status": "403 من IP سحابي — اشتغل محليًا لو حبيت",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: airstrike hospital",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: shelling civilians",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  },
+  {
+   "source": "Bluesky: غارة مستشفى",
+   "type": "bluesky",
+   "status": "فشل (403/شبكة)",
+   "count": 0
+  }
+ ],
+ "day_totals": {
+  "day_incidents": 10,
+  "day_killed": 27,
+  "day_injured": 18,
+  "day_countries": 6,
+  "year_incidents": 16,
+  "year_killed": 56,
+  "year_injured": 21,
+  "year_countries": 8,
+  "with_source": 16
+ },
+ "files": {
+  "docx": "reports/report-2027-01-02.docx",
+  "xlsx": "reports/report-2027-01-02.xlsx",
+  "csv_day": "data/daily/2027-01-02.csv",
+  "json_day": "data/daily/2027-01-02.json",
+  "html": "docs/index.html"
+ },
+ "samples": [
+  {
+   "date": "2027-01-02",
+   "country": "إسرائيل",
+   "location": "طهران",
+   "party": "إسرائيل (الطيران/الجيش الإسرائيلي)",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": 97,
+   "injured": 389,
+   "impact": "(المصدر بالإنجليزية) In a statement on US social media platform X, Kermanpour said 215 of the injured remained hospitalised, while 163 had been discharged.",
+   "title": "Iran says 97 killed, 389 injured in renewed US-Israeli attacks",
+   "url": "https://www.middleeastmonitor.com/20270102-iran-says-97-killed-389-injured-in-renewed-us-israeli-attacks/",
+   "source_name": "ميدل إيست مونيتور"
+  },
+  {
+   "date": "2027-01-02",
+   "country": "كولومبيا",
+   "location": "غير محدد",
+   "party": "غير محدد",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": 31,
+   "injured": null,
+   "impact": "(المصدر بالإنجليزية) killed in Colombia airstrike on drug trafficking group, two civilians die in ELN attack 31 killed in Colombia airstrike on drug trafficking group, two civilians die in ELN attack",
+   "title": "31 killed in Colombia airstrike on drug trafficking group, two civilians die in ELN attack",
+   "url": "https://www.firstpost.com/world/31-killed-in-colombia-airstrike-on-drug-trafficking-group-two-civilians-die-in-eln-attack-14070428.html",
+   "source_name": "Firstpost"
+  },
+  {
+   "date": "2027-01-02",
+   "country": "السعودية",
+   "location": "الرياض",
+   "party": "إيران",
+   "munition": "صاروخ (غير محدد النوع)",
+   "delivery": "غير محدد",
+   "killed": 12,
+   "injured": 13,
+   "impact": "المصدر مذكرش",
+   "title": "12 قتيلا في الرياض جراء سقوط شظايا اعتراض صاروخين إيرانيين",
+   "url": "https://www.skynewsarabia.com/middle-east/1915267-12-%D9%81%D8%AA%D9%8A%D9%84%D8%A7-%D8%A7%D9%84%D8%B1%D9%8A%D8%A7%D8%B6-%D8%AC%D8%B1%D8%A7%D8%A1-%D8%B3%D9%82%D9%88%D8%B7-%D8%B4%D8%B8%D8%A7%D9%8A%D8%A7-%D8%A7%D8%B9%D8%AA%D8%B1%D8%A7%D8%B6-%D8%B5%D8%A7%D8%B1%D9%88%D8%AE%D9%8A%D9%86-%D8%A5%D9%8A%D8%B1%D8%A7%D9%86%D9%8A%D9%8A%D9%86",
+   "source_name": "سكاي نيوز عربية"
+  },
+  {
+   "date": "2027-01-02",
+   "country": "اليمن",
+   "location": "صنعاء",
+   "party": "غير محدد",
+   "munition": "ذخيرة جوية (مستنتجة)",
+   "delivery": "غارة جوية",
+   "killed": 11,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "مقتل 11 يمنياً في غارة شمالي صنعاء، واستهداف مسجد في تعز",
+   "url": "https://www.bbc.com/arabic/articles/c8zxx1yq2lv9o",
+   "source_name": "BBC"
+  },
+  {
+   "date": "2027-01-02",
+   "country": "أوكرانيا",
+   "location": "خاركيف",
+   "party": "غير محدد",
+   "munition": "طائرة مسيّرة",
+   "delivery": "هجوم بطائرة مسيّرة",
+   "killed": 2,
+   "injured": null,
+   "impact": "المصدر مذكرش",
+   "title": "Two killed in Russian drone strike on Barvinkove in Kharkiv region",
+   "url": "https://www.ukrinform.net/rubric-ato/4201202-two-killed-in-russian-drone-strike-on-barvinkove-in-kharkiv-region.html",
+   "source_name": "أوكرينفورم"
+  }
+ ]
+}
